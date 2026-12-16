@@ -1,0 +1,2625 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dexx Digital — Rental Motor Terawat &amp; Terpercaya</title>
+    <meta
+      name="description"
+      content="Penyewaan sepeda motor matic, maxi scooter, trail, dan klasik yang terawat dengan servis rutin, helm SNI, dan pemesanan cepat via WhatsApp."
+    />
+    <meta property="og:title" content="Dexx Digital — Rental Motor Terawat &amp; Terpercaya" />
+    <meta
+      property="og:description"
+      content="Penyewaan sepeda motor matic, maxi scooter, trail, dan klasik yang terawat dengan servis rutin, helm SNI, dan pemesanan cepat via WhatsApp."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Google Fonts: Plus Jakarta Sans (Display), DM Sans (Body), JetBrains Mono (Tabular Numerals) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400..600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS via CDN dengan dukungan class-based Dark Mode -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+              sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'monospace'],
+            },
+            colors: {
+              forest: {
+                950: '#042f24',
+                900: '#064e3b',
+                800: '#065f46',
+                700: '#047857',
+                600: '#059669',
+                50: '#ecfdf5',
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Inisialisasi Tema Terang/Gelap sebelum render untuk mencegah flicker -->
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('kala_rimba_outdoor_theme_v1');
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <style>
+      body {
+        font-family: 'DM Sans', system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3, h4, .font-display {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      }
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+      .text-balance {
+        text-wrap: balance;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-white text-zinc-900 antialiased transition-colors duration-200 selection:bg-emerald-900 selection:text-white dark:bg-zinc-950 dark:text-zinc-100 dark:selection:bg-emerald-600">
+    <!-- ==================== 1. HEADER / NAVBAR ==================== -->
+    <header
+      id="site-header"
+      class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/90 dark:border-zinc-800 dark:bg-zinc-950/95 dark:supports-[backdrop-filter]:bg-zinc-950/90"
+    >
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:gap-4 sm:px-6 lg:gap-6 md:py-3.5">
+        <!-- Zone 1: Dynamic Brand Logo + Brand Name -->
+        <a
+          href="#beranda"
+          class="flex shrink-0 items-center gap-2 sm:gap-3 text-zinc-900 dark:text-zinc-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950 rounded-md"
+        >
+          <img
+            id="brand-logo-img"
+            src=""
+            alt="Logo Brand"
+            referrerpolicy="no-referrer"
+            class="hidden h-7 w-7 sm:h-8 sm:w-8 shrink-0 rounded-md object-contain"
+          />
+          <span
+            id="brand-name-text"
+            class="font-display max-w-[205px] truncate sm:max-w-none text-[15px] sm:text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-100 whitespace-nowrap"
+          >
+            Dexx Digital
+          </span>
+        </a>
+
+        <!-- Zone 2: Clean Typography Nav Links -->
+        <nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-4 xl:gap-5 text-sm font-medium text-slate-600 dark:text-zinc-400">
+          <a
+            href="#beranda"
+            class="whitespace-nowrap shrink-0 py-1 hover:text-zinc-900 dark:hover:text-zinc-100 hover:underline hover:underline-offset-4 transition-colors"
+          >
+            Beranda
+          </a>
+          <a
+            href="#tentang-kami"
+            data-nav-target="tentang-kami"
+            class="whitespace-nowrap shrink-0 py-1 hover:text-zinc-900 dark:hover:text-zinc-100 hover:underline hover:underline-offset-4 transition-colors"
+          >
+            Tentang Kami
+          </a>
+          <a
+            href="#katalog"
+            class="whitespace-nowrap shrink-0 py-1 hover:text-zinc-900 dark:hover:text-zinc-100 hover:underline hover:underline-offset-4 transition-colors"
+          >
+            Katalog Motor
+          </a>
+          <a
+            href="#galeri"
+            data-nav-target="galeri"
+            class="whitespace-nowrap shrink-0 py-1 hover:text-zinc-900 dark:hover:text-zinc-100 hover:underline hover:underline-offset-4 transition-colors"
+          >
+            Galeri
+          </a>
+          <a
+            href="#testimoni"
+            data-nav-target="testimoni"
+            class="whitespace-nowrap shrink-0 py-1 hover:text-zinc-900 dark:hover:text-zinc-100 hover:underline hover:underline-offset-4 transition-colors"
+          >
+            Testimoni
+          </a>
+          <a
+            href="#syarat-ketentuan"
+            data-nav-target="syarat-ketentuan"
+            class="whitespace-nowrap shrink-0 py-1 hover:text-zinc-900 dark:hover:text-zinc-100 hover:underline hover:underline-offset-4 transition-colors"
+          >
+            Ketentuan
+          </a>
+          <a
+            href="#kontak"
+            class="whitespace-nowrap shrink-0 py-1 hover:text-zinc-900 dark:hover:text-zinc-100 hover:underline hover:underline-offset-4 transition-colors"
+          >
+            Kontak
+          </a>
+        </nav>
+
+        <!-- Zone 3: Theme Switcher + Cart Button + Mobile Menu Toggle -->
+        <div class="flex shrink-0 items-center gap-2">
+          <button
+            id="theme-toggle-btn"
+            type="button"
+            aria-label="Aktifkan mode gelap"
+            aria-pressed="false"
+            title="Ubah mode terang / gelap"
+            class="inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-zinc-700 transition-colors hover:bg-slate-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+          >
+            <!-- Moon Icon (tampil di Mode Terang) -->
+            <svg
+              id="theme-icon-moon"
+              aria-hidden="true"
+              class="h-4 w-4 dark:hidden"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <!-- Sun Icon (tampil di Mode Gelap) -->
+            <svg
+              id="theme-icon-sun"
+              aria-hidden="true"
+              class="hidden h-4 w-4 dark:block"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+          </button>
+
+          <button
+            id="open-cart-btn"
+            type="button"
+            aria-label="Buka keranjang sewa"
+            class="inline-flex h-9 sm:h-10 shrink-0 items-center gap-1.5 sm:gap-2.5 whitespace-nowrap rounded-lg bg-emerald-900 px-3 sm:px-4 text-xs sm:text-sm font-semibold text-white transition-colors hover:bg-emerald-800 dark:bg-emerald-700 dark:hover:bg-emerald-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950"
+          >
+            <svg
+              aria-hidden="true"
+              class="h-4 w-4 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+              <path d="M3 6h18" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span>Keranjang</span>
+            <span
+              id="cart-badge-count"
+              class="inline-flex min-w-[1.25rem] items-center justify-center rounded bg-emerald-700 px-1.5 py-0.5 font-mono text-xs font-semibold text-white tabular-nums dark:bg-emerald-900"
+            >
+              0
+            </span>
+          </button>
+
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+            class="inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-zinc-700 hover:bg-slate-50 dark:border-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-900 lg:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+          >
+            <svg
+              aria-hidden="true"
+              class="h-5 w-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="4" x2="20" y1="7" y2="7" />
+              <line x1="4" x2="20" y1="12" y2="12" />
+              <line x1="4" x2="20" y1="17" y2="17" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav
+        id="mobile-nav-drawer"
+        aria-label="Navigasi seluler"
+        class="hidden border-t border-slate-200 bg-white px-4 py-3 dark:border-zinc-800 dark:bg-zinc-950 lg:hidden"
+      >
+        <div class="flex flex-col gap-1 text-sm font-medium text-slate-700 dark:text-zinc-300">
+          <a href="#beranda" class="mobile-nav-link rounded-md px-3 py-2.5 hover:bg-slate-50 dark:hover:bg-zinc-900">Beranda</a>
+          <a href="#tentang-kami" data-nav-target="tentang-kami" class="mobile-nav-link rounded-md px-3 py-2.5 hover:bg-slate-50 dark:hover:bg-zinc-900">Tentang Kami</a>
+          <a href="#katalog" class="mobile-nav-link rounded-md px-3 py-2.5 hover:bg-slate-50 dark:hover:bg-zinc-900">Katalog Motor</a>
+          <a href="#galeri" data-nav-target="galeri" class="mobile-nav-link rounded-md px-3 py-2.5 hover:bg-slate-50 dark:hover:bg-zinc-900">Galeri Penyewa</a>
+          <a href="#testimoni" data-nav-target="testimoni" class="mobile-nav-link rounded-md px-3 py-2.5 hover:bg-slate-50 dark:hover:bg-zinc-900">Testimoni</a>
+          <a href="#syarat-ketentuan" data-nav-target="syarat-ketentuan" class="mobile-nav-link rounded-md px-3 py-2.5 hover:bg-slate-50 dark:hover:bg-zinc-900">
+            Syarat &amp; Ketentuan
+          </a>
+          <a href="#kontak" class="mobile-nav-link rounded-md px-3 py-2.5 hover:bg-slate-50 dark:hover:bg-zinc-900">Kontak</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ==================== 2. HERO SECTION (BERANDA) ==================== -->
+      <section id="beranda" class="relative overflow-hidden bg-zinc-900">
+        <div class="relative min-h-[460px] sm:min-h-[520px] lg:min-h-[560px] flex items-end sm:items-center">
+          <img
+            id="hero-bg-img"
+            src="./src/assets/images/hero_dexx_garage_1797390222489.jpg"
+            alt="Armada sepeda motor rental Dexx Digital siap jalan"
+            referrerpolicy="no-referrer"
+            class="absolute inset-0 h-full w-full object-cover object-center"
+          />
+          <div
+            aria-hidden="true"
+            class="absolute inset-0 bg-gradient-to-r from-zinc-950/90 via-zinc-950/65 to-zinc-950/25"
+          ></div>
+
+          <div class="relative z-10 mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
+            <div class="max-w-2xl">
+              <p id="hero-eyebrow" class="mb-3 text-xs font-medium tracking-wider text-emerald-300 uppercase">
+                Persewaan Motor Harian &amp; Touring Terawat
+              </p>
+              <h1
+                id="hero-headline"
+                class="font-display text-3xl font-bold tracking-tight text-white text-balance sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]"
+              >
+                Sewa Motor Nyaman, Terawat, dan Siap Jalan Setiap Hari
+              </h1>
+              <p
+                id="hero-tagline"
+                class="mt-4 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg"
+              >
+                Armada matic harian, maxi scooter, trail, hingga motor klasik dengan servis rutin berkala, pajak aktif,
+                serta bonus 2 helm SNI dan jas hujan. Pesan cepat langsung via WhatsApp.
+              </p>
+
+              <div id="hero-cta-row" class="mt-8 flex flex-wrap items-center gap-4">
+                <a
+                  id="hero-primary-cta-link"
+                  href="#katalog"
+                  class="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-lg bg-emerald-600 px-6 text-sm font-semibold text-white transition-colors hover:bg-emerald-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
+                >
+                  <span id="hero-primary-cta-text">Lihat Daftar Motor</span>
+                  <svg
+                    aria-hidden="true"
+                    class="h-4 w-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </a>
+                <a
+                  id="hero-secondary-cta-link"
+                  href="#syarat-ketentuan"
+                  class="inline-flex h-11 items-center whitespace-nowrap rounded-lg border border-white/25 bg-white/10 px-5 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+                >
+                  Cek Syarat Sewa
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2B. TENTANG KAMI (OPSIONAL) ==================== -->
+      <section id="tentang-kami" class="border-b border-slate-200 bg-white py-14 sm:py-20 dark:border-zinc-800 dark:bg-zinc-950">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-14">
+            <div id="about-copy-col" class="lg:col-span-7">
+              <h2 id="about-title" class="font-display text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-3xl">
+                Tentang Dexx Digital
+              </h2>
+              <p id="about-subtitle" class="mt-2 text-sm font-medium text-emerald-800 dark:text-emerald-400 sm:text-base">
+                Partner mobilitas harian dan wisata Anda dengan standar servis bengkel resmi.
+              </p>
+              <p id="about-description" class="mt-4 whitespace-pre-line text-sm leading-relaxed text-slate-600 dark:text-zinc-400 sm:text-base">
+                Dexx Digital hadir untuk memberikan pengalaman sewa motor yang praktis, aman, dan transparan. Seluruh unit menjalani pengecekan rem, ban, oli, dan kelistrikan secara berkala sebelum diserahkan ke penyewa, lengkap dengan 2 helm SNI bersih dan jas hujan.
+              </p>
+            </div>
+
+            <div id="about-highlights-col" class="lg:col-span-5">
+              <div id="about-highlights-list" class="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-1">
+                <!-- Rendered dynamically by UIController -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. KATALOG ALAT & FILTER ==================== -->
+      <section id="katalog" class="border-b border-slate-200 bg-slate-50/70 py-14 sm:py-20 dark:border-zinc-800 dark:bg-zinc-900/40">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <h2 id="catalog-title" class="font-display text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-3xl">
+                Katalog Armada Motor
+              </h2>
+              <p id="catalog-subtitle" class="mt-2 max-w-2xl text-sm text-slate-600 dark:text-zinc-400 sm:text-base">
+                Pilih unit motor sesuai kebutuhan perjalanan Anda. Tarif berlaku per 24 jam masa sewa.
+              </p>
+            </div>
+
+            <div class="w-full lg:w-80">
+              <label for="catalog-search-input" class="sr-only">Cari unit motor</label>
+              <div class="relative">
+                <svg
+                  aria-hidden="true"
+                  class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-zinc-500"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+                <input
+                  id="catalog-search-input"
+                  type="search"
+                  placeholder="Cari nama motor atau kategori..."
+                  class="h-11 w-full rounded-lg border border-slate-200 bg-white pl-10 pr-4 text-sm text-zinc-900 placeholder:text-slate-400 focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/20 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-emerald-500"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-5 dark:border-zinc-800">
+            <div
+              id="category-filter-bar"
+              role="group"
+              aria-label="Filter kategori motor"
+              class="flex flex-wrap items-center gap-1.5 rounded-lg bg-slate-200/70 p-1 dark:bg-zinc-800/80"
+            >
+              <!-- Populated dynamically by UIController -->
+            </div>
+            <p id="catalog-count-label" class="text-xs font-medium text-slate-500 dark:text-zinc-400 tabular-nums">
+              Menampilkan 0 unit
+            </p>
+          </div>
+
+          <div
+            id="product-grid"
+            data-testid="product-grid"
+            class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          >
+            <!-- Product cards rendered by UIController -->
+          </div>
+
+          <div
+            id="catalog-empty-state"
+            class="hidden mt-8 rounded-xl border border-slate-200 bg-white px-6 py-14 text-center dark:border-zinc-800 dark:bg-zinc-900"
+          >
+            <p class="font-display text-base font-semibold text-zinc-900 dark:text-zinc-100">
+              Unit motor tidak ditemukan
+            </p>
+            <p class="mt-1.5 text-sm text-slate-500 dark:text-zinc-400">
+              Coba ubah kata kunci pencarian atau pilih kategori Semua untuk melihat seluruh armada.
+            </p>
+            <button
+              id="reset-filter-btn"
+              type="button"
+              class="mt-5 inline-flex h-10 items-center rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-zinc-900 hover:bg-slate-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+            >
+              Tampilkan Semua Unit
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3B. GALERI PENYEWA & MOMEN PERJALANAN (OPSIONAL) ==================== -->
+      <section id="galeri" class="border-b border-slate-200 bg-white py-14 sm:py-20 dark:border-zinc-800 dark:bg-zinc-950">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div class="max-w-2xl">
+            <h2 id="gallery-title" class="font-display text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-3xl">
+              Galeri Penyewa &amp; Momen Perjalanan
+            </h2>
+            <p id="gallery-subtitle" class="mt-2 text-sm text-slate-600 dark:text-zinc-400 sm:text-base">
+              Dokumentasi serah terima unit dan cerita perjalanan bersama Dexx Digital.
+            </p>
+          </div>
+
+          <div id="gallery-grid" class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <!-- Rendered dynamically by UIController -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3C. TESTIMONI / ULASAN CLIENT (OPSIONAL) ==================== -->
+      <section id="testimoni" class="border-b border-slate-200 bg-slate-50/70 py-14 sm:py-20 dark:border-zinc-800 dark:bg-zinc-900/40">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div class="max-w-2xl">
+            <h2 id="testimonials-title" class="font-display text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-3xl">
+              Apa Kata Penyewa Kami
+            </h2>
+            <p id="testimonials-subtitle" class="mt-2 text-sm text-slate-600 dark:text-zinc-400 sm:text-base">
+              Ulasan nyata dari pelanggan yang telah menggunakan armada Dexx Digital.
+            </p>
+          </div>
+
+          <div id="testimonials-grid" class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <!-- Rendered dynamically by UIController -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. SYARAT & KETENTUAN + KONTAK GARASI ==================== -->
+      <section id="syarat-ketentuan" class="bg-white py-14 sm:py-20 dark:bg-zinc-950">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+            <!-- Left Column: Syarat & Ketentuan Sewa (Opsional & Dinamis dari Admin) -->
+            <div id="terms-column" class="lg:col-span-7">
+              <h2 id="terms-title" class="font-display text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-3xl">
+                Syarat &amp; Ketentuan Sewa
+              </h2>
+              <p id="terms-subtitle" class="mt-2 text-sm text-slate-600 dark:text-zinc-400 sm:text-base">
+                Ketentuan standar demi keamanan berkendara dan kenyamanan seluruh penyewa.
+              </p>
+
+              <dl id="terms-list" class="mt-8 divide-y divide-slate-200 border-t border-b border-slate-200 dark:divide-zinc-800 dark:border-zinc-800">
+                <!-- Rendered dynamically by UIController -->
+              </dl>
+            </div>
+
+            <!-- Right Column: Kontak, Garasi, Google Maps & Media Sosial Opsional -->
+            <div id="kontak" class="lg:col-span-5">
+              <div class="rounded-xl border border-slate-200 bg-slate-50 p-6 sm:p-8 dark:border-zinc-800 dark:bg-zinc-900">
+                <h2 id="contact-title" class="font-display text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+                  Garasi &amp; Kontak Resmi
+                </h2>
+                <p id="contact-subtitle" class="mt-2 text-sm text-slate-600 dark:text-zinc-400">
+                  Konsultasi ketersediaan unit, layanan antar stasiun/hotel, atau pengambilan langsung di garasi Dexx Digital.
+                </p>
+
+                <div class="mt-6 space-y-5 border-t border-slate-200 pt-6 dark:border-zinc-800">
+                  <div id="contact-address-group">
+                    <h3 class="text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-zinc-400">Alamat Garasi</h3>
+                    <p id="contact-address-text" class="mt-1.5 text-sm leading-relaxed text-zinc-800 dark:text-zinc-200">
+                      Jl. Ringroad Utara No. 88, Sleman, Daerah Istimewa Yogyakarta 55283
+                    </p>
+                  </div>
+
+                  <div id="contact-hours-group">
+                    <h3 class="text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-zinc-400">Jam Operasional</h3>
+                    <p id="contact-hours-text" class="mt-1.5 text-sm text-zinc-800 dark:text-zinc-200">
+                      Setiap hari, pukul 07.00 – 21.00 WIB
+                    </p>
+                  </div>
+
+                  <div>
+                    <h3 class="text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-zinc-400">Nomor WhatsApp Admin</h3>
+                    <p id="contact-wa-display" class="mt-1.5 font-mono text-sm font-medium text-zinc-900 dark:text-zinc-100 tabular-nums">
+                      +62 812-3456-7890
+                    </p>
+                  </div>
+                </div>
+
+                <div class="mt-7 space-y-2.5">
+                  <a
+                    id="contact-wa-link"
+                    href="https://wa.me/6281234567890"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-zinc-900 px-5 text-sm font-semibold text-white transition-colors hover:bg-zinc-800 dark:bg-emerald-700 dark:hover:bg-emerald-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 dark:focus-visible:ring-emerald-500 dark:focus-visible:ring-offset-zinc-900"
+                  >
+                    <span id="contact-wa-cta-label">Chat Admin Dexx Digital</span>
+                  </a>
+
+                  <!-- Tombol Kunjungi Google Maps (Opsional: tampil otomatis jika URL diisi/dibuat) -->
+                  <a
+                    id="contact-maps-link"
+                    href="https://www.google.com/maps/search/?api=1&query=Jl.%20Ringroad%20Utara%20No.%2088%2C%20Sleman%2C%20Yogyakarta"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-slate-300 bg-white px-5 text-sm font-semibold text-zinc-800 transition-colors hover:border-emerald-700 hover:bg-emerald-50/50 hover:text-emerald-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:border-emerald-500 dark:hover:bg-zinc-800 dark:hover:text-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+                  >
+                    <svg aria-hidden="true" class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    <span id="contact-maps-label">Kunjungi Google Maps</span>
+                  </a>
+                </div>
+
+                <!-- Media Sosial Opsional (Tampil otomatis hanya jika minimal 1 akun diisi di Admin) -->
+                <div id="contact-social-section" class="hidden mt-6 border-t border-slate-200 pt-5 dark:border-zinc-800">
+                  <h3 class="text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-zinc-400">
+                    Kanal Resmi &amp; Media Sosial
+                  </h3>
+                  <div id="contact-social-links" class="mt-3 flex flex-wrap items-center gap-2.5">
+                    <!-- Rendered dynamically by UIController -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== 5. FOOTER (Quiet & Clean, Hidden 5-Click Admin Trigger) ==================== -->
+    <footer class="border-t border-slate-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
+      <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-8 sm:flex-row sm:items-center sm:px-6">
+        <p
+          id="footer-copyright-trigger"
+          class="select-none text-xs text-slate-500 dark:text-zinc-400 cursor-default"
+        >
+          &copy; <span id="footer-year">2026</span> <span id="footer-brand-name">Dexx Digital</span>.
+          <span id="footer-note-text">Seluruh hak cipta dilindungi.</span>
+        </p>
+
+        <div class="flex flex-wrap items-center gap-5">
+          <div id="footer-social-links" class="hidden flex items-center gap-3">
+            <!-- Rendered dynamically when optional social links are configured -->
+          </div>
+          <div class="flex flex-wrap items-center gap-4 text-xs font-medium text-slate-500 dark:text-zinc-400">
+            <a href="#beranda" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Beranda</a>
+            <a href="#tentang-kami" data-nav-target="tentang-kami" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Tentang</a>
+            <a href="#katalog" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Katalog</a>
+            <a href="#galeri" data-nav-target="galeri" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Galeri</a>
+            <a href="#testimoni" data-nav-target="testimoni" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Testimoni</a>
+            <a href="#syarat-ketentuan" data-nav-target="syarat-ketentuan" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Ketentuan</a>
+            <a href="#kontak" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Kontak</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ==================== MODAL 1: KERANJANG & CHECKOUT WHATSAPP ==================== -->
+    <div
+      id="cart-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cart-modal-title"
+      class="fixed inset-0 z-50 hidden overflow-y-auto bg-zinc-950/60 p-4 backdrop-blur-xs sm:p-6 dark:bg-black/75"
+    >
+      <div class="mx-auto my-4 w-full max-w-2xl rounded-xl border border-slate-200 bg-white shadow-xl dark:border-zinc-800 dark:bg-zinc-900">
+        <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4 sm:px-6 dark:border-zinc-800">
+          <div>
+            <h2 id="cart-modal-title" class="font-display text-lg font-bold text-zinc-900 dark:text-zinc-100">
+              Keranjang Sewa Unit &amp; Pemesanan
+            </h2>
+            <p id="cart-modal-subtitle" class="text-xs text-slate-500 dark:text-zinc-400">
+              Atur jumlah unit, durasi hari sewa, dan lengkapi data penyewa.
+            </p>
+          </div>
+          <button
+            id="close-cart-btn"
+            type="button"
+            aria-label="Tutup modal keranjang"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+          >
+            <svg
+              aria-hidden="true"
+              class="h-5 w-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="max-h-[78vh] overflow-y-auto px-5 py-5 sm:px-6">
+          <div id="cart-empty-view" class="hidden py-10 text-center">
+            <p class="font-display text-base font-semibold text-zinc-900 dark:text-zinc-100">Keranjang sewa masih kosong</p>
+            <p class="mt-1 text-sm text-slate-500 dark:text-zinc-400">
+              Pilih unit motor dari katalog untuk mulai menghitung estimasi biaya sewa.
+            </p>
+            <button
+              id="cart-browse-btn"
+              type="button"
+              class="mt-5 inline-flex h-10 items-center rounded-lg bg-emerald-900 px-4 text-sm font-semibold text-white hover:bg-emerald-800 dark:bg-emerald-700 dark:hover:bg-emerald-600"
+            >
+              Lihat Daftar Motor
+            </button>
+          </div>
+
+          <div id="cart-content-view" class="space-y-6">
+            <div>
+              <div class="flex items-center justify-between pb-2">
+                <h3 class="text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-zinc-400">Daftar Unit &amp; Perlengkapan</h3>
+                <button
+                  id="clear-cart-btn"
+                  type="button"
+                  class="text-xs font-medium text-slate-500 hover:text-red-700 dark:text-zinc-400 dark:hover:text-red-400"
+                >
+                  Kosongkan Keranjang
+                </button>
+              </div>
+              <ul id="cart-items-list" class="divide-y divide-slate-200 border-t border-b border-slate-200 dark:divide-zinc-800 dark:border-zinc-800">
+                <!-- Rendered by CartController -->
+              </ul>
+            </div>
+
+            <div class="rounded-lg border border-slate-200 bg-slate-50 p-4 dark:border-zinc-800 dark:bg-zinc-950/60">
+              <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <label for="rental-days-input" class="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                  Jumlah Hari Sewa
+                </label>
+                <div class="flex items-center gap-2">
+                  <input
+                    id="rental-days-input"
+                    type="number"
+                    min="1"
+                    max="60"
+                    value="1"
+                    class="h-10 w-24 rounded-lg border border-slate-200 bg-white px-3 text-center font-mono text-sm font-semibold text-zinc-900 tabular-nums focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/20 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+                  />
+                  <span class="text-sm text-slate-600 dark:text-zinc-400">hari</span>
+                </div>
+              </div>
+
+              <div class="mt-4 space-y-1.5 border-t border-slate-200 pt-3 text-sm dark:border-zinc-800">
+                <div class="flex items-center justify-between text-slate-600 dark:text-zinc-400">
+                  <span>Tarif sewa per hari</span>
+                  <span id="cart-daily-subtotal" class="font-mono tabular-nums text-zinc-900 dark:text-zinc-100">Rp 0</span>
+                </div>
+                <div class="flex items-center justify-between text-base font-bold text-zinc-900 dark:text-zinc-100">
+                  <span>Total Estimasi Sewa</span>
+                  <span id="cart-grand-total" class="font-mono text-lg text-emerald-900 dark:text-emerald-400 tabular-nums">Rp 0</span>
+                </div>
+              </div>
+            </div>
+
+            <form id="checkout-form" novalidate class="space-y-4">
+              <h3 id="checkout-form-title" class="text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-zinc-400">Formulir Pemesanan</h3>
+
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label id="label-customer-name" for="customer-name" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                    Nama Pemesan
+                  </label>
+                  <input
+                    id="customer-name"
+                    name="customerName"
+                    type="text"
+                    required
+                    placeholder="Contoh: Budi Santoso"
+                    class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/20 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                </div>
+                <div>
+                  <label id="label-customer-wa" for="customer-wa" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                    Nomor WhatsApp Pemesan
+                  </label>
+                  <input
+                    id="customer-wa"
+                    name="customerWa"
+                    type="tel"
+                    required
+                    placeholder="Contoh: 081234567890"
+                    class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 font-mono text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/20 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label id="label-pickup-date" for="pickup-date" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                    Tanggal Ambil
+                  </label>
+                  <input
+                    id="pickup-date"
+                    name="pickupDate"
+                    type="date"
+                    required
+                    class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/20 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                </div>
+                <div>
+                  <label id="label-return-date" for="return-date" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                    Tanggal Kembali
+                  </label>
+                  <input
+                    id="return-date"
+                    name="returnDate"
+                    type="date"
+                    required
+                    class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/20 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label id="label-pickup-method" for="pickup-method" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                  Metode Pengambilan
+                </label>
+                <select
+                  id="pickup-method"
+                  name="pickupMethod"
+                  class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/20 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                >
+                  <option value="Ambil di Garasi Dexx Digital">Ambil di Garasi Dexx Digital</option>
+                  <option value="Antar Unit (Stasiun / Hotel / Area Kota)">Antar Unit (Stasiun / Hotel / Area Kota)</option>
+                </select>
+              </div>
+
+              <div id="checkout-notes-group" class="hidden">
+                <label id="label-checkout-notes" for="checkout-notes" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                  Catatan / Lokasi Pengantaran
+                </label>
+                <textarea
+                  id="checkout-notes"
+                  name="notes"
+                  rows="2"
+                  placeholder="Tuliskan alamat hotel, stasiun, atau permintaan helm tambahan..."
+                  class="mt-1.5 w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/20 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                ></textarea>
+              </div>
+
+              <div
+                id="checkout-error-box"
+                role="alert"
+                class="hidden rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-800 dark:border-red-900/60 dark:bg-red-950/60 dark:text-red-300"
+              ></div>
+
+              <div
+                id="checkout-success-box"
+                class="hidden rounded-lg border border-emerald-200 bg-emerald-50 p-4 dark:border-emerald-800 dark:bg-emerald-950/40"
+              >
+                <p class="text-sm font-semibold text-emerald-950 dark:text-emerald-200">
+                  Ringkasan Pesanan Siap Dikirim ke WhatsApp Admin
+                </p>
+                <pre
+                  id="checkout-preview-text"
+                  class="mt-2 max-h-40 overflow-y-auto whitespace-pre-wrap rounded border border-emerald-200 bg-white p-3 font-mono text-xs text-zinc-700 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200"
+                ></pre>
+                <div class="mt-3 flex flex-wrap items-center gap-3">
+                  <a
+                    id="checkout-wa-direct-link"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex h-10 items-center rounded-lg bg-emerald-900 px-4 text-xs font-semibold text-white hover:bg-emerald-800 dark:bg-emerald-700 dark:hover:bg-emerald-600"
+                  >
+                    Buka WhatsApp Sekarang
+                  </a>
+                  <button
+                    id="copy-order-btn"
+                    type="button"
+                    class="inline-flex h-10 items-center rounded-lg border border-emerald-300 bg-white px-4 text-xs font-medium text-emerald-900 hover:bg-emerald-100/50 dark:border-emerald-800 dark:bg-zinc-900 dark:text-emerald-300 dark:hover:bg-zinc-800"
+                  >
+                    Salin Teks Pesanan
+                  </button>
+                </div>
+              </div>
+
+              <button
+                id="submit-checkout-btn"
+                type="submit"
+                class="inline-flex h-11 w-full items-center justify-center rounded-lg bg-emerald-900 px-5 text-sm font-semibold text-white transition-colors hover:bg-emerald-800 dark:bg-emerald-700 dark:hover:bg-emerald-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-900"
+              >
+                Pesan Sekarang via WhatsApp
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL 2: HIDDEN ADMIN AUTHENTICATION (SANDI / PIN & GOOGLE OPSIONAL) ==================== -->
+    <div
+      id="admin-auth-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="admin-auth-title"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-zinc-950/70 p-4 backdrop-blur-xs dark:bg-black/80"
+    >
+      <div class="w-full max-w-sm rounded-xl border border-slate-200 bg-white p-6 shadow-xl dark:border-zinc-800 dark:bg-zinc-900">
+        <div class="flex items-center justify-between">
+          <h2 id="admin-auth-title" class="font-display text-lg font-bold text-zinc-900 dark:text-zinc-100">
+            Akses Manajemen Admin
+          </h2>
+          <button
+            id="close-auth-btn"
+            type="button"
+            aria-label="Tutup dialog login admin"
+            class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+          >
+            <svg
+              aria-hidden="true"
+              class="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+        <p class="mt-1 text-xs leading-relaxed text-slate-500 dark:text-zinc-400">
+          Masukkan sandi atau PIN Admin untuk mengelola database Firebase Firestore secara real-time.
+        </p>
+
+        <form id="admin-pin-form" class="mt-5 space-y-3" novalidate>
+          <div>
+            <label for="admin-pin-input" class="block text-xs font-semibold text-zinc-800 dark:text-zinc-200">
+              Sandi / PIN Admin
+            </label>
+            <div class="relative mt-1.5">
+              <input
+                id="admin-pin-input"
+                type="password"
+                autocomplete="current-password"
+                required
+                minlength="4"
+                maxlength="64"
+                placeholder="Masukkan sandi atau PIN"
+                class="h-11 w-full rounded-lg border border-slate-200 bg-white pl-3.5 pr-11 text-sm text-zinc-900 placeholder:text-slate-400 focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/20 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-emerald-500"
+              />
+              <button
+                id="toggle-admin-pin-btn"
+                type="button"
+                aria-label="Tampilkan sandi"
+                aria-pressed="false"
+                class="absolute right-1.5 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+            <p class="mt-1.5 text-[11px] text-slate-500 dark:text-zinc-400">
+              Sandi bawaan awal: <span class="font-mono font-semibold text-zinc-700 dark:text-zinc-300">admin123</span> (dapat diubah di Dashboard).
+            </p>
+          </div>
+
+          <p id="admin-auth-error" role="alert" class="hidden rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-700 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-400"></p>
+
+          <button
+            id="admin-pin-submit-btn"
+            type="submit"
+            class="inline-flex h-11 w-full items-center justify-center rounded-lg bg-emerald-900 px-4 text-sm font-semibold text-white transition-colors hover:bg-emerald-800 dark:bg-emerald-700 dark:hover:bg-emerald-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 disabled:opacity-60"
+          >
+            Masuk ke Dashboard
+          </button>
+        </form>
+
+        <div class="my-4 flex items-center gap-3">
+          <div class="h-px flex-1 bg-slate-200 dark:bg-zinc-800"></div>
+          <span class="text-[11px] font-medium uppercase tracking-wider text-slate-400 dark:text-zinc-500">Atau</span>
+          <div class="h-px flex-1 bg-slate-200 dark:bg-zinc-800"></div>
+        </div>
+
+        <div class="space-y-2.5">
+          <button
+            id="admin-google-signin-btn"
+            type="button"
+            class="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-xs font-semibold text-zinc-800 transition-colors hover:bg-slate-50 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:bg-zinc-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 disabled:opacity-60"
+          >
+            <svg aria-hidden="true" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M21.8 10.23h-9.8v3.87h5.61c-.24 1.31-.98 2.42-2.08 3.16v2.62h3.37c1.97-1.82 3.1-4.5 3.1-7.71 0-.65-.06-1.29-.2-1.94z" />
+              <path d="M12 22c2.81 0 5.17-.93 6.89-2.52l-3.37-2.62c-.93.63-2.12 1-3.52 1-2.71 0-5.01-1.83-5.83-4.29H2.69v2.7C4.4 19.67 7.93 22 12 22z" />
+              <path d="M6.17 13.57a5.98 5.98 0 0 1 0-3.82V7.05H2.69a9.98 9.98 0 0 0 0 9.22l3.48-2.7z" />
+              <path d="M12 5.82c1.53 0 2.9.53 3.98 1.56l2.98-2.98C17.16 2.71 14.81 1.68 12 1.68c-4.07 0-7.6 2.33-9.31 5.73l3.48 2.7C6.99 7.65 9.29 5.82 12 5.82z" />
+            </svg>
+            <span>Masuk dengan Google Admin</span>
+          </button>
+
+          <button
+            id="admin-auth-signout-btn"
+            type="button"
+            class="hidden h-9 w-full items-center justify-center rounded-lg border border-slate-200 bg-white px-4 text-xs font-medium text-zinc-700 hover:bg-slate-50 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800"
+          >
+            Keluar dari Akun Google Saat Ini
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL 3: DASHBOARD ADMIN (CMS LENGKAP 5 TAB) ==================== -->
+    <div
+      id="admin-dashboard-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="admin-dashboard-title"
+      class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-100 dark:bg-zinc-950"
+    >
+      <!-- Admin Sticky Top Bar -->
+      <div class="sticky top-0 z-10 border-b border-slate-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+        <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+          <div class="min-w-0">
+            <h2 id="admin-dashboard-title" class="font-display text-lg font-bold text-zinc-900 dark:text-zinc-100">
+              Dashboard CMS Admin
+            </h2>
+              <p class="truncate text-xs text-slate-500 dark:text-zinc-400">
+              Kelola Beranda, Katalog Motor, Syarat &amp; Ketentuan, Kontak, Media Sosial, serta Tema.
+              <span id="admin-user-email" class="hidden sm:inline font-medium text-emerald-800 dark:text-emerald-400"></span>
+            </p>
+          </div>
+          <div class="flex shrink-0 items-center gap-2">
+            <button
+              id="admin-logout-btn"
+              type="button"
+              class="inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3.5 text-xs font-semibold text-zinc-700 hover:bg-slate-50 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800"
+            >
+              Keluar
+            </button>
+            <button
+              id="close-admin-dashboard-btn"
+              type="button"
+              class="inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-lg bg-zinc-900 px-4 text-sm font-semibold text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+            >
+              Tutup Dashboard
+            </button>
+          </div>
+        </div>
+
+        <!-- Admin Navigation Tabs -->
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div role="tablist" aria-label="Menu pengaturan admin" class="flex gap-5 overflow-x-auto border-t border-slate-100 text-sm font-medium dark:border-zinc-800">
+            <button
+              type="button"
+              role="tab"
+              data-admin-tab="branding"
+              aria-selected="true"
+              class="admin-tab-btn shrink-0 border-b-2 border-emerald-900 py-3 whitespace-nowrap text-emerald-900 dark:border-emerald-400 dark:text-emerald-400"
+            >
+              Beranda &amp; Branding
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-admin-tab="products"
+              aria-selected="false"
+              class="admin-tab-btn shrink-0 border-b-2 border-transparent py-3 whitespace-nowrap text-slate-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+            >
+              Katalog Motor
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-admin-tab="terms"
+              aria-selected="false"
+              class="admin-tab-btn shrink-0 border-b-2 border-transparent py-3 whitespace-nowrap text-slate-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+            >
+              Syarat &amp; Ketentuan
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-admin-tab="contact"
+              aria-selected="false"
+              class="admin-tab-btn shrink-0 border-b-2 border-transparent py-3 whitespace-nowrap text-slate-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+            >
+              Kontak, Maps &amp; Medsos
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-admin-tab="community"
+              aria-selected="false"
+              class="admin-tab-btn shrink-0 border-b-2 border-transparent py-3 whitespace-nowrap text-slate-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+            >
+              Tentang, Testimoni &amp; Galeri
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-admin-tab="checkout"
+              aria-selected="false"
+              class="admin-tab-btn shrink-0 border-b-2 border-transparent py-3 whitespace-nowrap text-slate-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+            >
+              Keranjang &amp; Pemesanan
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-admin-tab="data"
+              aria-selected="false"
+              class="admin-tab-btn shrink-0 border-b-2 border-transparent py-3 whitespace-nowrap text-slate-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+            >
+              Reset &amp; Export
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Content Body -->
+      <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+        <!-- TAB 1: BERANDA & BRANDING -->
+        <section id="admin-panel-branding" class="space-y-6">
+          <form id="admin-branding-form" class="rounded-xl border border-slate-200 bg-white p-6 space-y-6 dark:border-zinc-800 dark:bg-zinc-900">
+            <div>
+              <h3 class="font-display text-base font-bold text-zinc-900 dark:text-zinc-100">Identitas Brand, Tema &amp; Konten Beranda</h3>
+              <p class="mt-1 text-xs text-slate-500 dark:text-zinc-400">
+                Ubah logo, gambar hero banner, judul utama beranda, serta tema default website.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+              <!-- Logo Upload -->
+              <div class="rounded-lg border border-slate-200 bg-slate-50 p-4 dark:border-zinc-800 dark:bg-zinc-950/60">
+                <label for="admin-logo-file" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                  Logo Brand (Opsional)
+                </label>
+                <div class="mt-3 flex items-center gap-4">
+                  <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-white dark:border-zinc-700 dark:bg-zinc-900">
+                    <img
+                      id="admin-logo-preview"
+                      src=""
+                      alt="Pratinjau logo"
+                      class="hidden h-full w-full object-contain"
+                    />
+                    <span id="admin-logo-placeholder" class="text-[11px] text-slate-400 dark:text-zinc-500">Tanpa logo</span>
+                  </div>
+                  <div class="space-y-2">
+                    <input
+                      id="admin-logo-file"
+                      type="file"
+                      accept="image/*"
+                      class="block w-full text-xs text-slate-600 dark:text-zinc-400 file:mr-3 file:rounded-md file:border-0 file:bg-emerald-900 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-emerald-800"
+                    />
+                    <button
+                      id="admin-remove-logo-btn"
+                      type="button"
+                      class="text-xs font-medium text-red-700 hover:underline dark:text-red-400"
+                    >
+                      Hapus Logo
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Hero Banner Upload -->
+              <div class="rounded-lg border border-slate-200 bg-slate-50 p-4 dark:border-zinc-800 dark:bg-zinc-950/60">
+                <label for="admin-hero-file" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                  Gambar Background Hero (Opsional)
+                </label>
+                <div class="mt-3 flex items-center gap-4">
+                  <div class="flex h-16 w-28 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-zinc-200 dark:border-zinc-700 dark:bg-zinc-800">
+                    <img
+                      id="admin-hero-preview"
+                      src=""
+                      alt="Pratinjau hero banner"
+                      class="h-full w-full object-cover"
+                    />
+                    <span id="admin-hero-placeholder" class="hidden text-[11px] text-slate-500 dark:text-zinc-400">Tanpa gambar</span>
+                  </div>
+                  <div class="space-y-2">
+                    <input
+                      id="admin-hero-file"
+                      type="file"
+                      accept="image/*"
+                      class="block w-full text-xs text-slate-600 dark:text-zinc-400 file:mr-3 file:rounded-md file:border-0 file:bg-emerald-900 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-emerald-800"
+                    />
+                    <div class="flex flex-wrap items-center gap-3">
+                      <button
+                        id="admin-remove-hero-btn"
+                        type="button"
+                        class="text-xs font-medium text-red-700 hover:underline dark:text-red-400"
+                      >
+                        Hapus Gambar Hero
+                      </button>
+                      <span class="text-[11px] text-slate-500 dark:text-zinc-400">Rekomendasi 16:9.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+              <div>
+                <label for="admin-brand-name" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">Nama Brand</label>
+                <input
+                  id="admin-brand-name"
+                  type="text"
+                  required
+                  class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                />
+              </div>
+
+              <div>
+                <label for="admin-hero-eyebrow" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">Label Atas Hero (Opsional)</label>
+                <input
+                  id="admin-hero-eyebrow"
+                  type="text"
+                  placeholder="Kosongkan jika tidak perlu"
+                  class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                />
+              </div>
+
+              <div>
+                <label for="admin-default-theme" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                  Mode Tampilan Default
+                </label>
+                <select
+                  id="admin-default-theme"
+                  class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                >
+                  <option value="light">Mode Terang (Light)</option>
+                  <option value="dark">Mode Gelap (Dark)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="admin-hero-headline" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                Headline Hero Utama (Opsional)
+              </label>
+              <input
+                id="admin-hero-headline"
+                type="text"
+                placeholder="Kosongkan untuk menyembunyikan headline"
+                class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+              />
+            </div>
+
+            <div>
+              <label for="admin-hero-tagline" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                Tagline / Sub-headline Hero (Opsional)
+              </label>
+              <textarea
+                id="admin-hero-tagline"
+                rows="2"
+                placeholder="Kosongkan jika tidak ingin menampilkan deskripsi hero"
+                class="mt-1.5 w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+              ></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+              <div>
+                <label for="admin-hero-primary-cta" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                  Teks Tombol Utama Hero (Opsional)
+                </label>
+                <input
+                  id="admin-hero-primary-cta"
+                  type="text"
+                  placeholder="Kosongkan untuk sembunyikan tombol"
+                  class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                />
+              </div>
+
+              <div>
+                <label for="admin-hero-secondary-cta" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                  Teks Tombol Sekunder Hero (Opsional)
+                </label>
+                <input
+                  id="admin-hero-secondary-cta"
+                  type="text"
+                  placeholder="Kosongkan untuk sembunyikan tombol"
+                  class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                />
+              </div>
+
+              <div>
+                <label for="admin-footer-note" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                  Catatan Hak Cipta Footer (Opsional)
+                </label>
+                <input
+                  id="admin-footer-note"
+                  type="text"
+                  placeholder="Kosongkan jika tidak perlu catatan tambahan"
+                  class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                />
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-slate-200 pt-4 dark:border-zinc-800">
+              <span id="admin-branding-status" class="text-xs font-medium text-emerald-700 dark:text-emerald-400"></span>
+              <button
+                type="submit"
+                class="inline-flex h-10 items-center rounded-lg bg-emerald-900 px-5 text-sm font-semibold text-white hover:bg-emerald-800 dark:bg-emerald-700 dark:hover:bg-emerald-600"
+              >
+                Simpan Beranda &amp; Branding
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- TAB 2: KATALOG ALAT (HEADER + CRUD PRODUK) -->
+        <section id="admin-panel-products" class="hidden space-y-6">
+          <!-- Judul & Subjudul Seksi Katalog -->
+          <form id="admin-catalog-header-form" class="rounded-xl border border-slate-200 bg-white p-6 space-y-4 dark:border-zinc-800 dark:bg-zinc-900">
+            <h3 class="font-display text-base font-bold text-zinc-900 dark:text-zinc-100">Teks Judul Seksi Katalog</h3>
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div>
+                <label for="admin-catalog-title" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">Judul Seksi Katalog (Opsional)</label>
+                <input
+                  id="admin-catalog-title"
+                  type="text"
+                  placeholder="Kosongkan jika ingin menyembunyikan judul"
+                  class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                />
+              </div>
+              <div>
+                <label for="admin-catalog-subtitle" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">Deskripsi Seksi Katalog (Opsional)</label>
+                <input
+                  id="admin-catalog-subtitle"
+                  type="text"
+                  placeholder="Kosongkan jika tidak perlu deskripsi"
+                  class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                />
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button
+                type="submit"
+                class="inline-flex h-9 items-center rounded-lg bg-zinc-900 px-4 text-xs font-semibold text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+              >
+                Simpan Teks Katalog
+              </button>
+            </div>
+          </form>
+
+          <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+            <!-- Form Tambah / Edit Produk -->
+            <div class="lg:col-span-5">
+              <form id="admin-product-form" class="rounded-xl border border-slate-200 bg-white p-6 space-y-4 dark:border-zinc-800 dark:bg-zinc-900">
+                <div class="flex items-center justify-between">
+                  <h3 id="admin-product-form-title" class="font-display text-base font-bold text-zinc-900 dark:text-zinc-100">
+                    Tambah Produk Baru
+                  </h3>
+                  <button
+                    id="admin-cancel-edit-btn"
+                    type="button"
+                    class="hidden text-xs font-medium text-slate-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                  >
+                    Batal Edit
+                  </button>
+                </div>
+
+                <input id="admin-product-id" type="hidden" value="" />
+
+                <div>
+                  <label for="admin-product-name" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">Nama Unit Motor / Perlengkapan</label>
+                  <input
+                    id="admin-product-name"
+                    type="text"
+                    required
+                    placeholder="Contoh: Yamaha NMAX 155 Connected ABS"
+                    class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                </div>
+
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label for="admin-product-category" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                      Kategori
+                    </label>
+                    <select
+                      id="admin-product-category"
+                      class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                    >
+                      <option value="Matic Harian">Matic Harian</option>
+                      <option value="Maxi Scooter">Maxi Scooter</option>
+                      <option value="Sport &amp; Klasik">Sport &amp; Klasik</option>
+                      <option value="Trail">Trail</option>
+                      <option value="Aksesoris">Aksesoris</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="admin-product-status" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                      Status Ketersediaan
+                    </label>
+                    <select
+                      id="admin-product-status"
+                      class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                    >
+                      <option value="Tersedia">Tersedia</option>
+                      <option value="Habis">Habis</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="admin-product-price" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                    Harga Sewa per Hari (IDR)
+                  </label>
+                  <input
+                    id="admin-product-price"
+                    type="number"
+                    min="1000"
+                    step="500"
+                    required
+                    placeholder="Contoh: 120000"
+                    class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 font-mono text-sm text-zinc-900 tabular-nums focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                </div>
+
+                <div>
+                  <label for="admin-product-file" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                    Foto Produk (Upload Lokal)
+                  </label>
+                  <div class="mt-2 rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-zinc-800 dark:bg-zinc-950/60">
+                    <div class="mb-3 flex h-36 w-full items-center justify-center overflow-hidden rounded-md border border-slate-200 bg-white dark:border-zinc-700 dark:bg-zinc-900">
+                      <img
+                        id="admin-product-preview"
+                        src=""
+                        alt="Pratinjau foto produk"
+                        class="hidden h-full w-full object-cover"
+                      />
+                      <span id="admin-product-preview-placeholder" class="text-xs text-slate-400 dark:text-zinc-500">
+                        Belum ada foto dipilih
+                      </span>
+                    </div>
+                    <input
+                      id="admin-product-file"
+                      type="file"
+                      accept="image/*"
+                      class="block w-full text-xs text-slate-600 dark:text-zinc-400 file:mr-3 file:rounded-md file:border-0 file:bg-zinc-900 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-zinc-800 dark:file:bg-zinc-700"
+                    />
+                  </div>
+                </div>
+
+                <p id="admin-product-error" role="alert" class="hidden text-xs font-medium text-red-700 dark:text-red-400"></p>
+
+                <button
+                  id="admin-save-product-btn"
+                  type="submit"
+                  class="inline-flex h-10 w-full items-center justify-center rounded-lg bg-emerald-900 px-4 text-sm font-semibold text-white hover:bg-emerald-800 dark:bg-emerald-700 dark:hover:bg-emerald-600"
+                >
+                  Simpan Produk
+                </button>
+              </form>
+            </div>
+
+            <!-- Daftar Semua Produk -->
+            <div class="lg:col-span-7">
+              <div class="rounded-xl border border-slate-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+                <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4 dark:border-zinc-800">
+                  <h3 class="font-display text-base font-bold text-zinc-900 dark:text-zinc-100">Daftar Katalog Aktif</h3>
+                  <span id="admin-product-count" class="text-xs font-medium text-slate-500 dark:text-zinc-400 tabular-nums">
+                    0 item
+                  </span>
+                </div>
+                <ul id="admin-products-list" class="divide-y divide-slate-200 dark:divide-zinc-800">
+                  <!-- Rendered by AdminController -->
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: SYARAT & KETENTUAN -->
+        <section id="admin-panel-terms" class="hidden space-y-6">
+          <form id="admin-terms-header-form" class="rounded-xl border border-slate-200 bg-white p-6 space-y-4 dark:border-zinc-800 dark:bg-zinc-900">
+            <h3 class="font-display text-base font-bold text-zinc-900 dark:text-zinc-100">Judul Seksi Syarat &amp; Ketentuan</h3>
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div>
+                <label for="admin-terms-title" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">Judul Seksi (Opsional)</label>
+                <input
+                  id="admin-terms-title"
+                  type="text"
+                  placeholder="Kosongkan jika ingin menyembunyikan judul"
+                  class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                />
+              </div>
+              <div>
+                <label for="admin-terms-subtitle" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">Subjudul Seksi (Opsional)</label>
+                <input
+                  id="admin-terms-subtitle"
+                  type="text"
+                  placeholder="Kosongkan jika tidak perlu subjudul"
+                  class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                />
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button
+                type="submit"
+                class="inline-flex h-9 items-center rounded-lg bg-zinc-900 px-4 text-xs font-semibold text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+              >
+                Simpan Judul Ketentuan
+              </button>
+            </div>
+          </form>
+
+          <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+            <!-- Form Tambah / Edit Butir Syarat & Ketentuan -->
+            <div class="lg:col-span-5">
+              <form id="admin-term-form" class="rounded-xl border border-slate-200 bg-white p-6 space-y-4 dark:border-zinc-800 dark:bg-zinc-900">
+                <div class="flex items-center justify-between">
+                  <h3 id="admin-term-form-title" class="font-display text-base font-bold text-zinc-900 dark:text-zinc-100">
+                    Tambah Poin Ketentuan
+                  </h3>
+                  <button
+                    id="admin-cancel-term-edit-btn"
+                    type="button"
+                    class="hidden text-xs font-medium text-slate-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                  >
+                    Batal Edit
+                  </button>
+                </div>
+
+                <input id="admin-term-id" type="hidden" value="" />
+
+                <div>
+                  <label for="admin-term-title" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">Judul Poin</label>
+                  <input
+                    id="admin-term-title"
+                    type="text"
+                    required
+                    placeholder="Contoh: 05. Kerusakan & Kehilangan"
+                    class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                </div>
+
+                <div>
+                  <label for="admin-term-desc" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">Penjelasan</label>
+                  <textarea
+                    id="admin-term-desc"
+                    rows="3"
+                    required
+                    placeholder="Jelaskan ketentuan secara singkat dan jelas..."
+                    class="mt-1.5 w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  ></textarea>
+                </div>
+
+                <p id="admin-term-error" role="alert" class="hidden text-xs font-medium text-red-700 dark:text-red-400"></p>
+
+                <button
+                  id="admin-save-term-btn"
+                  type="submit"
+                  class="inline-flex h-10 w-full items-center justify-center rounded-lg bg-emerald-900 px-4 text-sm font-semibold text-white hover:bg-emerald-800 dark:bg-emerald-700 dark:hover:bg-emerald-600"
+                >
+                  Simpan Poin Ketentuan
+                </button>
+              </form>
+            </div>
+
+            <!-- Daftar Poin Syarat & Ketentuan -->
+            <div class="lg:col-span-7">
+              <div class="rounded-xl border border-slate-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+                <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4 dark:border-zinc-800">
+                  <h3 class="font-display text-base font-bold text-zinc-900 dark:text-zinc-100">Daftar Syarat &amp; Ketentuan</h3>
+                  <span id="admin-term-count" class="text-xs font-medium text-slate-500 dark:text-zinc-400 tabular-nums">
+                    0 poin
+                  </span>
+                </div>
+                <ul id="admin-terms-list" class="divide-y divide-slate-200 dark:divide-zinc-800">
+                  <!-- Rendered by AdminController -->
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: KONTAK, GARASI & MEDIA SOSIAL OPSIONAL -->
+        <section id="admin-panel-contact" class="hidden space-y-6">
+          <form id="admin-contact-form" class="rounded-xl border border-slate-200 bg-white p-6 space-y-6 dark:border-zinc-800 dark:bg-zinc-900">
+            <div>
+              <h3 class="font-display text-base font-bold text-zinc-900 dark:text-zinc-100">Informasi Kontak &amp; Garasi</h3>
+              <p class="mt-1 text-xs text-slate-500 dark:text-zinc-400">
+                Perbarui lokasi garasi, jam operasional, dan nomor WhatsApp penerima pesanan.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div>
+                <label for="admin-contact-title" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">Judul Kartu Kontak (Opsional)</label>
+                <input
+                  id="admin-contact-title"
+                  type="text"
+                  placeholder="Kosongkan jika tidak perlu judul"
+                  class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                />
+              </div>
+              <div>
+                <label for="admin-contact-subtitle" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">Subjudul Kontak (Opsional)</label>
+                <input
+                  id="admin-contact-subtitle"
+                  type="text"
+                  placeholder="Kosongkan jika tidak perlu subjudul"
+                  class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div>
+                <label for="admin-address" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                  Alamat Garasi / Lokasi Usaha (Opsional)
+                </label>
+                <textarea
+                  id="admin-address"
+                  rows="2"
+                  placeholder="Kosongkan jika tidak ingin menampilkan alamat"
+                  class="mt-1.5 w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                ></textarea>
+              </div>
+              <div class="space-y-4">
+                <div>
+                  <label for="admin-hours" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                    Jam Operasional Garasi (Opsional)
+                  </label>
+                  <input
+                    id="admin-hours"
+                    type="text"
+                    placeholder="Kosongkan jika tidak perlu jam buka"
+                    class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div>
+                <label for="admin-wa-number" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                  Nomor WhatsApp Tujuan Order (Format 628xxx)
+                </label>
+                <input
+                  id="admin-wa-number"
+                  type="text"
+                  required
+                  placeholder="6281234567890"
+                  class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 font-mono text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                />
+              </div>
+              <div>
+                <label for="admin-contact-cta" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                  Teks Tombol Kontak WhatsApp (Opsional)
+                </label>
+                <input
+                  id="admin-contact-cta"
+                  type="text"
+                  placeholder="Kosongkan untuk sembunyikan tombol WA"
+                  class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                />
+              </div>
+            </div>
+
+            <!-- Kunjungi Google Maps Opsional -->
+            <div class="border-t border-slate-200 pt-6 dark:border-zinc-800 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h4 class="font-display text-sm font-bold text-zinc-900 dark:text-zinc-100">
+                    Kunjungi Google Maps (Opsional)
+                  </h4>
+                  <p class="mt-0.5 text-xs text-slate-500 dark:text-zinc-400">
+                    Tempel link Google Maps toko/garasi atau klik Buat Otomatis dari Alamat. Kosongkan jika fitur tidak digunakan.
+                  </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button
+                    id="admin-autofill-maps-btn"
+                    type="button"
+                    class="inline-flex h-8 items-center rounded-md border border-slate-200 bg-white px-3 text-xs font-medium text-zinc-800 hover:bg-slate-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700"
+                  >
+                    Buat Otomatis dari Alamat
+                  </button>
+                  <button
+                    id="admin-clear-maps-btn"
+                    type="button"
+                    class="inline-flex h-8 items-center rounded-md border border-red-200 bg-white px-3 text-xs font-medium text-red-700 hover:bg-red-50 dark:border-red-900/60 dark:bg-zinc-900 dark:text-red-400 dark:hover:bg-red-950/60"
+                  >
+                    Kosongkan
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+                <div class="md:col-span-2">
+                  <label for="admin-google-maps-url" class="block text-xs font-medium text-zinc-800 dark:text-zinc-200">
+                    URL / Link Google Maps Toko
+                  </label>
+                  <input
+                    id="admin-google-maps-url"
+                    type="text"
+                    maxlength="500"
+                    placeholder="https://maps.app.goo.gl/... atau link Google Maps"
+                    class="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                </div>
+                <div>
+                  <label for="admin-google-maps-label" class="block text-xs font-medium text-zinc-800 dark:text-zinc-200">
+                    Teks Tombol Google Maps
+                  </label>
+                  <input
+                    id="admin-google-maps-label"
+                    type="text"
+                    maxlength="80"
+                    placeholder="Kunjungi Google Maps"
+                    class="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Media Sosial Opsional -->
+            <div class="border-t border-slate-200 pt-6 dark:border-zinc-800">
+              <h4 class="font-display text-sm font-bold text-zinc-900 dark:text-zinc-100">
+                Tautan Media Sosial (Opsional)
+              </h4>
+              <p class="mt-1 text-xs text-slate-500 dark:text-zinc-400">
+                Isi URL atau username (contoh: @dexxdigital). Kosongkan kolom jika platform tidak digunakan.
+              </p>
+
+              <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div>
+                  <label for="admin-social-instagram" class="block text-xs font-medium text-zinc-800 dark:text-zinc-200">Instagram</label>
+                  <input
+                    id="admin-social-instagram"
+                    type="text"
+                    placeholder="https://instagram.com/akun atau @akun"
+                    class="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                </div>
+                <div>
+                  <label for="admin-social-tiktok" class="block text-xs font-medium text-zinc-800 dark:text-zinc-200">TikTok</label>
+                  <input
+                    id="admin-social-tiktok"
+                    type="text"
+                    placeholder="https://tiktok.com/@akun atau @akun"
+                    class="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                </div>
+                <div>
+                  <label for="admin-social-facebook" class="block text-xs font-medium text-zinc-800 dark:text-zinc-200">Facebook</label>
+                  <input
+                    id="admin-social-facebook"
+                    type="text"
+                    placeholder="https://facebook.com/halaman"
+                    class="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                </div>
+                <div>
+                  <label for="admin-social-youtube" class="block text-xs font-medium text-zinc-800 dark:text-zinc-200">YouTube</label>
+                  <input
+                    id="admin-social-youtube"
+                    type="text"
+                    placeholder="https://youtube.com/@kanal"
+                    class="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                </div>
+                <div>
+                  <label for="admin-social-whatsapp" class="block text-xs font-medium text-zinc-800 dark:text-zinc-200">WhatsApp (Saluran / Link Khusus)</label>
+                  <input
+                    id="admin-social-whatsapp"
+                    type="text"
+                    placeholder="628xxx atau https://whatsapp.com/channel/..."
+                    class="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-slate-200 pt-4 dark:border-zinc-800">
+              <span id="admin-contact-status" class="text-xs font-medium text-emerald-700 dark:text-emerald-400"></span>
+              <button
+                type="submit"
+                class="inline-flex h-10 items-center rounded-lg bg-emerald-900 px-5 text-sm font-semibold text-white hover:bg-emerald-800 dark:bg-emerald-700 dark:hover:bg-emerald-600"
+              >
+                Simpan Kontak, Maps &amp; Medsos
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- TAB 4B: TENTANG KAMI, TESTIMONI & GALERI PENYEWA (SEMUA OPSIONAL) -->
+        <section id="admin-panel-community" class="hidden space-y-8">
+          <!-- 1. TENTANG KAMI (OPSIONAL) -->
+          <form id="admin-about-form" class="rounded-xl border border-slate-200 bg-white p-6 space-y-5 dark:border-zinc-800 dark:bg-zinc-900">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h3 class="font-display text-base font-bold text-zinc-900 dark:text-zinc-100">
+                  Tentang Kami (Opsional)
+                </h3>
+                <p class="mt-1 text-xs text-slate-500 dark:text-zinc-400">
+                  Ceritakan profil usaha dan keunggulan layanan Anda. Kosongkan seluruh kolom atau klik Kosongkan untuk menyembunyikan bagian Tentang Kami dari website.
+                </p>
+              </div>
+              <button
+                id="admin-clear-about-btn"
+                type="button"
+                class="inline-flex h-8 items-center rounded-md border border-red-200 bg-white px-3 text-xs font-medium text-red-700 hover:bg-red-50 dark:border-red-900/60 dark:bg-zinc-900 dark:text-red-400 dark:hover:bg-red-950/60"
+              >
+                Kosongkan Semua Tentang Kami
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div>
+                <label for="admin-about-title" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                  Judul Tentang Kami (Opsional)
+                </label>
+                <input
+                  id="admin-about-title"
+                  type="text"
+                  maxlength="120"
+                  placeholder="Contoh: Tentang Dexx Digital"
+                  class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                />
+              </div>
+              <div>
+                <label for="admin-about-subtitle" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                  Subjudul / Tagline Singkat (Opsional)
+                </label>
+                <input
+                  id="admin-about-subtitle"
+                  type="text"
+                  maxlength="300"
+                  placeholder="Contoh: Partner mobilitas harian &amp; wisata terpercaya"
+                  class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="admin-about-description" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                Deskripsi Usaha (Opsional)
+              </label>
+              <textarea
+                id="admin-about-description"
+                rows="3"
+                maxlength="1500"
+                placeholder="Tuliskan cerita usaha, standar perawatan unit, atau layanan antar-jemput..."
+                class="mt-1.5 w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+              ></textarea>
+            </div>
+
+            <div class="border-t border-slate-200 pt-4 dark:border-zinc-800 space-y-3">
+              <div>
+                <h4 class="font-display text-sm font-bold text-zinc-900 dark:text-zinc-100">
+                  Poin Keunggulan / Statistik Singkat (Maks. 4, Opsional)
+                </h4>
+                <p class="mt-0.5 text-xs text-slate-500 dark:text-zinc-400">
+                  Isi angka/nilai singkat dan keterangannya. Biarkan kosong pada baris yang tidak ingin ditampilkan.
+                </p>
+              </div>
+              <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+                <div class="grid grid-cols-5 gap-2">
+                  <input
+                    id="admin-highlight-value-0"
+                    type="text"
+                    maxlength="60"
+                    placeholder="Nilai 1 (mis: 20+ Unit)"
+                    aria-label="Nilai keunggulan 1"
+                    class="col-span-2 h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                  <input
+                    id="admin-highlight-label-0"
+                    type="text"
+                    maxlength="60"
+                    placeholder="Keterangan 1 (mis: Armada Siap Pakai)"
+                    aria-label="Keterangan keunggulan 1"
+                    class="col-span-3 h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                </div>
+                <div class="grid grid-cols-5 gap-2">
+                  <input
+                    id="admin-highlight-value-1"
+                    type="text"
+                    maxlength="60"
+                    placeholder="Nilai 2 (mis: Servis Rutin)"
+                    aria-label="Nilai keunggulan 2"
+                    class="col-span-2 h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                  <input
+                    id="admin-highlight-label-1"
+                    type="text"
+                    maxlength="60"
+                    placeholder="Keterangan 2 (mis: Cek Mesin &amp; Ban)"
+                    aria-label="Keterangan keunggulan 2"
+                    class="col-span-3 h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                </div>
+                <div class="grid grid-cols-5 gap-2">
+                  <input
+                    id="admin-highlight-value-2"
+                    type="text"
+                    maxlength="60"
+                    placeholder="Nilai 3 (opsional)"
+                    aria-label="Nilai keunggulan 3"
+                    class="col-span-2 h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                  <input
+                    id="admin-highlight-label-2"
+                    type="text"
+                    maxlength="60"
+                    placeholder="Keterangan 3 (opsional)"
+                    aria-label="Keterangan keunggulan 3"
+                    class="col-span-3 h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                </div>
+                <div class="grid grid-cols-5 gap-2">
+                  <input
+                    id="admin-highlight-value-3"
+                    type="text"
+                    maxlength="60"
+                    placeholder="Nilai 4 (opsional)"
+                    aria-label="Nilai keunggulan 4"
+                    class="col-span-2 h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                  <input
+                    id="admin-highlight-label-3"
+                    type="text"
+                    maxlength="60"
+                    placeholder="Keterangan 4 (opsional)"
+                    aria-label="Keterangan keunggulan 4"
+                    class="col-span-3 h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4 dark:border-zinc-800">
+              <span id="admin-about-status" class="text-xs font-medium text-emerald-700 dark:text-emerald-400"></span>
+              <button
+                type="submit"
+                class="inline-flex h-10 items-center rounded-lg bg-emerald-900 px-5 text-sm font-semibold text-white hover:bg-emerald-800 dark:bg-emerald-700 dark:hover:bg-emerald-600"
+              >
+                Simpan Tentang Kami
+              </button>
+            </div>
+          </form>
+
+          <!-- 2. TESTIMONI CLIENT (OPSIONAL) -->
+          <div class="space-y-4">
+            <form id="admin-testimonials-header-form" class="rounded-xl border border-slate-200 bg-white p-6 space-y-4 dark:border-zinc-800 dark:bg-zinc-900">
+              <div>
+                <h3 class="font-display text-base font-bold text-zinc-900 dark:text-zinc-100">
+                  Seksi Testimoni / Ulasan Client (Opsional)
+                </h3>
+                <p class="mt-0.5 text-xs text-slate-500 dark:text-zinc-400">
+                  Seksi testimoni akan otomatis disembunyikan apabila daftar ulasan di bawah kosong.
+                </p>
+              </div>
+              <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div>
+                  <label for="admin-testimonials-title" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">Judul Seksi Testimoni (Opsional)</label>
+                  <input
+                    id="admin-testimonials-title"
+                    type="text"
+                    maxlength="120"
+                    placeholder="Kosongkan jika ingin disembunyikan"
+                    class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                </div>
+                <div>
+                  <label for="admin-testimonials-subtitle" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">Subjudul Testimoni (Opsional)</label>
+                  <input
+                    id="admin-testimonials-subtitle"
+                    type="text"
+                    maxlength="300"
+                    placeholder="Kosongkan jika tidak perlu subjudul"
+                    class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                </div>
+              </div>
+              <div class="flex justify-end">
+                <button
+                  type="submit"
+                  class="inline-flex h-9 items-center rounded-lg bg-zinc-900 px-4 text-xs font-semibold text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+                >
+                  Simpan Judul Testimoni
+                </button>
+              </div>
+            </form>
+
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+              <div class="lg:col-span-5">
+                <form id="admin-testimonial-form" class="rounded-xl border border-slate-200 bg-white p-6 space-y-4 dark:border-zinc-800 dark:bg-zinc-900">
+                  <div class="flex items-center justify-between">
+                    <h4 id="admin-testimonial-form-title" class="font-display text-sm font-bold text-zinc-900 dark:text-zinc-100">
+                      Tambah Ulasan Client
+                    </h4>
+                    <button
+                      id="admin-cancel-testimonial-edit-btn"
+                      type="button"
+                      class="hidden text-xs font-medium text-slate-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                    >
+                      Batal Edit
+                    </button>
+                  </div>
+
+                  <input id="admin-testimonial-id" type="hidden" value="" />
+
+                  <div>
+                    <label for="admin-testimonial-author" class="block text-xs font-medium text-zinc-800 dark:text-zinc-200">Nama Penyewa</label>
+                    <input
+                      id="admin-testimonial-author"
+                      type="text"
+                      required
+                      maxlength="100"
+                      placeholder="Contoh: Raka Pratama"
+                      class="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                    />
+                  </div>
+
+                  <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div>
+                      <label for="admin-testimonial-unit" class="block text-xs font-medium text-zinc-800 dark:text-zinc-200">Unit yang Disewa (Opsional)</label>
+                      <input
+                        id="admin-testimonial-unit"
+                        type="text"
+                        maxlength="120"
+                        placeholder="Contoh: Yamaha NMAX 155"
+                        class="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                      />
+                    </div>
+                    <div>
+                      <label for="admin-testimonial-rating" class="block text-xs font-medium text-zinc-800 dark:text-zinc-200">Rating Bintang</label>
+                      <select
+                        id="admin-testimonial-rating"
+                        class="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                      >
+                        <option value="5">5 Bintang (Sangat Puas)</option>
+                        <option value="4">4 Bintang (Puas)</option>
+                        <option value="3">3 Bintang (Cukup)</option>
+                        <option value="2">2 Bintang (Kurang)</option>
+                        <option value="1">1 Bintang</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="admin-testimonial-comment" class="block text-xs font-medium text-zinc-800 dark:text-zinc-200">Isi Testimoni / Ulasan</label>
+                    <textarea
+                      id="admin-testimonial-comment"
+                      rows="3"
+                      required
+                      maxlength="600"
+                      placeholder="Tuliskan pengalaman pelanggan..."
+                      class="mt-1 w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                    ></textarea>
+                  </div>
+
+                  <p id="admin-testimonial-error" role="alert" class="hidden text-xs font-medium text-red-700 dark:text-red-400"></p>
+
+                  <button
+                    id="admin-save-testimonial-btn"
+                    type="submit"
+                    class="inline-flex h-10 w-full items-center justify-center rounded-lg bg-emerald-900 px-4 text-sm font-semibold text-white hover:bg-emerald-800 dark:bg-emerald-700 dark:hover:bg-emerald-600"
+                  >
+                    Simpan Testimoni
+                  </button>
+                </form>
+              </div>
+
+              <div class="lg:col-span-7">
+                <div class="rounded-xl border border-slate-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+                  <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4 dark:border-zinc-800">
+                    <h4 class="font-display text-sm font-bold text-zinc-900 dark:text-zinc-100">Daftar Testimoni Client</h4>
+                    <span id="admin-testimonial-count" class="text-xs font-medium text-slate-500 dark:text-zinc-400 tabular-nums">
+                      0 ulasan
+                    </span>
+                  </div>
+                  <ul id="admin-testimonials-list" class="divide-y divide-slate-200 dark:divide-zinc-800">
+                    <!-- Rendered by AdminController -->
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. GALERI PENYEWA (OPSIONAL) -->
+          <div class="space-y-4">
+            <form id="admin-gallery-header-form" class="rounded-xl border border-slate-200 bg-white p-6 space-y-4 dark:border-zinc-800 dark:bg-zinc-900">
+              <div>
+                <h3 class="font-display text-base font-bold text-zinc-900 dark:text-zinc-100">
+                  Galeri Penyewa &amp; Dokumentasi Client (Opsional)
+                </h3>
+                <p class="mt-0.5 text-xs text-slate-500 dark:text-zinc-400">
+                  Tampilkan foto pelanggan yang pernah menyewa beserta testimoni singkatnya. Seksi galeri otomatis sembunyi jika daftar kosong.
+                </p>
+              </div>
+              <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div>
+                  <label for="admin-gallery-title" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">Judul Seksi Galeri (Opsional)</label>
+                  <input
+                    id="admin-gallery-title"
+                    type="text"
+                    maxlength="120"
+                    placeholder="Kosongkan jika ingin disembunyikan"
+                    class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                </div>
+                <div>
+                  <label for="admin-gallery-subtitle" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">Subjudul Galeri (Opsional)</label>
+                  <input
+                    id="admin-gallery-subtitle"
+                    type="text"
+                    maxlength="300"
+                    placeholder="Kosongkan jika tidak perlu subjudul"
+                    class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                </div>
+              </div>
+              <div class="flex justify-end">
+                <button
+                  type="submit"
+                  class="inline-flex h-9 items-center rounded-lg bg-zinc-900 px-4 text-xs font-semibold text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+                >
+                  Simpan Judul Galeri
+                </button>
+              </div>
+            </form>
+
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+              <div class="lg:col-span-5">
+                <form id="admin-gallery-form" class="rounded-xl border border-slate-200 bg-white p-6 space-y-4 dark:border-zinc-800 dark:bg-zinc-900" novalidate>
+                  <div class="flex items-center justify-between">
+                    <h4 id="admin-gallery-form-title" class="font-display text-sm font-bold text-zinc-900 dark:text-zinc-100">
+                      Tambah Foto Galeri Penyewa
+                    </h4>
+                    <button
+                      id="admin-cancel-gallery-edit-btn"
+                      type="button"
+                      class="hidden text-xs font-medium text-slate-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                    >
+                      Batal Edit
+                    </button>
+                  </div>
+
+                  <input id="admin-gallery-id" type="hidden" value="" />
+
+                  <div>
+                    <label for="admin-gallery-file" class="block text-xs font-medium text-zinc-800 dark:text-zinc-200">
+                      Foto Momen Penyewa (Upload Lokal, Opsional)
+                    </label>
+                    <div class="mt-2 rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-zinc-800 dark:bg-zinc-950/60">
+                      <div class="mb-3 flex h-36 w-full items-center justify-center overflow-hidden rounded-md border border-slate-200 bg-white dark:border-zinc-700 dark:bg-zinc-900">
+                        <img
+                          id="admin-gallery-preview"
+                          src=""
+                          alt="Pratinjau foto galeri"
+                          class="hidden h-full w-full object-cover"
+                        />
+                        <span id="admin-gallery-preview-placeholder" class="text-xs text-slate-400 dark:text-zinc-500">
+                          Belum ada foto dipilih
+                        </span>
+                      </div>
+                      <div class="space-y-2">
+                        <input
+                          id="admin-gallery-file"
+                          type="file"
+                          accept="image/*"
+                          class="block w-full text-xs text-slate-600 dark:text-zinc-400 file:mr-3 file:rounded-md file:border-0 file:bg-zinc-900 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-zinc-800 dark:file:bg-zinc-700"
+                        />
+                        <button
+                          id="admin-remove-gallery-img-btn"
+                          type="button"
+                          class="text-xs font-medium text-red-700 hover:underline dark:text-red-400"
+                        >
+                          Hapus Foto Galeri
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div>
+                      <label for="admin-gallery-client" class="block text-xs font-medium text-zinc-800 dark:text-zinc-200">Nama Client (Opsional)</label>
+                      <input
+                        id="admin-gallery-client"
+                        type="text"
+                        maxlength="100"
+                        placeholder="Contoh: Nanda &amp; Tim"
+                        class="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                      />
+                    </div>
+                    <div>
+                      <label for="admin-gallery-unit" class="block text-xs font-medium text-zinc-800 dark:text-zinc-200">Unit yang Disewa (Opsional)</label>
+                      <input
+                        id="admin-gallery-unit"
+                        type="text"
+                        maxlength="120"
+                        placeholder="Contoh: Vespa Sprint 150"
+                        class="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="admin-gallery-caption" class="block text-xs font-medium text-zinc-800 dark:text-zinc-200">Testimoni / Cerita Singkat (Opsional)</label>
+                    <textarea
+                      id="admin-gallery-caption"
+                      rows="2"
+                      maxlength="500"
+                      placeholder="Cerita perjalanan atau kesan penyewa..."
+                      class="mt-1 w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                    ></textarea>
+                  </div>
+
+                  <p id="admin-gallery-error" role="alert" class="hidden text-xs font-medium text-red-700 dark:text-red-400"></p>
+
+                  <button
+                    id="admin-save-gallery-btn"
+                    type="submit"
+                    class="inline-flex h-10 w-full items-center justify-center rounded-lg bg-emerald-900 px-4 text-sm font-semibold text-white hover:bg-emerald-800 dark:bg-emerald-700 dark:hover:bg-emerald-600"
+                  >
+                    Simpan Item Galeri
+                  </button>
+                </form>
+              </div>
+
+              <div class="lg:col-span-7">
+                <div class="rounded-xl border border-slate-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+                  <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4 dark:border-zinc-800">
+                    <h4 class="font-display text-sm font-bold text-zinc-900 dark:text-zinc-100">Daftar Galeri Penyewa</h4>
+                    <span id="admin-gallery-count" class="text-xs font-medium text-slate-500 dark:text-zinc-400 tabular-nums">
+                      0 foto
+                    </span>
+                  </div>
+                  <ul id="admin-gallery-list" class="divide-y divide-slate-200 dark:divide-zinc-800">
+                    <!-- Rendered by AdminController -->
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: KERANJANG SEWA & FORMULIR PEMESANAN -->
+        <section id="admin-panel-checkout" class="hidden space-y-6">
+          <form id="admin-checkout-form" class="rounded-xl border border-slate-200 bg-white p-6 space-y-6 dark:border-zinc-800 dark:bg-zinc-900" novalidate>
+            <div>
+              <h3 class="font-display text-base font-bold text-zinc-900 dark:text-zinc-100">Pengaturan Keranjang Sewa &amp; Formulir Pemesanan</h3>
+              <p class="mt-1 text-xs text-slate-500 dark:text-zinc-400">
+                Ubah judul modal keranjang, daftar opsi metode pengambilan, label input formulir, kolom catatan opsional, dan teks pesan WhatsApp.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div>
+                <label for="admin-checkout-modal-title" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">Judul Modal Keranjang</label>
+                <input
+                  id="admin-checkout-modal-title"
+                  type="text"
+                  required
+                  maxlength="120"
+                  class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                />
+              </div>
+              <div>
+                <label for="admin-checkout-modal-subtitle" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">Subjudul Modal Keranjang</label>
+                <input
+                  id="admin-checkout-modal-subtitle"
+                  type="text"
+                  maxlength="300"
+                  class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+              <div>
+                <label for="admin-checkout-form-title" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">Judul Seksi Formulir</label>
+                <input
+                  id="admin-checkout-form-title"
+                  type="text"
+                  required
+                  maxlength="100"
+                  class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                />
+              </div>
+              <div>
+                <label for="admin-checkout-submit-label" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">Teks Tombol Kirim Pesanan</label>
+                <input
+                  id="admin-checkout-submit-label"
+                  type="text"
+                  required
+                  maxlength="80"
+                  class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                />
+              </div>
+              <div>
+                <label for="admin-checkout-max-days" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">Batas Maksimal Hari Sewa</label>
+                <input
+                  id="admin-checkout-max-days"
+                  type="number"
+                  min="1"
+                  max="365"
+                  required
+                  class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 font-mono text-sm text-zinc-900 tabular-nums focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                />
+              </div>
+            </div>
+
+            <!-- Metode Pengambilan Dinamis -->
+            <div class="border-t border-slate-200 pt-6 dark:border-zinc-800">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h4 class="font-display text-sm font-bold text-zinc-900 dark:text-zinc-100">Pilihan Metode Pengambilan</h4>
+                  <p class="mt-0.5 text-xs text-slate-500 dark:text-zinc-400">
+                    Tambah, ubah, atau hapus opsi metode pengambilan yang tampil pada dropdown pemesanan (minimal 1, maksimal 10 opsi).
+                  </p>
+                </div>
+                <button
+                  id="admin-add-pickup-method-btn"
+                  type="button"
+                  class="inline-flex h-9 items-center rounded-lg border border-slate-200 bg-white px-3.5 text-xs font-semibold text-zinc-800 hover:bg-slate-50 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:bg-zinc-800"
+                >
+                  + Tambah Metode
+                </button>
+              </div>
+
+              <div id="admin-pickup-methods-list" class="mt-4 space-y-2.5">
+                <!-- Rendered by AdminController -->
+              </div>
+            </div>
+
+            <!-- Label & Placeholder Kolom Formulir Pemesanan -->
+            <div class="border-t border-slate-200 pt-6 dark:border-zinc-800 space-y-4">
+              <div>
+                <h4 class="font-display text-sm font-bold text-zinc-900 dark:text-zinc-100">Label &amp; Placeholder Formulir Pemesanan</h4>
+                <p class="mt-0.5 text-xs text-slate-500 dark:text-zinc-400">
+                  Sesuaikan teks label dan contoh pengisian pada formulir data pemesan.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div>
+                  <label for="admin-checkout-name-label" class="block text-xs font-medium text-zinc-800 dark:text-zinc-200">Label Nama Pemesan</label>
+                  <input
+                    id="admin-checkout-name-label"
+                    type="text"
+                    required
+                    maxlength="80"
+                    class="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                </div>
+                <div>
+                  <label for="admin-checkout-name-placeholder" class="block text-xs font-medium text-zinc-800 dark:text-zinc-200">Placeholder Nama Pemesan</label>
+                  <input
+                    id="admin-checkout-name-placeholder"
+                    type="text"
+                    maxlength="120"
+                    class="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                </div>
+                <div>
+                  <label for="admin-checkout-wa-label" class="block text-xs font-medium text-zinc-800 dark:text-zinc-200">Label Nomor WhatsApp</label>
+                  <input
+                    id="admin-checkout-wa-label"
+                    type="text"
+                    required
+                    maxlength="80"
+                    class="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                </div>
+                <div>
+                  <label for="admin-checkout-wa-placeholder" class="block text-xs font-medium text-zinc-800 dark:text-zinc-200">Placeholder Nomor WhatsApp</label>
+                  <input
+                    id="admin-checkout-wa-placeholder"
+                    type="text"
+                    maxlength="120"
+                    class="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+                <div>
+                  <label for="admin-checkout-pickup-date-label" class="block text-xs font-medium text-zinc-800 dark:text-zinc-200">Label Tanggal Ambil</label>
+                  <input
+                    id="admin-checkout-pickup-date-label"
+                    type="text"
+                    required
+                    maxlength="80"
+                    class="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                </div>
+                <div>
+                  <label for="admin-checkout-return-date-label" class="block text-xs font-medium text-zinc-800 dark:text-zinc-200">Label Tanggal Kembali</label>
+                  <input
+                    id="admin-checkout-return-date-label"
+                    type="text"
+                    required
+                    maxlength="80"
+                    class="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                </div>
+                <div>
+                  <label for="admin-checkout-method-label" class="block text-xs font-medium text-zinc-800 dark:text-zinc-200">Label Metode Pengambilan</label>
+                  <input
+                    id="admin-checkout-method-label"
+                    type="text"
+                    required
+                    maxlength="80"
+                    class="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Kolom Tambahan: Catatan / Alamat Pengantaran -->
+            <div class="border-t border-slate-200 pt-6 dark:border-zinc-800 space-y-4">
+              <div>
+                <h4 class="font-display text-sm font-bold text-zinc-900 dark:text-zinc-100">Kolom Tambahan (Catatan / Alamat Pengantaran)</h4>
+                <p class="mt-0.5 text-xs text-slate-500 dark:text-zinc-400">
+                  Aktifkan kolom teks tambahan pada formulir pemesanan jika penyewa perlu menuliskan alamat kurir atau catatan khusus.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+                <div>
+                  <label for="admin-checkout-notes-mode" class="block text-xs font-medium text-zinc-800 dark:text-zinc-200">Status Kolom Tambahan</label>
+                  <select
+                    id="admin-checkout-notes-mode"
+                    class="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  >
+                    <option value="hidden">Nonaktif (Disembunyikan)</option>
+                    <option value="optional">Aktif (Opsional)</option>
+                    <option value="required">Aktif (Wajib Diisi)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="admin-checkout-notes-label" class="block text-xs font-medium text-zinc-800 dark:text-zinc-200">Label Kolom Tambahan</label>
+                  <input
+                    id="admin-checkout-notes-label"
+                    type="text"
+                    required
+                    maxlength="80"
+                    class="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                </div>
+                <div>
+                  <label for="admin-checkout-notes-placeholder" class="block text-xs font-medium text-zinc-800 dark:text-zinc-200">Placeholder Kolom Tambahan</label>
+                  <input
+                    id="admin-checkout-notes-placeholder"
+                    type="text"
+                    maxlength="200"
+                    class="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Template Pesan WhatsApp -->
+            <div class="border-t border-slate-200 pt-6 dark:border-zinc-800 space-y-4">
+              <div>
+                <h4 class="font-display text-sm font-bold text-zinc-900 dark:text-zinc-100">Template Pesan WhatsApp Pesanan</h4>
+                <p class="mt-0.5 text-xs text-slate-500 dark:text-zinc-400">
+                  Atur kalimat pembuka dan penutup pada ringkasan pesanan yang dikirim ke WhatsApp Admin.
+                </p>
+              </div>
+              <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div>
+                  <label for="admin-checkout-wa-intro" class="block text-xs font-medium text-zinc-800 dark:text-zinc-200">Kalimat Pembuka Pesan</label>
+                  <textarea
+                    id="admin-checkout-wa-intro"
+                    rows="2"
+                    maxlength="300"
+                    class="mt-1 w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  ></textarea>
+                </div>
+                <div>
+                  <label for="admin-checkout-wa-closing" class="block text-xs font-medium text-zinc-800 dark:text-zinc-200">Kalimat Penutup Pesan</label>
+                  <textarea
+                    id="admin-checkout-wa-closing"
+                    rows="2"
+                    maxlength="300"
+                    class="mt-1 w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4 dark:border-zinc-800">
+              <span id="admin-checkout-status" class="text-xs font-medium text-emerald-700 dark:text-emerald-400"></span>
+              <button
+                type="submit"
+                class="inline-flex h-10 items-center rounded-lg bg-emerald-900 px-5 text-sm font-semibold text-white hover:bg-emerald-800 dark:bg-emerald-700 dark:hover:bg-emerald-600"
+              >
+                Simpan Pengaturan Pemesanan
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- TAB 6: RESET / EXPORT DATA / SANDI ADMIN -->
+        <section id="admin-panel-data" class="hidden space-y-6">
+          <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div class="rounded-xl border border-slate-200 bg-white p-6 space-y-4 dark:border-zinc-800 dark:bg-zinc-900">
+              <h3 class="font-display text-base font-bold text-zinc-900 dark:text-zinc-100">Cadangkan &amp; Pulihkan Data JSON</h3>
+              <p class="text-sm text-slate-600 dark:text-zinc-400">
+                Unduh seluruh konfigurasi branding, syarat ketentuan, medsos, dan daftar katalog dalam format JSON sebagai cadangan lokal.
+              </p>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button
+                  id="admin-sync-cloud-btn"
+                  type="button"
+                  class="inline-flex h-10 items-center rounded-lg bg-emerald-900 px-4 text-sm font-semibold text-white hover:bg-emerald-800 dark:bg-emerald-700 dark:hover:bg-emerald-600"
+                >
+                  Sinkronkan ke Firestore
+                </button>
+                <button
+                  id="admin-export-json-btn"
+                  type="button"
+                  class="inline-flex h-10 items-center rounded-lg bg-zinc-900 px-4 text-sm font-semibold text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+                >
+                  Export Data JSON
+                </button>
+                <label
+                  for="admin-import-json-input"
+                  class="inline-flex h-10 cursor-pointer items-center rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-zinc-900 hover:bg-slate-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700"
+                >
+                  Import Data JSON
+                  <input id="admin-import-json-input" type="file" accept="application/json" class="sr-only" />
+                </label>
+              </div>
+              <p id="admin-data-feedback" class="text-xs font-medium text-emerald-700 dark:text-emerald-400"></p>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 bg-white p-6 space-y-4 dark:border-zinc-800 dark:bg-zinc-900">
+              <h3 class="font-display text-base font-bold text-zinc-900 dark:text-zinc-100">Reset ke Pengaturan Awal</h3>
+              <p class="text-sm text-slate-600 dark:text-zinc-400">
+                Mengembalikan nama brand Dexx Digital, foto hero, syarat ketentuan, kontak garasi, dan 7 unit katalog awal ke kondisi standar template.
+              </p>
+              <div class="pt-2">
+                <button
+                  id="admin-reset-trigger-btn"
+                  type="button"
+                  class="inline-flex h-10 items-center rounded-lg border border-red-300 bg-red-50 px-4 text-sm font-semibold text-red-800 hover:bg-red-100 dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-300 dark:hover:bg-red-900/50"
+                >
+                  Reset ke Pengaturan Awal
+                </button>
+                <div id="admin-reset-confirm-bar" class="hidden mt-3 flex flex-wrap items-center gap-3 rounded-lg border border-red-200 bg-red-50 p-3 dark:border-red-900/60 dark:bg-red-950/60">
+                  <span class="text-xs font-medium text-red-900 dark:text-red-200">Yakin reset semua data saat ini?</span>
+                  <button
+                    id="admin-reset-confirm-btn"
+                    type="button"
+                    class="inline-flex h-8 items-center rounded bg-red-700 px-3 text-xs font-semibold text-white hover:bg-red-800"
+                  >
+                    Ya, Reset Sekarang
+                  </button>
+                  <button
+                    id="admin-reset-cancel-btn"
+                    type="button"
+                    class="inline-flex h-8 items-center rounded border border-slate-300 bg-white px-3 text-xs font-medium text-zinc-800 hover:bg-slate-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
+                  >
+                    Batal
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form id="admin-change-pin-form" class="rounded-xl border border-slate-200 bg-white p-6 space-y-4 dark:border-zinc-800 dark:bg-zinc-900" novalidate>
+            <div>
+              <h3 class="font-display text-base font-bold text-zinc-900 dark:text-zinc-100">Ubah Sandi / PIN Admin</h3>
+              <p class="mt-1 text-xs text-slate-500 dark:text-zinc-400">
+                Perbarui sandi atau PIN akses Dashboard Admin yang tersimpan aman di Firebase Firestore (4 hingga 64 karakter).
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+              <div>
+                <label for="admin-current-pin" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                  Sandi / PIN Saat Ini
+                </label>
+                <input
+                  id="admin-current-pin"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="Masukkan sandi saat ini"
+                  class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                />
+              </div>
+              <div>
+                <label for="admin-new-pin" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                  Sandi / PIN Baru
+                </label>
+                <input
+                  id="admin-new-pin"
+                  type="password"
+                  autocomplete="new-password"
+                  required
+                  minlength="4"
+                  maxlength="64"
+                  placeholder="Minimal 4 karakter"
+                  class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                />
+              </div>
+              <div>
+                <label for="admin-confirm-pin" class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                  Konfirmasi Sandi / PIN Baru
+                </label>
+                <input
+                  id="admin-confirm-pin"
+                  type="password"
+                  autocomplete="new-password"
+                  required
+                  minlength="4"
+                  maxlength="64"
+                  placeholder="Ulangi sandi baru"
+                  class="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-zinc-900 focus:border-emerald-700 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4 dark:border-zinc-800">
+              <p id="admin-pin-status" class="text-xs font-medium text-emerald-700 dark:text-emerald-400"></p>
+              <button
+                type="submit"
+                class="inline-flex h-10 items-center rounded-lg bg-emerald-900 px-5 text-sm font-semibold text-white hover:bg-emerald-800 dark:bg-emerald-700 dark:hover:bg-emerald-600"
+              >
+                Simpan Sandi Baru
+              </button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+
+    <!-- ==================== NON-BLOCKING TOAST NOTIFICATION ==================== -->
+    <div
+      id="toast-container"
+      aria-live="polite"
+      class="pointer-events-none fixed bottom-5 right-5 z-50 flex flex-col gap-2"
+    ></div>
+
+    <!-- Vanilla JS Entry Point -->
+    <script type="module" src="./src/js/main.js"></script>
+  </body>
+</html>

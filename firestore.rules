@@ -1,0 +1,406 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default-Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ==================== PRIMITIF VALIDASI GLOBAL ====================
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isGoogleAdmin() {
+      return isSignedIn() &&
+        request.auth.token.email_verified == true && (
+          request.auth.token.email == 'fahrikil.123@gmail.com' ||
+          exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        );
+    }
+
+    function isMatchingConfiguredPin(pin) {
+      return (
+        exists(/databases/$(database)/documents/admin_config/security) &&
+        get(/databases/$(database)/documents/admin_config/security).data.pin == pin
+      ) || (
+        !exists(/databases/$(database)/documents/admin_config/security) &&
+        pin == 'admin123'
+      );
+    }
+
+    function isValidPinSession() {
+      return existsAfter(/databases/$(database)/documents/admin_sessions/active) &&
+        getAfter(/databases/$(database)/documents/admin_sessions/active).data.updatedAt == request.time &&
+        isMatchingConfiguredPin(
+          getAfter(/databases/$(database)/documents/admin_sessions/active).data.pin
+        );
+    }
+
+    function isAdmin() {
+      return isGoogleAdmin() || isValidPinSession();
+    }
+
+    // ==================== HELPER VALIDASI ENTITAS ====================
+    function isValidSocialLinks(social) {
+      return social is map &&
+        social.keys().hasAll(['instagram', 'tiktok', 'facebook', 'youtube', 'whatsapp']) &&
+        social.keys().hasOnly(['instagram', 'tiktok', 'facebook', 'youtube', 'whatsapp']) &&
+        social.instagram is string && social.instagram.size() <= 300 &&
+        social.tiktok is string && social.tiktok.size() <= 300 &&
+        social.facebook is string && social.facebook.size() <= 300 &&
+        social.youtube is string && social.youtube.size() <= 300 &&
+        social.whatsapp is string && social.whatsapp.size() <= 300;
+    }
+
+    function isValidCheckoutConfig(cfg) {
+      return cfg is map &&
+        cfg.keys().hasOnly([
+          'modalTitle', 'modalSubtitle', 'formTitle',
+          'customerNameLabel', 'customerNamePlaceholder',
+          'customerWaLabel', 'customerWaPlaceholder',
+          'pickupDateLabel', 'returnDateLabel',
+          'pickupMethodLabel', 'pickupMethods',
+          'notesEnabled', 'notesRequired', 'notesLabel', 'notesPlaceholder',
+          'maxRentalDays', 'submitButtonLabel', 'waMessageIntro', 'waMessageClosing'
+        ]) &&
+        cfg.modalTitle is string && cfg.modalTitle.size() >= 1 && cfg.modalTitle.size() <= 120 &&
+        cfg.modalSubtitle is string && cfg.modalSubtitle.size() <= 300 &&
+        cfg.formTitle is string && cfg.formTitle.size() >= 1 && cfg.formTitle.size() <= 100 &&
+        cfg.customerNameLabel is string && cfg.customerNameLabel.size() >= 1 && cfg.customerNameLabel.size() <= 80 &&
+        cfg.customerNamePlaceholder is string && cfg.customerNamePlaceholder.size() <= 120 &&
+        cfg.customerWaLabel is string && cfg.customerWaLabel.size() >= 1 && cfg.customerWaLabel.size() <= 80 &&
+        cfg.customerWaPlaceholder is string && cfg.customerWaPlaceholder.size() <= 120 &&
+        cfg.pickupDateLabel is string && cfg.pickupDateLabel.size() >= 1 && cfg.pickupDateLabel.size() <= 80 &&
+        cfg.returnDateLabel is string && cfg.returnDateLabel.size() >= 1 && cfg.returnDateLabel.size() <= 80 &&
+        cfg.pickupMethodLabel is string && cfg.pickupMethodLabel.size() >= 1 && cfg.pickupMethodLabel.size() <= 80 &&
+        cfg.pickupMethods is list && cfg.pickupMethods.size() >= 1 && cfg.pickupMethods.size() <= 10 &&
+        cfg.pickupMethods[0] is string && cfg.pickupMethods[0].size() >= 1 && cfg.pickupMethods[0].size() <= 100 &&
+        cfg.notesEnabled is bool &&
+        cfg.notesRequired is bool &&
+        cfg.notesLabel is string && cfg.notesLabel.size() >= 1 && cfg.notesLabel.size() <= 80 &&
+        cfg.notesPlaceholder is string && cfg.notesPlaceholder.size() <= 200 &&
+        cfg.maxRentalDays is number && cfg.maxRentalDays >= 1 && cfg.maxRentalDays <= 365 &&
+        cfg.submitButtonLabel is string && cfg.submitButtonLabel.size() >= 1 && cfg.submitButtonLabel.size() <= 80 &&
+        cfg.waMessageIntro is string && cfg.waMessageIntro.size() <= 300 &&
+        cfg.waMessageClosing is string && cfg.waMessageClosing.size() <= 300;
+    }
+
+    function isValidSettings(data) {
+      return data.keys().hasAll([
+          'brandName', 'logoDataUrl', 'heroImage', 'heroEyebrow', 'heroHeadline',
+          'heroTagline', 'heroPrimaryCta', 'heroSecondaryCta', 'catalogTitle',
+          'catalogSubtitle', 'termsTitle', 'termsSubtitle', 'contactTitle',
+          'contactSubtitle', 'contactAddress', 'contactHours', 'adminWhatsApp',
+          'contactCtaLabel', 'footerNote', 'defaultTheme', 'socialLinks',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'brandName', 'logoDataUrl', 'heroImage', 'heroEyebrow', 'heroHeadline',
+          'heroTagline', 'heroPrimaryCta', 'heroSecondaryCta', 'catalogTitle',
+          'catalogSubtitle', 'termsTitle', 'termsSubtitle', 'contactTitle',
+          'contactSubtitle', 'contactAddress', 'contactHours', 'adminWhatsApp',
+          'contactCtaLabel', 'footerNote', 'defaultTheme', 'socialLinks',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.brandName is string && data.brandName.size() >= 1 && data.brandName.size() <= 100 &&
+        data.logoDataUrl is string && data.logoDataUrl.size() <= 350000 &&
+        data.heroImage is string && data.heroImage.size() <= 450000 &&
+        data.heroEyebrow is string && data.heroEyebrow.size() <= 120 &&
+        data.heroHeadline is string && data.heroHeadline.size() <= 200 &&
+        data.heroTagline is string && data.heroTagline.size() <= 500 &&
+        data.heroPrimaryCta is string && data.heroPrimaryCta.size() <= 60 &&
+        data.heroSecondaryCta is string && data.heroSecondaryCta.size() <= 60 &&
+        data.catalogTitle is string && data.catalogTitle.size() <= 120 &&
+        data.catalogSubtitle is string && data.catalogSubtitle.size() <= 300 &&
+        data.termsTitle is string && data.termsTitle.size() <= 120 &&
+        data.termsSubtitle is string && data.termsSubtitle.size() <= 300 &&
+        data.contactTitle is string && data.contactTitle.size() <= 120 &&
+        data.contactSubtitle is string && data.contactSubtitle.size() <= 300 &&
+        data.contactAddress is string && data.contactAddress.size() <= 300 &&
+        data.contactHours is string && data.contactHours.size() <= 120 &&
+        data.adminWhatsApp is string && data.adminWhatsApp.size() >= 8 && data.adminWhatsApp.size() <= 20 &&
+        data.adminWhatsApp.matches('^62[0-9]{6,16}$') &&
+        data.contactCtaLabel is string && data.contactCtaLabel.size() <= 80 &&
+        data.footerNote is string && data.footerNote.size() <= 200 &&
+        data.defaultTheme in ['light', 'dark'] &&
+        isValidSocialLinks(data.socialLinks) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidExtras(data) {
+      return data.keys().hasAll([
+          'aboutTitle', 'aboutSubtitle', 'aboutDescription', 'aboutHighlights',
+          'testimonialsTitle', 'testimonialsSubtitle', 'galleryTitle', 'gallerySubtitle',
+          'googleMapsUrl', 'googleMapsLabel', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'aboutTitle', 'aboutSubtitle', 'aboutDescription', 'aboutHighlights',
+          'testimonialsTitle', 'testimonialsSubtitle', 'galleryTitle', 'gallerySubtitle',
+          'googleMapsUrl', 'googleMapsLabel', 'createdAt', 'updatedAt'
+        ]) &&
+        data.aboutTitle is string && data.aboutTitle.size() <= 120 &&
+        data.aboutSubtitle is string && data.aboutSubtitle.size() <= 300 &&
+        data.aboutDescription is string && data.aboutDescription.size() <= 1500 &&
+        data.aboutHighlights is list && data.aboutHighlights.size() <= 4 &&
+        (
+          data.aboutHighlights.size() == 0 || (
+            data.aboutHighlights[0] is map &&
+            data.aboutHighlights[0].keys().hasOnly(['label', 'value']) &&
+            data.aboutHighlights[0].label is string && data.aboutHighlights[0].label.size() <= 60 &&
+            data.aboutHighlights[0].value is string && data.aboutHighlights[0].value.size() <= 60
+          )
+        ) &&
+        data.testimonialsTitle is string && data.testimonialsTitle.size() <= 120 &&
+        data.testimonialsSubtitle is string && data.testimonialsSubtitle.size() <= 300 &&
+        data.galleryTitle is string && data.galleryTitle.size() <= 120 &&
+        data.gallerySubtitle is string && data.gallerySubtitle.size() <= 300 &&
+        data.googleMapsUrl is string && data.googleMapsUrl.size() <= 500 &&
+        data.googleMapsLabel is string && data.googleMapsLabel.size() <= 80 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidProduct(data) {
+      return data.keys().hasAll([
+          'name', 'category', 'pricePerDay', 'status', 'image', 'sortOrder', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'name', 'category', 'pricePerDay', 'status', 'image', 'sortOrder', 'createdAt', 'updatedAt'
+        ]) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 140 &&
+        data.category in ['Matic Harian', 'Maxi Scooter', 'Sport & Klasik', 'Trail', 'Aksesoris'] &&
+        data.pricePerDay is number && data.pricePerDay >= 1000 && data.pricePerDay <= 100000000 &&
+        data.status in ['Tersedia', 'Habis'] &&
+        data.image is string && data.image.size() <= 450000 &&
+        data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 1000000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidTerm(data) {
+      return data.keys().hasAll(['title', 'description', 'sortOrder', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['title', 'description', 'sortOrder', 'createdAt', 'updatedAt']) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+        data.description is string && data.description.size() >= 1 && data.description.size() <= 600 &&
+        data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 1000000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidTestimonial(data) {
+      return data.keys().hasAll(['authorName', 'rentedUnit', 'rating', 'comment', 'sortOrder', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['authorName', 'rentedUnit', 'rating', 'comment', 'sortOrder', 'createdAt', 'updatedAt']) &&
+        data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 100 &&
+        data.rentedUnit is string && data.rentedUnit.size() <= 120 &&
+        data.rating is number && data.rating >= 1 && data.rating <= 5 &&
+        data.comment is string && data.comment.size() >= 1 && data.comment.size() <= 600 &&
+        data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 1000000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidGalleryItem(data) {
+      return data.keys().hasAll(['image', 'clientName', 'rentedUnit', 'caption', 'sortOrder', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['image', 'clientName', 'rentedUnit', 'caption', 'sortOrder', 'createdAt', 'updatedAt']) &&
+        data.image is string && data.image.size() <= 450000 &&
+        data.clientName is string && data.clientName.size() <= 100 &&
+        data.rentedUnit is string && data.rentedUnit.size() <= 120 &&
+        data.caption is string && data.caption.size() <= 500 &&
+        data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 1000000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAdmin(data) {
+      return data.keys().hasAll(['email', 'role', 'createdAt']) &&
+        data.keys().hasOnly(['email', 'role', 'createdAt']) &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+        data.role == 'admin' &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidAdminSecurityDoc(data) {
+      return data.keys().hasAll(['pin', 'updatedAt']) &&
+        data.keys().hasOnly(['pin', 'updatedAt']) &&
+        data.pin is string && data.pin.size() >= 4 && data.pin.size() <= 64 &&
+        data.updatedAt is timestamp;
+    }
+
+    // ==================== ATURAN KOLEKSI FIRESTORE ====================
+
+    match /settings/{settingId} {
+      // Pengaturan situs ('main'), pemesanan ('checkout'), dan fitur opsional ('extras') bersifat publik untuk storefront
+      allow get: if isValidId(settingId) && (settingId == 'main' || settingId == 'checkout' || settingId == 'extras');
+      allow create: if isAdmin() &&
+        isValidId(settingId) && (
+          (
+            settingId == 'main' &&
+            isValidSettings(incoming()) &&
+            incoming().createdAt == request.time &&
+            incoming().updatedAt == request.time
+          ) || (
+            settingId == 'checkout' &&
+            isValidCheckoutConfig(incoming())
+          ) || (
+            settingId == 'extras' &&
+            isValidExtras(incoming()) &&
+            incoming().createdAt == request.time &&
+            incoming().updatedAt == request.time
+          )
+        );
+      allow update: if isAdmin() &&
+        isValidId(settingId) && (
+          (
+            settingId == 'main' &&
+            isValidSettings(incoming()) &&
+            incoming().createdAt == existing().createdAt &&
+            incoming().updatedAt == request.time &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'brandName', 'logoDataUrl', 'heroImage', 'heroEyebrow', 'heroHeadline',
+              'heroTagline', 'heroPrimaryCta', 'heroSecondaryCta', 'catalogTitle',
+              'catalogSubtitle', 'termsTitle', 'termsSubtitle', 'contactTitle',
+              'contactSubtitle', 'contactAddress', 'contactHours', 'adminWhatsApp',
+              'contactCtaLabel', 'footerNote', 'defaultTheme', 'socialLinks',
+              'updatedAt'
+            ])
+          ) || (
+            settingId == 'checkout' &&
+            isValidCheckoutConfig(incoming())
+          ) || (
+            settingId == 'extras' &&
+            isValidExtras(incoming()) &&
+            incoming().createdAt == existing().createdAt &&
+            incoming().updatedAt == request.time &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'aboutTitle', 'aboutSubtitle', 'aboutDescription', 'aboutHighlights',
+              'testimonialsTitle', 'testimonialsSubtitle', 'galleryTitle', 'gallerySubtitle',
+              'googleMapsUrl', 'googleMapsLabel', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isAdmin() && isValidId(settingId) && (settingId == 'main' || settingId == 'checkout' || settingId == 'extras');
+    }
+
+    match /products/{productId} {
+      // Katalog produk bersifat publik agar pengunjung dapat melihat & memesan tanpa login
+      allow get: if isValidId(productId);
+      allow list: if resource.data.sortOrder >= 0;
+      allow create: if isAdmin() &&
+        isValidId(productId) &&
+        isValidProduct(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(productId) &&
+        isValidProduct(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'category', 'pricePerDay', 'status', 'image', 'sortOrder', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(productId);
+    }
+
+    match /terms/{termId} {
+      // Poin syarat & ketentuan bersifat publik untuk dibaca penyewa
+      allow get: if isValidId(termId);
+      allow list: if resource.data.sortOrder >= 0;
+      allow create: if isAdmin() &&
+        isValidId(termId) &&
+        isValidTerm(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(termId) &&
+        isValidTerm(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'description', 'sortOrder', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(termId);
+    }
+
+    match /testimonials/{testimonialId} {
+      // Ulasan/testimoni client bersifat publik untuk ditampilkan di storefront (opsional)
+      allow get: if isValidId(testimonialId);
+      allow list: if resource.data.sortOrder >= 0;
+      allow create: if isAdmin() &&
+        isValidId(testimonialId) &&
+        isValidTestimonial(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(testimonialId) &&
+        isValidTestimonial(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'authorName', 'rentedUnit', 'rating', 'comment', 'sortOrder', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(testimonialId);
+    }
+
+    match /gallery/{galleryId} {
+      // Galeri foto & testimoni singkat penyewa bersifat publik untuk ditampilkan di storefront (opsional)
+      allow get: if isValidId(galleryId);
+      allow list: if resource.data.sortOrder >= 0;
+      allow create: if isAdmin() &&
+        isValidId(galleryId) &&
+        isValidGalleryItem(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(galleryId) &&
+        isValidGalleryItem(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'image', 'clientName', 'rentedUnit', 'caption', 'sortOrder', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(galleryId);
+    }
+
+    match /admins/{adminId} {
+      // PII email admin terisolasi: hanya pemilik UID atau sesama admin yang dapat membaca
+      allow get: if isSignedIn() && isValidId(adminId) && (request.auth.uid == adminId || isGoogleAdmin());
+      allow create: if isGoogleAdmin() &&
+        isValidId(adminId) &&
+        isValidAdmin(incoming()) &&
+        incoming().createdAt == request.time;
+      allow delete: if isGoogleAdmin() && isValidId(adminId);
+    }
+
+    match /admin_config/{configId} {
+      // Sandi/PIN admin terisolasi total: tidak pernah dapat dibaca oleh klien publik
+      allow create, update: if isValidId(configId) &&
+        configId == 'security' &&
+        isValidAdminSecurityDoc(incoming()) &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+    }
+
+    match /admin_sessions/{sessionId} {
+      // Verifikasi sesi PIN admin: hanya diterima bila PIN sesuai konfigurasi di server
+      allow create, update: if isValidId(sessionId) &&
+        sessionId == 'active' &&
+        isValidAdminSecurityDoc(incoming()) &&
+        incoming().updatedAt == request.time &&
+        isMatchingConfiguredPin(incoming().pin);
+    }
+  }
+}

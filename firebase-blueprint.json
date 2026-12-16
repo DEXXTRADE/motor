@@ -1,0 +1,447 @@
+{
+  "entities": {
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Konfigurasi publik branding, konten beranda, header katalog, header syarat ketentuan, kontak garasi, tautan media sosial opsional, dan tema default website.",
+      "type": "object",
+      "properties": {
+        "brandName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Nama brand penyewaan motor."
+        },
+        "logoDataUrl": {
+          "type": "string",
+          "maxLength": 350000,
+          "description": "Data URL Base64 atau URL gambar logo brand (opsional)."
+        },
+        "heroImage": {
+          "type": "string",
+          "maxLength": 450000,
+          "description": "URL atau Data URL gambar background Hero Beranda (opsional)."
+        },
+        "heroEyebrow": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Label kecil di atas headline Hero (opsional)."
+        },
+        "heroHeadline": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Judul utama Hero Beranda (opsional)."
+        },
+        "heroTagline": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Sub-judul deskriptif Hero Beranda (opsional)."
+        },
+        "heroPrimaryCta": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Label tombol utama Hero (opsional)."
+        },
+        "heroSecondaryCta": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Label tombol sekunder Hero (opsional)."
+        },
+        "catalogTitle": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Judul seksi Katalog Armada (opsional)."
+        },
+        "catalogSubtitle": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Subjudul seksi Katalog Armada (opsional)."
+        },
+        "termsTitle": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Judul seksi Syarat & Ketentuan (opsional)."
+        },
+        "termsSubtitle": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Subjudul seksi Syarat & Ketentuan (opsional)."
+        },
+        "contactTitle": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Judul kartu Kontak & Garasi (opsional)."
+        },
+        "contactSubtitle": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Subjudul kartu Kontak & Garasi (opsional)."
+        },
+        "contactAddress": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Alamat fisik garasi (opsional)."
+        },
+        "contactHours": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Jam operasional garasi (opsional)."
+        },
+        "adminWhatsApp": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20,
+          "pattern": "^62[0-9]{6,16}$",
+          "description": "Nomor WhatsApp admin penerima pesanan format 628xxx."
+        },
+        "contactCtaLabel": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Label tombol kontak WhatsApp (opsional)."
+        },
+        "footerNote": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Catatan hak cipta di footer (opsional)."
+        },
+        "defaultTheme": {
+          "type": "string",
+          "enum": ["light", "dark"],
+          "description": "Mode tampilan default pengunjung baru."
+        },
+        "socialLinks": {
+          "type": "object",
+          "description": "Tautan media sosial opsional (instagram, tiktok, facebook, youtube, whatsapp).",
+          "properties": {
+            "instagram": { "type": "string", "maxLength": 300 },
+            "tiktok": { "type": "string", "maxLength": 300 },
+            "facebook": { "type": "string", "maxLength": 300 },
+            "youtube": { "type": "string", "maxLength": 300 },
+            "whatsapp": { "type": "string", "maxLength": 300 }
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server pembuatan dokumen."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server pembaruan dokumen terakhir."
+        }
+      },
+      "required": [
+        "brandName",
+        "logoDataUrl",
+        "heroImage",
+        "heroEyebrow",
+        "heroHeadline",
+        "heroTagline",
+        "heroPrimaryCta",
+        "heroSecondaryCta",
+        "catalogTitle",
+        "catalogSubtitle",
+        "termsTitle",
+        "termsSubtitle",
+        "contactTitle",
+        "contactSubtitle",
+        "contactAddress",
+        "contactHours",
+        "adminWhatsApp",
+        "contactCtaLabel",
+        "footerNote",
+        "defaultTheme",
+        "socialLinks",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Unit motor atau perlengkapan berkendara yang disewakan pada katalog Dexx Digital.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140,
+          "description": "Nama unit motor atau perlengkapan riding."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Matic Harian", "Maxi Scooter", "Sport & Klasik", "Trail", "Aksesoris"],
+          "description": "Kategori unit motor atau perlengkapan."
+        },
+        "pricePerDay": {
+          "type": "number",
+          "description": "Tarif sewa per hari dalam Rupiah."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Tersedia", "Habis"],
+          "description": "Status ketersediaan unit."
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 450000,
+          "description": "URL aset atau Data URL Base64 foto unit motor."
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Urutan tampilan unit pada katalog."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server pembuatan produk."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server pembaruan produk."
+        }
+      },
+      "required": [
+        "name",
+        "category",
+        "pricePerDay",
+        "status",
+        "image",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RentalTerm": {
+      "title": "RentalTerm",
+      "description": "Poin syarat dan ketentuan penyewaan alat camping.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Judul poin ketentuan."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600,
+          "description": "Penjelasan lengkap poin ketentuan."
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Urutan tampilan ketentuan."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server pembuatan poin ketentuan."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server pembaruan poin ketentuan."
+        }
+      },
+      "required": ["title", "description", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Daftar UID akun admin yang berhak mengubah konten CMS di Firestore.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Alamat email Google admin."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "description": "Peran akses admin."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server pendaftaran admin."
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    },
+    "AdminSecurityConfig": {
+      "title": "AdminSecurityConfig",
+      "description": "Konfigurasi sandi/PIN akses admin yang terisolasi (tidak dapat dibaca publik).",
+      "type": "object",
+      "properties": {
+        "pin": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64,
+          "description": "Sandi atau PIN akses admin."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server pembaruan PIN."
+        }
+      },
+      "required": ["pin", "updatedAt"]
+    },
+    "AdminPinSession": {
+      "title": "AdminPinSession",
+      "description": "Dokumen verifikasi sesi PIN admin dalam writeBatch atomik.",
+      "type": "object",
+      "properties": {
+        "pin": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64,
+          "description": "Sandi atau PIN yang diverifikasi."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server sesi verifikasi."
+        }
+      },
+      "required": ["pin", "updatedAt"]
+    },
+    "CheckoutConfig": {
+      "title": "CheckoutConfig",
+      "description": "Konfigurasi dinamis modal Keranjang Sewa, metode pengambilan, label formulir pemesanan, kolom catatan, dan template pesan WhatsApp (dokumen: checkout).",
+      "type": "object",
+      "properties": {
+        "modalTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "modalSubtitle": { "type": "string", "maxLength": 300 },
+        "formTitle": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "customerNameLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "customerNamePlaceholder": { "type": "string", "maxLength": 120 },
+        "customerWaLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "customerWaPlaceholder": { "type": "string", "maxLength": 120 },
+        "pickupDateLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "returnDateLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "pickupMethodLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "pickupMethods": { "type": "array", "description": "Daftar metode pengambilan (1-10 opsi)." },
+        "notesEnabled": { "type": "boolean" },
+        "notesRequired": { "type": "boolean" },
+        "notesLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "notesPlaceholder": { "type": "string", "maxLength": 200 },
+        "maxRentalDays": { "type": "number" },
+        "submitButtonLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "waMessageIntro": { "type": "string", "maxLength": 300 },
+        "waMessageClosing": { "type": "string", "maxLength": 300 }
+      },
+      "required": [
+        "modalTitle", "modalSubtitle", "formTitle",
+        "customerNameLabel", "customerNamePlaceholder",
+        "customerWaLabel", "customerWaPlaceholder",
+        "pickupDateLabel", "returnDateLabel",
+        "pickupMethodLabel", "pickupMethods",
+        "notesEnabled", "notesRequired", "notesLabel", "notesPlaceholder",
+        "maxRentalDays", "submitButtonLabel", "waMessageIntro", "waMessageClosing"
+      ]
+    },
+    "SiteExtras": {
+      "title": "SiteExtras",
+      "description": "Konfigurasi fitur opsional Tentang Kami, header Testimoni, header Galeri Penyewa, dan tautan Google Maps toko (dokumen: extras).",
+      "type": "object",
+      "properties": {
+        "aboutTitle": { "type": "string", "maxLength": 120 },
+        "aboutSubtitle": { "type": "string", "maxLength": 300 },
+        "aboutDescription": { "type": "string", "maxLength": 1500 },
+        "aboutHighlights": {
+          "type": "array",
+          "description": "Daftar 0-4 poin keunggulan atau statistik singkat ({ label, value })."
+        },
+        "testimonialsTitle": { "type": "string", "maxLength": 120 },
+        "testimonialsSubtitle": { "type": "string", "maxLength": 300 },
+        "galleryTitle": { "type": "string", "maxLength": 120 },
+        "gallerySubtitle": { "type": "string", "maxLength": 300 },
+        "googleMapsUrl": { "type": "string", "maxLength": 500 },
+        "googleMapsLabel": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "aboutTitle",
+        "aboutSubtitle",
+        "aboutDescription",
+        "aboutHighlights",
+        "testimonialsTitle",
+        "testimonialsSubtitle",
+        "galleryTitle",
+        "gallerySubtitle",
+        "googleMapsUrl",
+        "googleMapsLabel",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Ulasan atau testimoni client penyewa motor (opsional).",
+      "type": "object",
+      "properties": {
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "rentedUnit": { "type": "string", "maxLength": 120 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorName", "rentedUnit", "rating", "comment", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Foto dokumentasi & testimoni singkat client yang pernah menyewa unit motor (opsional).",
+      "type": "object",
+      "properties": {
+        "image": { "type": "string", "maxLength": 450000 },
+        "clientName": { "type": "string", "maxLength": 100 },
+        "rentedUnit": { "type": "string", "maxLength": 120 },
+        "caption": { "type": "string", "maxLength": 500 },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["image", "clientName", "rentedUnit", "caption", "sortOrder", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Menyimpan konfigurasi global situs ('main'), konfigurasi keranjang & pemesanan ('checkout'), serta fitur opsional ('extras')."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Koleksi unit motor dan perlengkapan yang ditampilkan di katalog."
+    },
+    "/terms/{termId}": {
+      "schema": { "$ref": "#/entities/RentalTerm" },
+      "description": "Koleksi poin syarat & ketentuan penyewaan."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Koleksi testimoni atau ulasan client (opsional)."
+    },
+    "/gallery/{galleryId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Koleksi galeri foto penyewa beserta cerita testimoni singkat (opsional)."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Koleksi daftar pengguna admin terotorisasi berdasarkan UID Firebase Auth."
+    },
+    "/admin_config/{configId}": {
+      "schema": { "$ref": "#/entities/AdminSecurityConfig" },
+      "description": "Konfigurasi sandi/PIN admin terisolasi (dokumen: security)."
+    },
+    "/admin_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/AdminPinSession" },
+      "description": "Dokumen verifikasi sesi PIN atomik untuk operasi tulis Firestore (dokumen: active)."
+    }
+  }
+}

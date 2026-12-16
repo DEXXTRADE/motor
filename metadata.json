@@ -1,0 +1,8 @@
+{
+  "name": "Kala Rimba Outdoor — Rental Alat Camping Profesional",
+  "description": "Single-Page Application penyewaan perlengkapan camping dan ekspedisi outdoor dengan katalog interaktif, kalkulator sewa WhatsApp, dan Dashboard Admin CMS berbasis localStorage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
