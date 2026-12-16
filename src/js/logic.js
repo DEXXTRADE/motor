@@ -169,6 +169,19 @@ export function formatPhoneDisplay(rawPhone) {
 }
 
 /**
+ * Memformat objek Date menjadi string YYYY-MM-DD sesuai zona waktu lokal browser.
+ * @param {Date} [date]
+ * @returns {string}
+ */
+export function formatLocalDateInput(date = new Date()) {
+  const d = date instanceof Date && !Number.isNaN(date.getTime()) ? date : new Date();
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+/**
  * Menghitung selisih hari sewa antara tanggal ambil dan tanggal kembali (minimal 1 hari).
  * @param {string} pickupDateStr - Format YYYY-MM-DD
  * @param {string} returnDateStr - Format YYYY-MM-DD

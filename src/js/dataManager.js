@@ -606,12 +606,16 @@ export class DataManager {
 
         if (this.hasCloudSettings || items.length > 0) {
           this.state.products = items;
-          // Sinkronkan juga detail nama & tarif item di keranjang agar sesuai pembaruan Firebase
+          // Sinkronkan keranjang: perbarui detail unit dan hapus item yang dihapus admin atau berstatus Habis
           const productMap = new Map(items.map((p) => [p.id, p]));
           let cartChanged = false;
-          this.cart.items = this.cart.items.map((cartItem) => {
+          const nextCartItems = [];
+          for (const cartItem of this.cart.items) {
             const latest = productMap.get(cartItem.productId);
-            if (!latest) return cartItem;
+            if (!latest || latest.status !== 'Tersedia') {
+              cartChanged = true;
+              continue;
+            }
             if (
               cartItem.name !== latest.name ||
               cartItem.pricePerDay !== latest.pricePerDay ||
@@ -619,17 +623,21 @@ export class DataManager {
               cartItem.image !== latest.image
             ) {
               cartChanged = true;
-              return {
+              nextCartItems.push({
                 ...cartItem,
                 name: latest.name,
                 category: latest.category,
                 pricePerDay: latest.pricePerDay,
                 image: latest.image,
-              };
+              });
+            } else {
+              nextCartItems.push(cartItem);
             }
-            return cartItem;
-          });
-          if (cartChanged) this.saveCart();
+          }
+          if (cartChanged) {
+            this.cart.items = nextCartItems;
+            this.saveCart();
+          }
           this.notify();
         }
       },
@@ -1255,8 +1263,21 @@ export class DataManager {
       const raw = window.localStorage.getItem(CART_STORAGE_KEY);
       if (!raw) return { items: [], rentalDays: 1 };
       const parsed = JSON.parse(raw);
+      const rawItems = Array.isArray(parsed.items) ? parsed.items : [];
+      const items = rawItems
+        .filter((item) => item && typeof item === 'object' && item.productId)
+        .map((item) => {
+          const category = normalizeAllowedCategory(item.category);
+          return {
+            ...item,
+            category,
+            qty: Math.max(1, Math.floor(Number(item.qty) || 1)),
+            pricePerDay: Math.max(0, Number(item.pricePerDay) || 0),
+            image: resolveAssetUrl(item.image, getCategoryFallbackAsset(category)),
+          };
+        });
       return {
-        items: Array.isArray(parsed.items) ? parsed.items : [],
+        items,
         rentalDays: Math.max(1, Number(parsed.rentalDays) || 1),
       };
     } catch {
@@ -1277,15 +1298,18 @@ export class DataManager {
   throwFriendlyWriteError(error, operationType, path) {
     const code = String(error?.code || '');
     const msg = String(error?.message || error || '');
-    if (
-      (code === 'permission-denied' || msg.includes('Missing or insufficient permissions')) &&
-      (path.includes('extras') || path.includes('testimonials') || path.includes('gallery') || path.includes('settings/main'))
-    ) {
+    if (code === 'permission-denied' || msg.includes('Missing or insufficient permissions')) {
       throw new Error(
         'Simpan ke Firestore ditolak oleh aturan lama. Tempel & Publish ulang isi file firestore.rules terbaru di Firebase Console proyek motor-cd697.'
       );
     }
     handleFirestoreError(error, operationType, path);
+  }
+
+  reviveCloudListenersIfNeeded() {
+    if (this.cloudPermissionDenied) {
+      this.attachDataListeners();
+    }
   }
 
   async updateSettings(partialSettings) {
@@ -1312,6 +1336,7 @@ export class DataManager {
     this.attachPinSessionToBatch(batch);
 
     let mainPayload = null;
+    let nextMainState = null;
     if (hasMainSettingsUpdate) {
       const mergedRaw = {
         ...this.state.settings,
@@ -1325,7 +1350,7 @@ export class DataManager {
       };
       mainPayload = this.buildSettingsPayload(mergedRaw);
       const settingsRef = doc(db, 'settings', 'main');
-      if (this.hasCloudSettings) {
+      if (this.hasCloudSettings && this.cloudSettingsCreatedAt) {
         batch.update(settingsRef, {
           ...mainPayload,
           updatedAt: serverTimestamp(),
@@ -1337,7 +1362,7 @@ export class DataManager {
           updatedAt: serverTimestamp(),
         });
       }
-      this.state.settings = {
+      nextMainState = {
         ...this.state.settings,
         ...mainPayload,
         heroImage:
@@ -1347,8 +1372,9 @@ export class DataManager {
       };
     }
 
+    let nextCheckout = null;
     if (hasCheckoutUpdate) {
-      const nextCheckout = normalizeCheckoutConfig(
+      nextCheckout = normalizeCheckoutConfig(
         {
           ...(this.state.settings.checkoutConfig || DEFAULT_CHECKOUT_CONFIG),
           ...partialSettings.checkoutConfig,
@@ -1356,11 +1382,11 @@ export class DataManager {
         DEFAULT_CHECKOUT_CONFIG
       );
       batch.set(doc(db, 'settings', 'checkout'), nextCheckout);
-      this.state.settings.checkoutConfig = nextCheckout;
     }
 
+    let nextExtras = null;
     if (hasExtrasUpdate) {
-      const nextExtras = this.buildExtrasPayload({
+      nextExtras = this.buildExtrasPayload({
         ...(this.state.settings.extras || DEFAULT_EXTRAS_CONFIG),
         ...partialSettings.extras,
       });
@@ -1377,14 +1403,23 @@ export class DataManager {
           updatedAt: serverTimestamp(),
         });
       }
-      this.state.settings.extras = nextExtras;
     }
 
     try {
       await batch.commit();
-      if (hasMainSettingsUpdate) this.hasCloudSettings = true;
-      if (hasCheckoutUpdate) this.hasCloudCheckout = true;
-      if (hasExtrasUpdate) this.hasCloudExtras = true;
+      if (nextMainState) {
+        this.state.settings = nextMainState;
+        this.hasCloudSettings = true;
+      }
+      if (nextCheckout) {
+        this.state.settings.checkoutConfig = nextCheckout;
+        this.hasCloudCheckout = true;
+      }
+      if (nextExtras) {
+        this.state.settings.extras = nextExtras;
+        this.hasCloudExtras = true;
+      }
+      this.reviveCloudListenersIfNeeded();
     } catch (error) {
       const targetPath = hasExtrasUpdate && !hasMainSettingsUpdate
         ? 'settings/extras'
@@ -1434,9 +1469,10 @@ export class DataManager {
 
     try {
       await batch.commit();
+      this.reviveCloudListenersIfNeeded();
       return { ok: true, term: { id, ...payload } };
     } catch (error) {
-      handleFirestoreError(error, OperationType.CREATE, `terms/${id}`);
+      this.throwFriendlyWriteError(error, OperationType.CREATE, `terms/${id}`);
       return { ok: false };
     }
   }
@@ -1463,16 +1499,26 @@ export class DataManager {
 
     const batch = writeBatch(db);
     this.attachPinSessionToBatch(batch);
-    batch.update(doc(db, 'terms', termId), {
-      ...payload,
-      updatedAt: serverTimestamp(),
-    });
+    const termRef = doc(db, 'terms', termId);
+    if (this.cloudTermMap.get(termId)?.createdAt) {
+      batch.update(termRef, {
+        ...payload,
+        updatedAt: serverTimestamp(),
+      });
+    } else {
+      batch.set(termRef, {
+        ...payload,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+    }
 
     try {
       await batch.commit();
+      this.reviveCloudListenersIfNeeded();
       return { ok: true, term: { id: termId, ...payload } };
     } catch (error) {
-      handleFirestoreError(error, OperationType.UPDATE, `terms/${termId}`);
+      this.throwFriendlyWriteError(error, OperationType.UPDATE, `terms/${termId}`);
       return { ok: false };
     }
   }
@@ -1491,9 +1537,10 @@ export class DataManager {
 
     try {
       await batch.commit();
+      this.reviveCloudListenersIfNeeded();
       return true;
     } catch (error) {
-      handleFirestoreError(error, OperationType.DELETE, `terms/${termId}`);
+      this.throwFriendlyWriteError(error, OperationType.DELETE, `terms/${termId}`);
       return false;
     }
   }
@@ -1529,9 +1576,10 @@ export class DataManager {
 
     try {
       await batch.commit();
+      this.reviveCloudListenersIfNeeded();
       return { ok: true, product: { id, ...payload } };
     } catch (error) {
-      handleFirestoreError(error, OperationType.CREATE, `products/${id}`);
+      this.throwFriendlyWriteError(error, OperationType.CREATE, `products/${id}`);
       return { ok: false };
     }
   }
@@ -1557,24 +1605,45 @@ export class DataManager {
 
     const batch = writeBatch(db);
     this.attachPinSessionToBatch(batch);
-    batch.update(doc(db, 'products', productId), {
-      ...payload,
-      updatedAt: serverTimestamp(),
-    });
+    const productRef = doc(db, 'products', productId);
+    if (this.cloudProductMap.get(productId)?.createdAt) {
+      batch.update(productRef, {
+        ...payload,
+        updatedAt: serverTimestamp(),
+      });
+    } else {
+      batch.set(productRef, {
+        ...payload,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+    }
 
     try {
       await batch.commit();
+      this.reviveCloudListenersIfNeeded();
 
-      this.cart.items = this.cart.items.map((item) =>
-        item.productId === productId
-          ? { ...item, name: payload.name, pricePerDay: payload.pricePerDay, image: payload.image }
-          : item
-      );
+      const resolvedImg = resolveAssetUrl(payload.image, getCategoryFallbackAsset(payload.category));
+      if (payload.status !== 'Tersedia') {
+        this.cart.items = this.cart.items.filter((item) => item.productId !== productId);
+      } else {
+        this.cart.items = this.cart.items.map((item) =>
+          item.productId === productId
+            ? {
+                ...item,
+                name: payload.name,
+                category: payload.category,
+                pricePerDay: payload.pricePerDay,
+                image: resolvedImg,
+              }
+            : item
+        );
+      }
       this.saveCart();
       this.notify();
-      return { ok: true, product: { id: productId, ...payload } };
+      return { ok: true, product: { id: productId, ...payload, image: resolvedImg } };
     } catch (error) {
-      handleFirestoreError(error, OperationType.UPDATE, `products/${productId}`);
+      this.throwFriendlyWriteError(error, OperationType.UPDATE, `products/${productId}`);
       return { ok: false };
     }
   }
@@ -1593,12 +1662,13 @@ export class DataManager {
 
     try {
       await batch.commit();
+      this.reviveCloudListenersIfNeeded();
       this.cart.items = this.cart.items.filter((item) => item.productId !== productId);
       this.saveCart();
       this.notify();
       return true;
     } catch (error) {
-      handleFirestoreError(error, OperationType.DELETE, `products/${productId}`);
+      this.throwFriendlyWriteError(error, OperationType.DELETE, `products/${productId}`);
       return false;
     }
   }
@@ -1653,6 +1723,7 @@ export class DataManager {
 
     try {
       await batch.commit();
+      this.reviveCloudListenersIfNeeded();
       return { ok: true, testimonial: { id, ...payload } };
     } catch (error) {
       this.throwFriendlyWriteError(error, OperationType.CREATE, `testimonials/${id}`);
@@ -1699,6 +1770,7 @@ export class DataManager {
 
     try {
       await batch.commit();
+      this.reviveCloudListenersIfNeeded();
       return { ok: true, testimonial: { id: testimonialId, ...payload } };
     } catch (error) {
       this.throwFriendlyWriteError(error, OperationType.UPDATE, `testimonials/${testimonialId}`);
@@ -1721,6 +1793,7 @@ export class DataManager {
 
     try {
       await batch.commit();
+      this.reviveCloudListenersIfNeeded();
       this.state.testimonials = (this.state.testimonials || []).filter((t) => t.id !== testimonialId);
       this.notify();
       return true;
@@ -1761,6 +1834,7 @@ export class DataManager {
 
     try {
       await batch.commit();
+      this.reviveCloudListenersIfNeeded();
       return { ok: true, item: { id, ...payload } };
     } catch (error) {
       this.throwFriendlyWriteError(error, OperationType.CREATE, `gallery/${id}`);
@@ -1807,6 +1881,7 @@ export class DataManager {
 
     try {
       await batch.commit();
+      this.reviveCloudListenersIfNeeded();
       return { ok: true, item: { id: galleryId, ...payload } };
     } catch (error) {
       this.throwFriendlyWriteError(error, OperationType.UPDATE, `gallery/${galleryId}`);
@@ -1829,6 +1904,7 @@ export class DataManager {
 
     try {
       await batch.commit();
+      this.reviveCloudListenersIfNeeded();
       this.state.gallery = (this.state.gallery || []).filter((g) => g.id !== galleryId);
       this.notify();
       return true;
@@ -2107,6 +2183,7 @@ export class DataManager {
       this.hasCloudSettings = true;
       this.hasCloudCheckout = true;
       this.hasCloudExtras = true;
+      this.reviveCloudListenersIfNeeded();
       return true;
     } catch (error) {
       this.throwFriendlyWriteError(error, OperationType.WRITE, 'settings/main');
@@ -2152,21 +2229,23 @@ export class DataManager {
 
   async resetToDefault() {
     const defaults = createDefaultState();
-    this.cart = { items: [], rentalDays: 1 };
-    this.saveCart();
-    this.setTheme(defaults.settings.defaultTheme, true);
-    return this.replaceCloudDataset(
+    await this.replaceCloudDataset(
       defaults.settings,
       defaults.products,
       defaults.terms,
       defaults.testimonials,
       defaults.gallery
     );
+    this.cart = { items: [], rentalDays: 1 };
+    this.saveCart();
+    this.setTheme(defaults.settings.defaultTheme, true);
+    return true;
   }
 
   /**
    * Membaca file gambar lokal (FileReader API + kompresi Canvas) agar aman disimpan
    * pada dokumen Firestore tanpa melebihi batas ukuran field.
+   * Mendukung PNG transparan (latar putih otomatis jika jatuh ke JPEG) & penyesuaian ukuran bertahap.
    * @param {File} file
    * @param {number} maxDimension
    * @param {number} maxDataUrlLength
@@ -2174,8 +2253,12 @@ export class DataManager {
    */
   readImageAsBase64(file, maxDimension = 960, maxDataUrlLength = 340000) {
     return new Promise((resolve, reject) => {
-      if (!file || !file.type.startsWith('image/')) {
-        reject(new Error('File yang dipilih harus berupa gambar.'));
+      const looksLikeImage =
+        file &&
+        (String(file.type || '').startsWith('image/') ||
+          /\.(jpe?g|png|webp|gif|bmp|avif)$/i.test(String(file.name || '')));
+      if (!looksLikeImage) {
+        reject(new Error('File yang dipilih harus berupa gambar (JPG, PNG, atau WebP).'));
         return;
       }
 
@@ -2185,33 +2268,67 @@ export class DataManager {
         const rawDataUrl = String(event.target?.result || '');
         const img = new Image();
         img.onload = () => {
-          const longest = Math.max(img.width, img.height);
-          const scale = longest > maxDimension ? maxDimension / longest : 1;
-          const canvas = document.createElement('canvas');
-          canvas.width = Math.max(1, Math.round(img.width * scale));
-          canvas.height = Math.max(1, Math.round(img.height * scale));
-          const ctx = canvas.getContext('2d');
-          if (!ctx) {
-            resolve(rawDataUrl.slice(0, maxDataUrlLength));
-            return;
-          }
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const naturalW = img.naturalWidth || img.width || 1;
+          const naturalH = img.naturalHeight || img.height || 1;
+          const longest = Math.max(naturalW, naturalH);
+          const baseScale = longest > maxDimension ? maxDimension / longest : 1;
+          const isPng = file.type === 'image/png' || /\.png$/i.test(String(file.name || ''));
 
-          const isPng = file.type === 'image/png';
-          let encoded = canvas.toDataURL(isPng ? 'image/png' : 'image/jpeg', 0.8);
-          if (encoded.length > maxDataUrlLength) {
-            encoded = canvas.toDataURL('image/jpeg', 0.65);
+          const renderEncoded = (scaleMultiplier, mimeType, quality, fillWhiteBg) => {
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(naturalW * baseScale * scaleMultiplier));
+            canvas.height = Math.max(1, Math.round(naturalH * baseScale * scaleMultiplier));
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return null;
+            if (fillWhiteBg) {
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, canvas.width, canvas.height);
+            }
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            return canvas.toDataURL(mimeType, quality);
+          };
+
+          // 1. Jika PNG, pertahankan transparansi lebih dulu (PNG atau WebP jika kecil)
+          if (isPng) {
+            const pngEncoded = renderEncoded(1, 'image/png', 0.9, false);
+            if (!pngEncoded) {
+              reject(new Error('Browser gagal memproses kanvas gambar.'));
+              return;
+            }
+            if (pngEncoded.length <= maxDataUrlLength) {
+              resolve(pngEncoded);
+              return;
+            }
+            const webpEncoded = renderEncoded(1, 'image/webp', 0.82, false);
+            if (webpEncoded && webpEncoded.startsWith('data:image/webp') && webpEncoded.length <= maxDataUrlLength) {
+              resolve(webpEncoded);
+              return;
+            }
           }
-          if (encoded.length > maxDataUrlLength) {
-            encoded = canvas.toDataURL('image/jpeg', 0.48);
+
+          // 2. Kompresi bertahap ke JPEG dengan latar putih agar PNG transparan tidak menghitam
+          const attempts = [
+            [1, 0.82],
+            [1, 0.68],
+            [1, 0.52],
+            [0.78, 0.6],
+            [0.62, 0.52],
+          ];
+          for (const [scaleMult, quality] of attempts) {
+            const encoded = renderEncoded(scaleMult, 'image/jpeg', quality, true);
+            if (!encoded) {
+              reject(new Error('Browser gagal memproses kanvas gambar.'));
+              return;
+            }
+            if (encoded.length <= maxDataUrlLength) {
+              resolve(encoded);
+              return;
+            }
           }
-          if (encoded.length > maxDataUrlLength) {
-            reject(new Error('Ukuran gambar terlalu besar untuk dokumen database. Gunakan gambar di bawah 300 KB.'));
-            return;
-          }
-          resolve(encoded);
+
+          reject(new Error('Ukuran gambar terlalu besar untuk dokumen database. Gunakan gambar dengan resolusi lebih kecil.'));
         };
-        img.onerror = () => reject(new Error('Format gambar tidak dapat diproses.'));
+        img.onerror = () => reject(new Error('Format gambar tidak dapat diproses. Gunakan file JPG, PNG, atau WebP.'));
         img.src = rawDataUrl;
       };
       reader.readAsDataURL(file);

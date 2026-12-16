@@ -10,10 +10,12 @@ import {
   calculateRentalDays,
   DEFAULT_CHECKOUT_CONFIG,
   escapeHtml,
+  formatLocalDateInput,
   formatRupiah,
   normalizeCheckoutConfig,
   validateCheckoutForm,
 } from './logic.js';
+import { getCategoryFallbackAsset, resolveAssetUrl } from './assets.js';
 
 export class CartController {
   /**
@@ -70,13 +72,20 @@ export class CartController {
   initDefaultDates() {
     const today = new Date();
     const tomorrow = new Date(today.getTime() + 24 * 60 * 60 * 1000);
-    const fmt = (d) => d.toISOString().slice(0, 10);
+    const todayStr = formatLocalDateInput(today);
+    const tomorrowStr = formatLocalDateInput(tomorrow);
 
-    if (this.elements.pickupDate && !this.elements.pickupDate.value) {
-      this.elements.pickupDate.value = fmt(today);
+    if (this.elements.pickupDate) {
+      this.elements.pickupDate.min = todayStr;
+      if (!this.elements.pickupDate.value) {
+        this.elements.pickupDate.value = todayStr;
+      }
     }
-    if (this.elements.returnDate && !this.elements.returnDate.value) {
-      this.elements.returnDate.value = fmt(tomorrow);
+    if (this.elements.returnDate) {
+      this.elements.returnDate.min = this.elements.pickupDate?.value || todayStr;
+      if (!this.elements.returnDate.value) {
+        this.elements.returnDate.value = tomorrowStr;
+      }
     }
   }
 
@@ -130,16 +139,27 @@ export class CartController {
     });
 
     // Otomatis hitung durasi hari sewa saat Tanggal Ambil & Kembali berubah
-    const syncDaysFromDates = () => {
+    const syncDaysFromDates = (changedEl) => {
       const start = this.elements.pickupDate?.value;
-      const end = this.elements.returnDate?.value;
+      let end = this.elements.returnDate?.value;
+      if (start && this.elements.returnDate) {
+        this.elements.returnDate.min = start;
+        if (changedEl === this.elements.pickupDate && (!end || end < start)) {
+          const baseDate = new Date(`${start}T00:00:00`);
+          if (!Number.isNaN(baseDate.getTime())) {
+            const nextDay = new Date(baseDate.getTime() + 24 * 60 * 60 * 1000);
+            end = formatLocalDateInput(nextDay);
+            this.elements.returnDate.value = end;
+          }
+        }
+      }
       if (start && end && end >= start) {
         const computed = calculateRentalDays(start, end);
         this.dataManager.setRentalDays(computed);
       }
     };
-    this.elements.pickupDate?.addEventListener('change', syncDaysFromDates);
-    this.elements.returnDate?.addEventListener('change', syncDaysFromDates);
+    this.elements.pickupDate?.addEventListener('change', () => syncDaysFromDates(this.elements.pickupDate));
+    this.elements.returnDate?.addEventListener('change', () => syncDaysFromDates(this.elements.returnDate));
 
     // Submit Checkout WhatsApp
     this.elements.form?.addEventListener('submit', (e) => {
@@ -277,13 +297,27 @@ export class CartController {
       this.elements.itemsList.innerHTML = cart.items
         .map((item) => {
           const itemDaily = item.pricePerDay * item.qty;
+          const fallbackImg = getCategoryFallbackAsset(item.category);
+          const thumbSrc = resolveAssetUrl(item.image, fallbackImg);
           return `
-            <li class="flex items-center justify-between gap-4 py-3.5">
-              <div class="min-w-0 flex-1">
-                <p class="truncate text-sm font-semibold text-zinc-900 dark:text-zinc-100">${escapeHtml(item.name)}</p>
-                <p class="mt-0.5 font-mono text-xs text-slate-500 dark:text-zinc-400 tabular-nums">
-                  ${escapeHtml(formatRupiah(item.pricePerDay))} / hari &times; ${item.qty} = ${escapeHtml(formatRupiah(itemDaily))}/hari
-                </p>
+            <li class="flex items-center justify-between gap-3 py-3.5">
+              <div class="flex min-w-0 flex-1 items-center gap-3">
+                <div class="h-12 w-16 shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-slate-100 dark:border-zinc-700 dark:bg-zinc-800">
+                  <img
+                    src="${escapeHtml(thumbSrc)}"
+                    data-fallback="${escapeHtml(fallbackImg)}"
+                    alt="${escapeHtml(item.name)}"
+                    referrerpolicy="no-referrer"
+                    onerror="if (!this.dataset.retriedFallback && this.dataset.fallback && this.src !== this.dataset.fallback) { this.dataset.retriedFallback = '1'; this.src = this.dataset.fallback; } else { this.classList.add('hidden'); }"
+                    class="h-full w-full object-cover"
+                  />
+                </div>
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-sm font-semibold text-zinc-900 dark:text-zinc-100">${escapeHtml(item.name)}</p>
+                  <p class="mt-0.5 font-mono text-xs text-slate-500 dark:text-zinc-400 tabular-nums">
+                    ${escapeHtml(formatRupiah(item.pricePerDay))} / hari &times; ${item.qty} = ${escapeHtml(formatRupiah(itemDaily))}/hari
+                  </p>
+                </div>
               </div>
 
               <div class="flex shrink-0 items-center gap-2">

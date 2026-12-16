@@ -102,7 +102,6 @@
         >
           <img
             id="brand-logo-img"
-            src=""
             alt="Logo Brand"
             referrerpolicy="no-referrer"
             class="hidden h-7 w-7 sm:h-8 sm:w-8 shrink-0 rounded-md object-contain"
@@ -606,7 +605,7 @@
         </p>
 
         <div class="flex flex-wrap items-center gap-5">
-          <div id="footer-social-links" class="hidden flex items-center gap-3">
+          <div id="footer-social-links" class="hidden items-center gap-3">
             <!-- Rendered dynamically when optional social links are configured -->
           </div>
           <div class="flex flex-wrap items-center gap-4 text-xs font-medium text-slate-500 dark:text-zinc-400">
@@ -1114,7 +1113,6 @@
                   <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-white dark:border-zinc-700 dark:bg-zinc-900">
                     <img
                       id="admin-logo-preview"
-                      src=""
                       alt="Pratinjau logo"
                       class="hidden h-full w-full object-contain"
                     />
@@ -1147,7 +1145,6 @@
                   <div class="flex h-16 w-28 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-zinc-200 dark:border-zinc-700 dark:bg-zinc-800">
                     <img
                       id="admin-hero-preview"
-                      src=""
                       alt="Pratinjau hero banner"
                       class="h-full w-full object-cover"
                     />
@@ -1403,7 +1400,6 @@
                     <div class="mb-3 flex h-36 w-full items-center justify-center overflow-hidden rounded-md border border-slate-200 bg-white dark:border-zinc-700 dark:bg-zinc-900">
                       <img
                         id="admin-product-preview"
-                        src=""
                         alt="Pratinjau foto produk"
                         class="hidden h-full w-full object-cover"
                       />
@@ -1411,12 +1407,21 @@
                         Belum ada foto dipilih
                       </span>
                     </div>
-                    <input
-                      id="admin-product-file"
-                      type="file"
-                      accept="image/*"
-                      class="block w-full text-xs text-slate-600 dark:text-zinc-400 file:mr-3 file:rounded-md file:border-0 file:bg-zinc-900 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-zinc-800 dark:file:bg-zinc-700"
-                    />
+                    <div class="space-y-2">
+                      <input
+                        id="admin-product-file"
+                        type="file"
+                        accept="image/*"
+                        class="block w-full text-xs text-slate-600 dark:text-zinc-400 file:mr-3 file:rounded-md file:border-0 file:bg-zinc-900 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-zinc-800 dark:file:bg-zinc-700"
+                      />
+                      <button
+                        id="admin-remove-product-img-btn"
+                        type="button"
+                        class="hidden text-xs font-medium text-red-700 hover:underline dark:text-red-400"
+                      >
+                        Hapus / Reset Foto Produk
+                      </button>
+                    </div>
                   </div>
                 </div>
 
@@ -2130,7 +2135,6 @@
                       <div class="mb-3 flex h-36 w-full items-center justify-center overflow-hidden rounded-md border border-slate-200 bg-white dark:border-zinc-700 dark:bg-zinc-900">
                         <img
                           id="admin-gallery-preview"
-                          src=""
                           alt="Pratinjau foto galeri"
                           class="hidden h-full w-full object-cover"
                         />
@@ -2524,7 +2528,7 @@
                 >
                   Reset ke Pengaturan Awal
                 </button>
-                <div id="admin-reset-confirm-bar" class="hidden mt-3 flex flex-wrap items-center gap-3 rounded-lg border border-red-200 bg-red-50 p-3 dark:border-red-900/60 dark:bg-red-950/60">
+                <div id="admin-reset-confirm-bar" class="hidden mt-3 flex-wrap items-center gap-3 rounded-lg border border-red-200 bg-red-50 p-3 dark:border-red-900/60 dark:bg-red-950/60">
                   <span class="text-xs font-medium text-red-900 dark:text-red-200">Yakin reset semua data saat ini?</span>
                   <button
                     id="admin-reset-confirm-btn"

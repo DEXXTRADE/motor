@@ -214,7 +214,7 @@
     },
     "RentalTerm": {
       "title": "RentalTerm",
-      "description": "Poin syarat dan ketentuan penyewaan alat camping.",
+      "description": "Poin syarat dan ketentuan penyewaan sepeda motor Dexx Digital.",
       "type": "object",
       "properties": {
         "title": {

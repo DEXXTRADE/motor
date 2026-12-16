@@ -18,7 +18,7 @@ import {
   normalizeExtras,
   normalizeGoogleMapsUrl,
 } from './logic.js';
-import { getCategoryFallbackAsset } from './assets.js';
+import { DEFAULT_ASSETS, getCategoryFallbackAsset } from './assets.js';
 
 const SOCIAL_ICON_SVGS = {
   instagram: `<svg aria-hidden="true" class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>`,
@@ -272,11 +272,14 @@ export class UIController {
 
     if (this.elements.brandLogoImg) {
       if (settings.logoDataUrl) {
+        this.elements.brandLogoImg.onerror = () => {
+          this.elements.brandLogoImg?.classList.add('hidden');
+        };
         this.elements.brandLogoImg.src = settings.logoDataUrl;
         this.elements.brandLogoImg.alt = `Logo ${settings.brandName}`;
         this.elements.brandLogoImg.classList.remove('hidden');
       } else {
-        this.elements.brandLogoImg.src = '';
+        this.elements.brandLogoImg.removeAttribute('src');
         this.elements.brandLogoImg.classList.add('hidden');
       }
     }
@@ -284,10 +287,21 @@ export class UIController {
     // Beranda / Hero (semua field teks & foto opsional)
     if (this.elements.heroBgImg) {
       if (settings.heroImage) {
+        delete this.elements.heroBgImg.dataset.retriedFallback;
+        this.elements.heroBgImg.onerror = () => {
+          const imgEl = this.elements.heroBgImg;
+          if (!imgEl) return;
+          if (!imgEl.dataset.retriedFallback && imgEl.src !== DEFAULT_ASSETS.heroBanner) {
+            imgEl.dataset.retriedFallback = '1';
+            imgEl.src = DEFAULT_ASSETS.heroBanner;
+          } else {
+            imgEl.classList.add('hidden');
+          }
+        };
         this.elements.heroBgImg.src = settings.heroImage;
         this.elements.heroBgImg.classList.remove('hidden');
       } else {
-        this.elements.heroBgImg.src = '';
+        this.elements.heroBgImg.removeAttribute('src');
         this.elements.heroBgImg.classList.add('hidden');
       }
     }
@@ -460,15 +474,23 @@ export class UIController {
             ${
               hasPhoto
                 ? `
-                  <div class="aspect-[4/3] w-full overflow-hidden bg-slate-100 dark:bg-zinc-800">
+                  <div class="relative aspect-[4/3] w-full overflow-hidden bg-slate-100 dark:bg-zinc-800">
                     <img
                       src="${escapeHtml(item.image)}"
                       alt="${escapeHtml(item.clientName ? `Momen sewa ${item.clientName}` : item.rentedUnit || 'Galeri penyewa Dexx Digital')}"
                       referrerpolicy="no-referrer"
                       loading="lazy"
-                      onerror="this.parentElement.classList.add('hidden')"
+                      onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');"
                       class="h-full w-full object-cover object-center transition-transform duration-300 hover:scale-[1.02]"
                     />
+                    <div class="hidden h-full w-full flex-col items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200 px-4 text-center dark:from-zinc-800 dark:to-zinc-900">
+                      <svg aria-hidden="true" class="h-8 w-8 text-slate-400 dark:text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+                        <circle cx="9" cy="9" r="2" />
+                        <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+                      </svg>
+                      <span class="mt-2 text-xs font-medium text-slate-500 dark:text-zinc-400">${escapeHtml(item.clientName || item.rentedUnit || 'Dokumentasi Penyewa')}</span>
+                    </div>
                   </div>
                 `
                 : ''
@@ -588,9 +610,11 @@ export class UIController {
     if (this.elements.footerSocialLinks) {
       if (active.length === 0) {
         this.elements.footerSocialLinks.classList.add('hidden');
+        this.elements.footerSocialLinks.classList.remove('flex');
         this.elements.footerSocialLinks.innerHTML = '';
       } else {
         this.elements.footerSocialLinks.classList.remove('hidden');
+        this.elements.footerSocialLinks.classList.add('flex');
         this.elements.footerSocialLinks.innerHTML = active
           .map(
             (item) => `
@@ -727,10 +751,10 @@ export class UIController {
                 alt="${escapeHtml(product.name)}"
                 referrerpolicy="no-referrer"
                 loading="lazy"
-                onerror="if (!this.dataset.retriedFallback && this.dataset.fallback) { this.dataset.retriedFallback = '1'; this.src = this.dataset.fallback; } else { this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden'); }"
+                onerror="if (!this.dataset.retriedFallback && this.dataset.fallback && this.src !== this.dataset.fallback) { this.dataset.retriedFallback = '1'; this.src = this.dataset.fallback; } else { this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex'); }"
                 class="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
               />
-              <div class="hidden flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200 px-4 text-center dark:from-zinc-800 dark:to-zinc-900">
+              <div class="hidden h-full w-full flex-col items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200 px-4 text-center dark:from-zinc-800 dark:to-zinc-900">
                 <svg aria-hidden="true" class="h-8 w-8 text-slate-400 dark:text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                   <circle cx="5.5" cy="17.5" r="3.5" />
                   <circle cx="18.5" cy="17.5" r="3.5" />
@@ -795,9 +819,10 @@ export class UIController {
     toast.textContent = message;
     container.appendChild(toast);
 
+    const durationMs = variant === 'error' ? 5500 : 2800;
     window.setTimeout(() => {
       toast.classList.add('opacity-0');
       window.setTimeout(() => toast.remove(), 220);
-    }, 2600);
+    }, durationMs);
   }
 }

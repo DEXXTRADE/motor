@@ -53,6 +53,15 @@ export function getCategoryFallbackAsset(category) {
   }
 }
 
+function isSafeDataImageUrl(value) {
+  return /^data:image\/(jpeg|jpg|png|webp|gif);base64,/i.test(value);
+}
+
+function isDangerousScheme(value) {
+  const lower = value.toLowerCase();
+  return lower.startsWith('javascript:') || lower.startsWith('vbscript:') || (lower.startsWith('data:') && !isSafeDataImageUrl(value));
+}
+
 /**
  * Mengubah nilai URL aset runtime menjadi token portabel `asset:<key>` jika merupakan aset bawaan.
  * @param {string} src
@@ -60,7 +69,7 @@ export function getCategoryFallbackAsset(category) {
  */
 export function toStorableAssetValue(src) {
   const value = String(src || '').trim();
-  if (!value) return '';
+  if (!value || isDangerousScheme(value)) return '';
   if (value.startsWith('data:')) return value;
 
   for (const [key, runtimeUrl] of Object.entries(DEFAULT_ASSETS)) {
@@ -94,7 +103,7 @@ const LEGACY_CAMPING_ASSET_PREFIXES = [
  */
 export function resolveAssetUrl(storedValue, fallbackUrl = '') {
   const value = String(storedValue || '').trim();
-  if (!value) return fallbackUrl;
+  if (!value || isDangerousScheme(value)) return fallbackUrl;
   if (value.startsWith('data:')) return value;
 
   if (value.startsWith('asset:')) {

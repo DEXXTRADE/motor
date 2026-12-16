@@ -19,6 +19,7 @@ import {
   normalizeAboutHighlights,
   normalizeExtras,
   hasAboutContent,
+  formatLocalDateInput,
 } from './logic.js';
 
 test('formatRupiah memformat nominal IDR dengan pemisah ribuan', () => {
@@ -293,3 +294,16 @@ test('asset token galeri penyewa dipetakan dan di-resolve dengan portabel', asyn
   assert.equal(resolveAssetUrl('asset:galleryNmax', ''), DEFAULT_ASSETS.galleryNmax);
   assert.equal(resolveAssetUrl('asset:galleryTrail', ''), DEFAULT_ASSETS.galleryTrail);
 });
+
+test('formatLocalDateInput memformat tanggal lokal YYYY-MM-DD dan assets menolak skema berbahaya', async () => {
+  const sampleDate = new Date(2026, 11, 5, 23, 59, 0);
+  assert.equal(formatLocalDateInput(sampleDate), '2026-12-05');
+
+  const { toStorableAssetValue, resolveAssetUrl } = await import('./assets.js');
+  assert.equal(toStorableAssetValue('javascript:alert(1)'), '');
+  assert.equal(toStorableAssetValue('data:text/html,<script>alert(1)</script>'), '');
+  assert.equal(toStorableAssetValue('data:image/svg+xml;base64,PHN2Zz4='), '');
+  assert.equal(resolveAssetUrl('javascript:alert(1)', 'fallback.jpg'), 'fallback.jpg');
+  assert.equal(resolveAssetUrl('data:text/html;base64,PGgxPg==', 'fallback.jpg'), 'fallback.jpg');
+});
+

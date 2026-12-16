@@ -159,6 +159,7 @@ service cloud.firestore {
         (
           data.aboutHighlights.size() == 0 || (
             data.aboutHighlights[0] is map &&
+            data.aboutHighlights[0].keys().hasAll(['label', 'value']) &&
             data.aboutHighlights[0].keys().hasOnly(['label', 'value']) &&
             data.aboutHighlights[0].label is string && data.aboutHighlights[0].label.size() <= 60 &&
             data.aboutHighlights[0].value is string && data.aboutHighlights[0].value.size() <= 60

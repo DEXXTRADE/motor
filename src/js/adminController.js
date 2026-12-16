@@ -107,6 +107,7 @@ export class AdminController {
       productFileInput: document.getElementById('admin-product-file'),
       productPreview: document.getElementById('admin-product-preview'),
       productPreviewPlaceholder: document.getElementById('admin-product-preview-placeholder'),
+      removeProductImgBtn: document.getElementById('admin-remove-product-img-btn'),
       productError: document.getElementById('admin-product-error'),
       productCount: document.getElementById('admin-product-count'),
       productsList: document.getElementById('admin-products-list'),
@@ -238,6 +239,12 @@ export class AdminController {
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
         e.preventDefault();
         this.openAdminEntry();
+      } else if (
+        e.key === 'Escape' &&
+        this.elements.authModal &&
+        !this.elements.authModal.classList.contains('hidden')
+      ) {
+        this.closeAuthModal();
       }
     });
 
@@ -509,6 +516,7 @@ export class AdminController {
         this.pendingLogoDataUrl = base64;
         this.updateLogoPreview(base64);
       } catch (err) {
+        e.target.value = '';
         this.uiController.showToast(err.message || 'Gagal memproses gambar logo.', 'error');
       }
     });
@@ -527,6 +535,7 @@ export class AdminController {
         this.pendingHeroDataUrl = base64;
         this.updateHeroPreview(base64);
       } catch (err) {
+        e.target.value = '';
         this.uiController.showToast(err.message || 'Gagal memproses gambar hero.', 'error');
       }
     });
@@ -559,11 +568,10 @@ export class AdminController {
         await this.dataManager.updateSettings(updates);
         this.pendingLogoDataUrl = null;
         this.pendingHeroDataUrl = null;
-        if (this.elements.brandingStatus) {
-          this.elements.brandingStatus.textContent = 'Beranda & branding berhasil disimpan ke Firestore.';
-        }
+        this.setInlineStatus(this.elements.brandingStatus, 'Beranda & branding berhasil disimpan ke Firestore.');
         this.uiController.showToast('Pengaturan beranda & branding disimpan ke Firestore.');
       } catch (err) {
+        this.setInlineStatus(this.elements.brandingStatus, err.message || 'Gagal menyimpan ke Firestore.', true);
         this.uiController.showToast(err.message || 'Gagal menyimpan ke Firestore.', 'error');
       } finally {
         if (submitBtn) submitBtn.disabled = false;
@@ -596,8 +604,15 @@ export class AdminController {
         this.pendingProductImage = base64;
         this.updateProductPreview(base64);
       } catch (err) {
+        e.target.value = '';
         this.uiController.showToast(err.message || 'Gagal membaca foto produk.', 'error');
       }
+    });
+
+    this.elements.removeProductImgBtn?.addEventListener('click', () => {
+      this.pendingProductImage = '';
+      if (this.elements.productFileInput) this.elements.productFileInput.value = '';
+      this.updateProductPreview('');
     });
 
     this.elements.productForm?.addEventListener('submit', async (e) => {
@@ -744,11 +759,14 @@ export class AdminController {
           },
         });
 
-        if (this.elements.contactStatus) {
-          this.elements.contactStatus.textContent = 'Kontak, Google Maps & medsos berhasil disimpan ke Firestore.';
-        }
+        this.setInlineStatus(this.elements.contactStatus, 'Kontak, Google Maps & medsos berhasil disimpan ke Firestore.');
         this.uiController.showToast('Kontak, Google Maps & media sosial disimpan.');
       } catch (err) {
+        this.setInlineStatus(
+          this.elements.contactStatus,
+          err.message || 'Gagal menyimpan kontak & Google Maps.',
+          true
+        );
         this.uiController.showToast(err.message || 'Gagal menyimpan kontak & Google Maps.', 'error');
       } finally {
         if (submitBtn) submitBtn.disabled = false;
@@ -774,11 +792,10 @@ export class AdminController {
             aboutHighlights: normalizeAboutHighlights(rawHighlights),
           },
         });
-        if (this.elements.aboutStatus) {
-          this.elements.aboutStatus.textContent = 'Bagian Tentang Kami berhasil disimpan ke Firestore.';
-        }
+        this.setInlineStatus(this.elements.aboutStatus, 'Bagian Tentang Kami berhasil disimpan ke Firestore.');
         this.uiController.showToast('Bagian Tentang Kami diperbarui.');
       } catch (err) {
+        this.setInlineStatus(this.elements.aboutStatus, err.message || 'Gagal menyimpan Tentang Kami.', true);
         this.uiController.showToast(err.message || 'Gagal menyimpan Tentang Kami.', 'error');
       } finally {
         if (submitBtn) submitBtn.disabled = false;
@@ -804,11 +821,17 @@ export class AdminController {
             aboutHighlights: [],
           },
         });
-        if (this.elements.aboutStatus) {
-          this.elements.aboutStatus.textContent = 'Bagian Tentang Kami dikosongkan dan disembunyikan dari website.';
-        }
+        this.setInlineStatus(
+          this.elements.aboutStatus,
+          'Bagian Tentang Kami dikosongkan dan disembunyikan dari website.'
+        );
         this.uiController.showToast('Bagian Tentang Kami disembunyikan.');
       } catch (err) {
+        this.setInlineStatus(
+          this.elements.aboutStatus,
+          err.message || 'Gagal mengosongkan Tentang Kami.',
+          true
+        );
         this.uiController.showToast(err.message || 'Gagal mengosongkan Tentang Kami.', 'error');
       } finally {
         this.elements.clearAboutBtn.disabled = false;
@@ -900,6 +923,7 @@ export class AdminController {
         this.pendingGalleryImage = base64;
         this.updateGalleryPreview(base64);
       } catch (err) {
+        e.target.value = '';
         this.uiController.showToast(err.message || 'Gagal memproses foto galeri.', 'error');
       }
     });
@@ -1026,12 +1050,17 @@ export class AdminController {
         await this.dataManager.updateSettings({ checkoutConfig });
         this.editingPickupMethods = [...checkoutConfig.pickupMethods];
         this.renderPickupMethodsEditor();
-        if (this.elements.checkoutStatus) {
-          this.elements.checkoutStatus.textContent =
-            'Pengaturan keranjang & pemesanan berhasil disimpan ke Firestore.';
-        }
+        this.setInlineStatus(
+          this.elements.checkoutStatus,
+          'Pengaturan keranjang & pemesanan berhasil disimpan ke Firestore.'
+        );
         this.uiController.showToast('Pengaturan keranjang & pemesanan disimpan ke Firestore.');
       } catch (err) {
+        this.setInlineStatus(
+          this.elements.checkoutStatus,
+          err.message || 'Gagal menyimpan pengaturan keranjang & pemesanan.',
+          true
+        );
         this.uiController.showToast(
           err.message || 'Gagal menyimpan pengaturan keranjang & pemesanan.',
           'error'
@@ -1050,14 +1079,14 @@ export class AdminController {
         btn.disabled = true;
         btn.textContent = 'Menyinkronkan...';
         await this.dataManager.syncAllToCloud();
-        if (this.elements.dataFeedback) {
-          this.elements.dataFeedback.textContent = 'Data berhasil disinkronkan ke Firebase Firestore.';
-        }
+        this.setInlineStatus(this.elements.dataFeedback, 'Data berhasil disinkronkan ke Firebase Firestore.');
         this.uiController.showToast('Seluruh data berhasil disinkronkan ke Firestore.');
       } catch (err) {
-        if (this.elements.dataFeedback) {
-          this.elements.dataFeedback.textContent = err?.message || 'Gagal menyinkronkan ke Firestore.';
-        }
+        this.setInlineStatus(
+          this.elements.dataFeedback,
+          err?.message || 'Gagal menyinkronkan ke Firestore.',
+          true
+        );
         this.uiController.showToast(err?.message || 'Gagal menyinkronkan ke Firestore.', 'error');
       } finally {
         btn.disabled = false;
@@ -1076,41 +1105,49 @@ export class AdminController {
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
-      if (this.elements.dataFeedback) {
-        this.elements.dataFeedback.textContent = 'File backup JSON berhasil diunduh.';
-      }
+      this.setInlineStatus(this.elements.dataFeedback, 'File backup JSON berhasil diunduh.');
     });
 
     this.elements.importJsonInput?.addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
+      const inputEl = e.target;
+      const file = inputEl.files?.[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = async (ev) => {
         try {
           await this.dataManager.importFromJsonString(String(ev.target?.result || ''));
           this.populateAllForms(this.dataManager.getSnapshot());
-          if (this.elements.dataFeedback) {
-            this.elements.dataFeedback.textContent = 'Data JSON berhasil dipulihkan ke Firestore.';
-          }
+          this.setInlineStatus(this.elements.dataFeedback, 'Data JSON berhasil dipulihkan ke Firestore.');
           this.uiController.showToast('Seluruh data berhasil dipulihkan ke Firestore.');
         } catch (err) {
+          this.setInlineStatus(
+            this.elements.dataFeedback,
+            err.message || 'File JSON tidak valid atau gagal diimpor.',
+            true
+          );
           this.uiController.showToast(err.message || 'File JSON tidak valid atau gagal diimpor.', 'error');
         }
+      };
+      reader.onloadend = () => {
+        inputEl.value = '';
       };
       reader.readAsText(file);
     });
 
     this.elements.resetTriggerBtn?.addEventListener('click', () => {
       this.elements.resetConfirmBar?.classList.remove('hidden');
+      this.elements.resetConfirmBar?.classList.add('flex');
     });
     this.elements.resetCancelBtn?.addEventListener('click', () => {
       this.elements.resetConfirmBar?.classList.add('hidden');
+      this.elements.resetConfirmBar?.classList.remove('flex');
     });
     this.elements.resetConfirmBtn?.addEventListener('click', async () => {
       try {
         if (this.elements.resetConfirmBtn) this.elements.resetConfirmBtn.disabled = true;
         await this.dataManager.resetToDefault();
         this.elements.resetConfirmBar?.classList.add('hidden');
+        this.elements.resetConfirmBar?.classList.remove('flex');
         this.resetProductForm();
         this.resetTermForm();
         this.resetTestimonialForm();
@@ -1132,16 +1169,12 @@ export class AdminController {
       const confirmPin = this.elements.confirmPinInput?.value.trim() || '';
 
       if (newPin.length < 4 || newPin.length > 64) {
-        if (this.elements.pinStatus) {
-          this.elements.pinStatus.textContent = 'Sandi/PIN baru minimal 4 karakter.';
-        }
+        this.setInlineStatus(this.elements.pinStatus, 'Sandi/PIN baru minimal 4 karakter.', true);
         this.uiController.showToast('Sandi/PIN baru minimal 4 karakter.', 'error');
         return;
       }
       if (newPin !== confirmPin) {
-        if (this.elements.pinStatus) {
-          this.elements.pinStatus.textContent = 'Konfirmasi sandi baru tidak cocok.';
-        }
+        this.setInlineStatus(this.elements.pinStatus, 'Konfirmasi sandi baru tidak cocok.', true);
         this.uiController.showToast('Konfirmasi sandi baru tidak cocok.', 'error');
         return;
       }
@@ -1150,19 +1183,24 @@ export class AdminController {
         if (submitBtn) submitBtn.disabled = true;
         await this.dataManager.changeAdminPin(currentPin, newPin);
         this.elements.changePinForm.reset();
-        if (this.elements.pinStatus) {
-          this.elements.pinStatus.textContent = 'Sandi/PIN Admin berhasil diperbarui di Firestore.';
-        }
+        this.setInlineStatus(this.elements.pinStatus, 'Sandi/PIN Admin berhasil diperbarui di Firestore.');
         this.uiController.showToast('Sandi/PIN Admin berhasil diperbarui.');
       } catch (err) {
-        if (this.elements.pinStatus) {
-          this.elements.pinStatus.textContent = err?.message || 'Gagal memperbarui sandi Admin.';
-        }
+        this.setInlineStatus(this.elements.pinStatus, err?.message || 'Gagal memperbarui sandi Admin.', true);
         this.uiController.showToast(err?.message || 'Gagal memperbarui sandi Admin.', 'error');
       } finally {
         if (submitBtn) submitBtn.disabled = false;
       }
     });
+  }
+
+  setInlineStatus(el, message, isError = false) {
+    if (!el) return;
+    el.textContent = message || '';
+    el.classList.toggle('text-red-700', isError);
+    el.classList.toggle('dark:text-red-400', isError);
+    el.classList.toggle('text-emerald-700', !isError);
+    el.classList.toggle('dark:text-emerald-400', !isError);
   }
 
   openDashboard() {
@@ -1206,11 +1244,14 @@ export class AdminController {
     const { settings } = snapshot;
     this.pendingLogoDataUrl = null;
     this.pendingHeroDataUrl = null;
-    if (this.elements.brandingStatus) this.elements.brandingStatus.textContent = '';
-    if (this.elements.contactStatus) this.elements.contactStatus.textContent = '';
-    if (this.elements.aboutStatus) this.elements.aboutStatus.textContent = '';
-    if (this.elements.checkoutStatus) this.elements.checkoutStatus.textContent = '';
-    if (this.elements.pinStatus) this.elements.pinStatus.textContent = '';
+    this.setInlineStatus(this.elements.brandingStatus, '');
+    this.setInlineStatus(this.elements.contactStatus, '');
+    this.setInlineStatus(this.elements.aboutStatus, '');
+    this.setInlineStatus(this.elements.checkoutStatus, '');
+    this.setInlineStatus(this.elements.pinStatus, '');
+    this.setInlineStatus(this.elements.dataFeedback, '');
+    this.elements.resetConfirmBar?.classList.add('hidden');
+    this.elements.resetConfirmBar?.classList.remove('flex');
 
     // Tab 1: Beranda & Branding
     if (this.elements.brandNameInput) this.elements.brandNameInput.value = settings.brandName;
@@ -1335,11 +1376,15 @@ export class AdminController {
   updateLogoPreview(dataUrl) {
     if (!this.elements.logoPreview || !this.elements.logoPlaceholder) return;
     if (dataUrl) {
+      this.elements.logoPreview.onerror = () => {
+        this.elements.logoPreview?.classList.add('hidden');
+        this.elements.logoPlaceholder?.classList.remove('hidden');
+      };
       this.elements.logoPreview.src = dataUrl;
       this.elements.logoPreview.classList.remove('hidden');
       this.elements.logoPlaceholder.classList.add('hidden');
     } else {
-      this.elements.logoPreview.src = '';
+      this.elements.logoPreview.removeAttribute('src');
       this.elements.logoPreview.classList.add('hidden');
       this.elements.logoPlaceholder.classList.remove('hidden');
     }
@@ -1348,11 +1393,15 @@ export class AdminController {
   updateHeroPreview(src) {
     if (!this.elements.heroPreview) return;
     if (src) {
+      this.elements.heroPreview.onerror = () => {
+        this.elements.heroPreview?.classList.add('hidden');
+        this.elements.heroPlaceholder?.classList.remove('hidden');
+      };
       this.elements.heroPreview.src = src;
       this.elements.heroPreview.classList.remove('hidden');
       this.elements.heroPlaceholder?.classList.add('hidden');
     } else {
-      this.elements.heroPreview.src = '';
+      this.elements.heroPreview.removeAttribute('src');
       this.elements.heroPreview.classList.add('hidden');
       this.elements.heroPlaceholder?.classList.remove('hidden');
     }
@@ -1361,24 +1410,34 @@ export class AdminController {
   updateProductPreview(src) {
     if (!this.elements.productPreview || !this.elements.productPreviewPlaceholder) return;
     if (src) {
+      this.elements.productPreview.onerror = () => {
+        this.elements.productPreview?.classList.add('hidden');
+        this.elements.productPreviewPlaceholder?.classList.remove('hidden');
+      };
       this.elements.productPreview.src = src;
       this.elements.productPreview.classList.remove('hidden');
       this.elements.productPreviewPlaceholder.classList.add('hidden');
+      this.elements.removeProductImgBtn?.classList.remove('hidden');
     } else {
-      this.elements.productPreview.src = '';
+      this.elements.productPreview.removeAttribute('src');
       this.elements.productPreview.classList.add('hidden');
       this.elements.productPreviewPlaceholder.classList.remove('hidden');
+      this.elements.removeProductImgBtn?.classList.add('hidden');
     }
   }
 
   updateGalleryPreview(src) {
     if (!this.elements.galleryPreview || !this.elements.galleryPreviewPlaceholder) return;
     if (src) {
+      this.elements.galleryPreview.onerror = () => {
+        this.elements.galleryPreview?.classList.add('hidden');
+        this.elements.galleryPreviewPlaceholder?.classList.remove('hidden');
+      };
       this.elements.galleryPreview.src = src;
       this.elements.galleryPreview.classList.remove('hidden');
       this.elements.galleryPreviewPlaceholder.classList.add('hidden');
     } else {
-      this.elements.galleryPreview.src = '';
+      this.elements.galleryPreview.removeAttribute('src');
       this.elements.galleryPreview.classList.add('hidden');
       this.elements.galleryPreviewPlaceholder.classList.remove('hidden');
     }
@@ -1461,6 +1520,7 @@ export class AdminController {
     if (this.elements.productStatusSelect) this.elements.productStatusSelect.value = product.status;
     if (this.elements.productPriceInput) this.elements.productPriceInput.value = String(product.pricePerDay);
 
+    if (this.elements.productFileInput) this.elements.productFileInput.value = '';
     this.pendingProductImage = product.image || '';
     this.updateProductPreview(this.pendingProductImage);
     this.elements.productNameInput?.focus();
@@ -1500,7 +1560,7 @@ export class AdminController {
               <div class="h-14 w-16 shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-slate-100 dark:border-zinc-700 dark:bg-zinc-800">
                 ${
                   product.image
-                    ? `<img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" referrerpolicy="no-referrer" class="h-full w-full object-cover" />`
+                    ? `<img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" referrerpolicy="no-referrer" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');" class="h-full w-full object-cover" /><div class="hidden h-full w-full items-center justify-center text-[10px] text-slate-400 dark:text-zinc-500">Tanpa Foto</div>`
                     : `<div class="flex h-full w-full items-center justify-center text-[10px] text-slate-400 dark:text-zinc-500">Tanpa Foto</div>`
                 }
               </div>
@@ -1916,6 +1976,7 @@ export class AdminController {
     if (this.elements.galleryUnitInput) this.elements.galleryUnitInput.value = item.rentedUnit || '';
     if (this.elements.galleryCaptionInput) this.elements.galleryCaptionInput.value = item.caption || '';
 
+    if (this.elements.galleryFileInput) this.elements.galleryFileInput.value = '';
     this.pendingGalleryImage = item.image || '';
     this.updateGalleryPreview(this.pendingGalleryImage);
     this.elements.galleryClientInput?.focus();
@@ -1958,7 +2019,7 @@ export class AdminController {
               <div class="h-14 w-16 shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-slate-100 dark:border-zinc-700 dark:bg-zinc-800">
                 ${
                   item.image
-                    ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.clientName || 'Galeri penyewa')}" referrerpolicy="no-referrer" class="h-full w-full object-cover" />`
+                    ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.clientName || 'Galeri penyewa')}" referrerpolicy="no-referrer" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');" class="h-full w-full object-cover" /><div class="hidden h-full w-full items-center justify-center text-[10px] text-slate-400 dark:text-zinc-500">Tanpa Foto</div>`
                     : `<div class="flex h-full w-full items-center justify-center text-[10px] text-slate-400 dark:text-zinc-500">Tanpa Foto</div>`
                 }
               </div>
