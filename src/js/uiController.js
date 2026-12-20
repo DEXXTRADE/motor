@@ -20,7 +20,7 @@ import {
 } from './logic.js';
 import { DEFAULT_ASSETS, getCategoryFallbackAsset } from './assets.js';
 
-const DEFAULT_FAVICON_URL = './favicon.svg';
+const FAVICON_CACHE_KEY = 'dexx_digital_favicon_v1';
 
 const SOCIAL_ICON_SVGS = {
   instagram: `<svg aria-hidden="true" class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>`,
@@ -48,9 +48,9 @@ export class UIController {
     this.lastGalleryKey = '';
     this.tabsInitialized = false;
 
+    this.lastFaviconUrl = null;
+
     this.elements = {
-      siteFavicon: document.getElementById('site-favicon'),
-      siteAppleTouchIcon: document.getElementById('site-apple-touch-icon'),
       themeToggleBtn: document.getElementById('theme-toggle-btn'),
       brandLogoImg: document.getElementById('brand-logo-img'),
       brandNameText: document.getElementById('brand-name-text'),
@@ -272,28 +272,39 @@ export class UIController {
         raw.startsWith('./') ||
         raw.startsWith('/'));
 
-    const href = isSafeCustom ? raw : DEFAULT_FAVICON_URL;
-    const iconLink = this.elements.siteFavicon;
-    if (iconLink) {
-      if (href === DEFAULT_FAVICON_URL) {
-        iconLink.setAttribute('type', 'image/svg+xml');
+    const nextHref = isSafeCustom ? raw : '';
+    if (this.lastFaviconUrl === nextHref) return;
+    this.lastFaviconUrl = nextHref;
+
+    document.head
+      .querySelectorAll('link[data-dynamic-favicon], link[rel~="icon"], link[rel="apple-touch-icon"]')
+      .forEach((node) => node.remove());
+
+    try {
+      if (nextHref) {
+        window.localStorage.setItem(FAVICON_CACHE_KEY, nextHref);
       } else {
-        const mimeMatch = href.match(/^data:(image\/[a-z0-9.+-]+);/i);
-        if (mimeMatch) {
-          iconLink.setAttribute('type', mimeMatch[1].toLowerCase());
-        } else {
-          iconLink.removeAttribute('type');
-        }
+        window.localStorage.removeItem(FAVICON_CACHE_KEY);
       }
-      if (iconLink.getAttribute('href') !== href) {
-        iconLink.setAttribute('href', href);
-      }
+    } catch {
+      // Abaikan bila localStorage penuh atau tidak tersedia
     }
 
-    const touchLink = this.elements.siteAppleTouchIcon;
-    if (touchLink && touchLink.getAttribute('href') !== href) {
-      touchLink.setAttribute('href', href);
-    }
+    if (!nextHref) return;
+
+    const mimeMatch = nextHref.match(/^data:(image\/[a-z0-9.+-]+);/i);
+    const mimeType = mimeMatch ? mimeMatch[1].toLowerCase() : '';
+
+    ['icon', 'shortcut icon', 'apple-touch-icon'].forEach((rel) => {
+      const link = document.createElement('link');
+      link.rel = rel;
+      link.setAttribute('data-dynamic-favicon', '1');
+      if (rel !== 'apple-touch-icon' && mimeType) {
+        link.type = mimeType;
+      }
+      link.href = nextHref;
+      document.head.appendChild(link);
+    });
   }
 
   renderBrandingAndContent(settings, extras = DEFAULT_EXTRAS_CONFIG) {

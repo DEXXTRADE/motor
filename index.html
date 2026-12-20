@@ -17,9 +17,6 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#064e3b" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
-    <link id="site-favicon" rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="shortcut icon" type="image/svg+xml" href="./favicon.svg" />
-    <link id="site-apple-touch-icon" rel="apple-touch-icon" href="./favicon.svg" />
 
     <!-- Google Fonts: Plus Jakarta Sans (Display), DM Sans (Body), JetBrains Mono (Tabular Numerals) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -65,6 +62,29 @@
             document.documentElement.classList.add('dark');
           } else {
             document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+      (function () {
+        try {
+          var cachedLogo = localStorage.getItem('dexx_digital_favicon_v1') || '';
+          var safe =
+            /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(cachedLogo) ||
+            /^https?:\/\//i.test(cachedLogo) ||
+            cachedLogo.indexOf('./') === 0 ||
+            cachedLogo.indexOf('/') === 0;
+          if (cachedLogo && safe) {
+            var mimeMatch = cachedLogo.match(/^data:(image\/[a-z0-9.+-]+);/i);
+            ['icon', 'shortcut icon', 'apple-touch-icon'].forEach(function (rel) {
+              var link = document.createElement('link');
+              link.rel = rel;
+              link.setAttribute('data-dynamic-favicon', '1');
+              if (rel !== 'apple-touch-icon' && mimeMatch) {
+                link.type = mimeMatch[1].toLowerCase();
+              }
+              link.href = cachedLogo;
+              document.head.appendChild(link);
+            });
           }
         } catch (e) {}
       })();
