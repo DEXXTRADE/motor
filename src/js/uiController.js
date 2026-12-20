@@ -20,6 +20,8 @@ import {
 } from './logic.js';
 import { DEFAULT_ASSETS, getCategoryFallbackAsset } from './assets.js';
 
+const DEFAULT_FAVICON_URL = './favicon.svg';
+
 const SOCIAL_ICON_SVGS = {
   instagram: `<svg aria-hidden="true" class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>`,
   tiktok: `<svg aria-hidden="true" class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>`,
@@ -47,6 +49,8 @@ export class UIController {
     this.tabsInitialized = false;
 
     this.elements = {
+      siteFavicon: document.getElementById('site-favicon'),
+      siteAppleTouchIcon: document.getElementById('site-apple-touch-icon'),
       themeToggleBtn: document.getElementById('theme-toggle-btn'),
       brandLogoImg: document.getElementById('brand-logo-img'),
       brandNameText: document.getElementById('brand-name-text'),
@@ -259,6 +263,39 @@ export class UIController {
     }
   }
 
+  updateFavicon(logoUrl) {
+    const raw = String(logoUrl || '').trim();
+    const isSafeCustom =
+      raw &&
+      (/^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(raw) ||
+        /^https?:\/\//i.test(raw) ||
+        raw.startsWith('./') ||
+        raw.startsWith('/'));
+
+    const href = isSafeCustom ? raw : DEFAULT_FAVICON_URL;
+    const iconLink = this.elements.siteFavicon;
+    if (iconLink) {
+      if (href === DEFAULT_FAVICON_URL) {
+        iconLink.setAttribute('type', 'image/svg+xml');
+      } else {
+        const mimeMatch = href.match(/^data:(image\/[a-z0-9.+-]+);/i);
+        if (mimeMatch) {
+          iconLink.setAttribute('type', mimeMatch[1].toLowerCase());
+        } else {
+          iconLink.removeAttribute('type');
+        }
+      }
+      if (iconLink.getAttribute('href') !== href) {
+        iconLink.setAttribute('href', href);
+      }
+    }
+
+    const touchLink = this.elements.siteAppleTouchIcon;
+    if (touchLink && touchLink.getAttribute('href') !== href) {
+      touchLink.setAttribute('href', href);
+    }
+  }
+
   renderBrandingAndContent(settings, extras = DEFAULT_EXTRAS_CONFIG) {
     document.title = `${settings.brandName} — Rental Motor Terawat & Terpercaya`;
 
@@ -274,6 +311,7 @@ export class UIController {
       if (settings.logoDataUrl) {
         this.elements.brandLogoImg.onerror = () => {
           this.elements.brandLogoImg?.classList.add('hidden');
+          this.updateFavicon('');
         };
         this.elements.brandLogoImg.src = settings.logoDataUrl;
         this.elements.brandLogoImg.alt = `Logo ${settings.brandName}`;
@@ -283,6 +321,7 @@ export class UIController {
         this.elements.brandLogoImg.classList.add('hidden');
       }
     }
+    this.updateFavicon(settings.logoDataUrl);
 
     // Beranda / Hero (semua field teks & foto opsional)
     if (this.elements.heroBgImg) {
