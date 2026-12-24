@@ -307,3 +307,100 @@ test('formatLocalDateInput memformat tanggal lokal YYYY-MM-DD dan assets menolak
   assert.equal(resolveAssetUrl('data:text/html;base64,PGgxPg==', 'fallback.jpg'), 'fallback.jpg');
 });
 
+test('i18n mendukung id/en/es/fr, fallback aman ke id, dan mempertahankan teks kustom Admin', async () => {
+  const {
+    SUPPORTED_LANGUAGES,
+    normalizeLanguage,
+    t,
+    translateCategory,
+    translateStatus,
+    translateDefaultText,
+  } = await import('./i18n.js');
+
+  assert.deepEqual([...SUPPORTED_LANGUAGES], ['id', 'en', 'es', 'fr']);
+  assert.equal(normalizeLanguage('EN-US'), 'en');
+  assert.equal(normalizeLanguage('es'), 'es');
+  assert.equal(normalizeLanguage('fr-FR'), 'fr');
+  assert.equal(normalizeLanguage('jp'), 'id');
+  assert.equal(normalizeLanguage(''), 'id');
+
+  assert.equal(t('en', 'catalog.countLabel', { count: 5 }), 'Showing 5 units');
+  assert.equal(t('es', 'catalog.countLabel', { count: 3 }), 'Mostrando 3 unidades');
+  assert.equal(t('fr', 'catalog.countLabel', { count: 2 }), '2 véhicules affichés');
+  assert.equal(t('id', 'catalog.countLabel', { count: 4 }), 'Menampilkan 4 unit');
+
+  assert.equal(translateCategory('en', 'Semua'), 'All');
+  assert.equal(translateCategory('es', 'Aksesoris'), 'Accesorios');
+  assert.equal(translateCategory('fr', 'Sport & Klasik'), 'Sport & Classique');
+  assert.equal(translateStatus('en', 'Tersedia'), 'Available');
+  assert.equal(translateStatus('en', 'Habis'), 'Rented Out');
+  assert.equal(translateStatus('fr', 'Habis'), 'Loué');
+
+  assert.equal(translateDefaultText('en', 'Lihat Daftar Motor'), 'Browse Motorbikes');
+  assert.equal(translateDefaultText('es', 'Kunjungi Google Maps'), 'Ver en Google Maps');
+  assert.equal(translateDefaultText('fr', 'Seluruh hak cipta dilindungi.'), 'Tous droits réservés.');
+  assert.equal(translateDefaultText('en', 'Promo Khusus Akhir Pekan Bali'), 'Promo Khusus Akhir Pekan Bali');
+  assert.equal(translateDefaultText('id', 'Lihat Daftar Motor'), 'Lihat Daftar Motor');
+});
+
+test('validateCheckoutForm dan buildWhatsAppOrder mendukung pesan dan label terjemahan opsional', () => {
+  const cart = [{ productId: '1', name: 'Honda Vario 125', pricePerDay: 85000, qty: 1 }];
+  const invalid = validateCheckoutForm(
+    {
+      customerName: 'A',
+      customerWa: '123',
+      pickupDate: '2026-11-20',
+      returnDate: '2026-11-18',
+      pickupMethod: '',
+      rentalDays: 0,
+    },
+    cart,
+    {},
+    {
+      nameShort: 'Name is too short.',
+      waInvalid: 'Invalid WhatsApp number.',
+      dateOrder: 'Return date must be after pickup date.',
+      pickupMethodRequired: 'Pickup method is required.',
+      minDays: 'Minimum 1 day.',
+    }
+  );
+  assert.equal(invalid.valid, false);
+  assert.ok(invalid.errors.includes('Name is too short.'));
+  assert.ok(invalid.errors.includes('Invalid WhatsApp number.'));
+
+  const order = buildWhatsAppOrder({
+    brandName: 'Dexx Digital',
+    adminPhone: '6281234567890',
+    cartItems: cart,
+    rentalDays: 2,
+    customerName: 'Alex Morgan',
+    customerWa: '081234567890',
+    pickupDate: '2026-11-18',
+    returnDate: '2026-11-20',
+    pickupMethod: 'Pickup at Dexx Digital Garage',
+    waMessageIntro: 'I would like to book:',
+    waMessageClosing: 'Please confirm.',
+    labels: {
+      greetingHeader: 'HELLO {brand} ADMIN',
+      sectionCustomer: 'CUSTOMER DETAILS',
+      fieldName: 'Full Name',
+      fieldWa: 'WhatsApp No.',
+      fieldPickupDate: 'Pickup Date',
+      fieldReturnDate: 'Return Date',
+      fieldDuration: 'Rental Duration',
+      fieldMethod: 'Pickup Method',
+      sectionItems: 'SELECTED UNITS & GEAR',
+      itemLine: '{index}. {name} ({qty} unit x {price}/day) = {total}',
+      sectionSummary: 'COST SUMMARY',
+      fieldDailyRate: 'Daily Rate',
+      fieldTotal: 'Estimated Total ({days} days)',
+      daysWord: 'days',
+      perDayUnit: '/ day',
+    },
+  });
+  assert.ok(order.message.includes('HELLO DEXX DIGITAL ADMIN'));
+  assert.ok(order.message.includes('CUSTOMER DETAILS'));
+  assert.ok(order.message.includes('Estimated Total (2 days)'));
+});
+
+

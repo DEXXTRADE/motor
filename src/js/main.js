@@ -15,6 +15,10 @@ function bootstrapApp() {
   const cartController = new CartController(dataManager, uiController);
   const adminController = new AdminController(dataManager, uiController);
 
+  uiController.setOnLanguageChange(() => {
+    cartController.refreshLanguage();
+  });
+
   // Sinkronisasi reaktif real-time setiap kali data Firestore, auth, tema, atau keranjang berubah
   dataManager.subscribe((snapshot) => {
     uiController.renderAll(snapshot);

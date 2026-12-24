@@ -16,6 +16,7 @@ import {
   validateCheckoutForm,
 } from './logic.js';
 import { getCategoryFallbackAsset, resolveAssetUrl } from './assets.js';
+import { t, translateDefaultText } from './i18n.js';
 
 export class CartController {
   /**
@@ -170,13 +171,19 @@ export class CartController {
     // Salin teks ringkasan pesanan ke clipboard
     this.elements.copyOrderBtn?.addEventListener('click', async () => {
       if (!this.lastGeneratedMessage) return;
+      const lang = this.uiController.getLanguage();
       try {
         await navigator.clipboard.writeText(this.lastGeneratedMessage);
-        this.uiController.showToast('Ringkasan pesanan berhasil disalin.');
+        this.uiController.showToast(t(lang, 'cart.copySuccess'));
       } catch {
-        this.uiController.showToast('Gagal menyalin teks ke clipboard.', 'error');
+        this.uiController.showToast(t(lang, 'cart.copyError'), 'error');
       }
     });
+  }
+
+  refreshLanguage() {
+    this.lastCheckoutConfigKey = '';
+    this.render(this.dataManager.getSnapshot());
   }
 
   openModal() {
@@ -198,53 +205,57 @@ export class CartController {
   }
 
   renderCheckoutConfig(rawConfig) {
+    const lang = this.uiController.getLanguage();
     const cfg = normalizeCheckoutConfig(rawConfig, DEFAULT_CHECKOUT_CONFIG);
-    const key = JSON.stringify(cfg);
+    const key = `${lang}:${JSON.stringify(cfg)}`;
     if (key === this.lastCheckoutConfigKey) return cfg;
     this.lastCheckoutConfigKey = key;
 
     if (this.elements.modalTitle) {
-      this.elements.modalTitle.textContent = cfg.modalTitle;
+      this.elements.modalTitle.textContent = translateDefaultText(lang, cfg.modalTitle);
     }
     if (this.elements.modalSubtitle) {
-      this.elements.modalSubtitle.textContent = cfg.modalSubtitle;
+      this.elements.modalSubtitle.textContent = translateDefaultText(lang, cfg.modalSubtitle);
       this.elements.modalSubtitle.classList.toggle('hidden', !cfg.modalSubtitle);
     }
     if (this.elements.formTitle) {
-      this.elements.formTitle.textContent = cfg.formTitle;
+      this.elements.formTitle.textContent = translateDefaultText(lang, cfg.formTitle);
     }
     if (this.elements.labelCustomerName) {
-      this.elements.labelCustomerName.textContent = cfg.customerNameLabel;
+      this.elements.labelCustomerName.textContent = translateDefaultText(lang, cfg.customerNameLabel);
     }
     if (this.elements.customerName) {
-      this.elements.customerName.placeholder = cfg.customerNamePlaceholder;
+      this.elements.customerName.placeholder = translateDefaultText(lang, cfg.customerNamePlaceholder);
     }
     if (this.elements.labelCustomerWa) {
-      this.elements.labelCustomerWa.textContent = cfg.customerWaLabel;
+      this.elements.labelCustomerWa.textContent = translateDefaultText(lang, cfg.customerWaLabel);
     }
     if (this.elements.customerWa) {
-      this.elements.customerWa.placeholder = cfg.customerWaPlaceholder;
+      this.elements.customerWa.placeholder = translateDefaultText(lang, cfg.customerWaPlaceholder);
     }
     if (this.elements.labelPickupDate) {
-      this.elements.labelPickupDate.textContent = cfg.pickupDateLabel;
+      this.elements.labelPickupDate.textContent = translateDefaultText(lang, cfg.pickupDateLabel);
     }
     if (this.elements.labelReturnDate) {
-      this.elements.labelReturnDate.textContent = cfg.returnDateLabel;
+      this.elements.labelReturnDate.textContent = translateDefaultText(lang, cfg.returnDateLabel);
     }
     if (this.elements.labelPickupMethod) {
-      this.elements.labelPickupMethod.textContent = cfg.pickupMethodLabel;
+      this.elements.labelPickupMethod.textContent = translateDefaultText(lang, cfg.pickupMethodLabel);
     }
     if (this.elements.rentalDaysInput) {
       this.elements.rentalDaysInput.max = String(cfg.maxRentalDays);
     }
     if (this.elements.submitBtn) {
-      this.elements.submitBtn.textContent = cfg.submitButtonLabel;
+      this.elements.submitBtn.textContent = translateDefaultText(lang, cfg.submitButtonLabel);
     }
 
     if (this.elements.pickupMethod) {
       const prevValue = this.elements.pickupMethod.value;
       this.elements.pickupMethod.innerHTML = cfg.pickupMethods
-        .map((method) => `<option value="${escapeHtml(method)}">${escapeHtml(method)}</option>`)
+        .map(
+          (method) =>
+            `<option value="${escapeHtml(method)}">${escapeHtml(translateDefaultText(lang, method))}</option>`
+        )
         .join('');
       if (prevValue && cfg.pickupMethods.includes(prevValue)) {
         this.elements.pickupMethod.value = prevValue;
@@ -257,12 +268,13 @@ export class CartController {
       this.elements.notesGroup.classList.toggle('hidden', !cfg.notesEnabled);
     }
     if (this.elements.labelNotes) {
+      const notesLabelText = translateDefaultText(lang, cfg.notesLabel);
       this.elements.labelNotes.textContent = cfg.notesRequired
-        ? `${cfg.notesLabel} *`
-        : `${cfg.notesLabel} (Opsional)`;
+        ? `${notesLabelText} *`
+        : `${notesLabelText} ${t(lang, 'cart.notesOptionalSuffix')}`;
     }
     if (this.elements.notesInput) {
-      this.elements.notesInput.placeholder = cfg.notesPlaceholder;
+      this.elements.notesInput.placeholder = translateDefaultText(lang, cfg.notesPlaceholder);
       this.elements.notesInput.required = Boolean(cfg.notesEnabled && cfg.notesRequired);
     }
 
@@ -294,11 +306,17 @@ export class CartController {
     }
 
     if (this.elements.itemsList) {
+      const lang = this.uiController.getLanguage();
       this.elements.itemsList.innerHTML = cart.items
         .map((item) => {
           const itemDaily = item.pricePerDay * item.qty;
           const fallbackImg = getCategoryFallbackAsset(item.category);
           const thumbSrc = resolveAssetUrl(item.image, fallbackImg);
+          const priceLine = t(lang, 'cart.unitPerDay', {
+            price: formatRupiah(item.pricePerDay),
+            qty: item.qty,
+            subtotal: formatRupiah(itemDaily),
+          });
           return `
             <li class="flex items-center justify-between gap-3 py-3.5">
               <div class="flex min-w-0 flex-1 items-center gap-3">
@@ -315,7 +333,7 @@ export class CartController {
                 <div class="min-w-0 flex-1">
                   <p class="truncate text-sm font-semibold text-zinc-900 dark:text-zinc-100">${escapeHtml(item.name)}</p>
                   <p class="mt-0.5 font-mono text-xs text-slate-500 dark:text-zinc-400 tabular-nums">
-                    ${escapeHtml(formatRupiah(item.pricePerDay))} / hari &times; ${item.qty} = ${escapeHtml(formatRupiah(itemDaily))}/hari
+                    ${escapeHtml(priceLine)}
                   </p>
                 </div>
               </div>
@@ -326,7 +344,7 @@ export class CartController {
                     type="button"
                     data-cart-action="dec"
                     data-product-id="${escapeHtml(item.productId)}"
-                    aria-label="Kurangi jumlah ${escapeHtml(item.name)}"
+                    aria-label="${escapeHtml(t(lang, 'cart.decAria', { name: item.name }))}"
                     class="flex h-8 w-8 items-center justify-center text-sm font-semibold text-zinc-700 hover:bg-slate-50 dark:text-zinc-200 dark:hover:bg-zinc-800"
                   >
                     -
@@ -338,7 +356,7 @@ export class CartController {
                     type="button"
                     data-cart-action="inc"
                     data-product-id="${escapeHtml(item.productId)}"
-                    aria-label="Tambah jumlah ${escapeHtml(item.name)}"
+                    aria-label="${escapeHtml(t(lang, 'cart.incAria', { name: item.name }))}"
                     class="flex h-8 w-8 items-center justify-center text-sm font-semibold text-zinc-700 hover:bg-slate-50 dark:text-zinc-200 dark:hover:bg-zinc-800"
                   >
                     +
@@ -349,7 +367,7 @@ export class CartController {
                   type="button"
                   data-cart-action="remove"
                   data-product-id="${escapeHtml(item.productId)}"
-                  aria-label="Hapus ${escapeHtml(item.name)} dari keranjang"
+                  aria-label="${escapeHtml(t(lang, 'cart.removeAria', { name: item.name }))}"
                   class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-red-50 hover:text-red-700 dark:text-zinc-500 dark:hover:bg-red-950/60 dark:hover:text-red-400"
                 >
                   <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -382,7 +400,24 @@ export class CartController {
       rentalDays: Number(this.elements.rentalDaysInput?.value || snapshot.cart.rentalDays),
     };
 
-    const validation = validateCheckoutForm(formValues, snapshot.cart.items, checkoutConfig);
+    const lang = this.uiController.getLanguage();
+    const localizedNotesLabel = translateDefaultText(lang, checkoutConfig.notesLabel);
+    const localizedConfigForValidation = {
+      ...checkoutConfig,
+      notesLabel: localizedNotesLabel,
+    };
+
+    const validation = validateCheckoutForm(formValues, snapshot.cart.items, localizedConfigForValidation, {
+      emptyCart: t(lang, 'val.emptyCart'),
+      nameShort: t(lang, 'val.nameShort'),
+      waInvalid: t(lang, 'val.waInvalid'),
+      pickupDateRequired: t(lang, 'val.pickupDateRequired'),
+      returnDateRequired: t(lang, 'val.returnDateRequired'),
+      dateOrder: t(lang, 'val.dateOrder'),
+      pickupMethodRequired: t(lang, 'val.pickupMethodRequired'),
+      notesRequired: t(lang, 'val.notesRequired'),
+      minDays: t(lang, 'val.minDays'),
+    });
 
     if (!validation.valid) {
       if (this.elements.errorBox) {
@@ -405,11 +440,29 @@ export class CartController {
       customerWa: formValues.customerWa,
       pickupDate: formValues.pickupDate,
       returnDate: formValues.returnDate,
-      pickupMethod: formValues.pickupMethod,
+      pickupMethod: translateDefaultText(lang, formValues.pickupMethod),
       notes: formValues.notes,
-      notesLabel: checkoutConfig.notesLabel,
-      waMessageIntro: checkoutConfig.waMessageIntro,
-      waMessageClosing: checkoutConfig.waMessageClosing,
+      notesLabel: localizedNotesLabel,
+      waMessageIntro: translateDefaultText(lang, checkoutConfig.waMessageIntro),
+      waMessageClosing: translateDefaultText(lang, checkoutConfig.waMessageClosing),
+      labels: {
+        greetingHeader: t(lang, 'wa.greetingHeader'),
+        sectionCustomer: t(lang, 'wa.sectionCustomer'),
+        fieldName: t(lang, 'wa.fieldName'),
+        fieldWa: t(lang, 'wa.fieldWa'),
+        fieldPickupDate: t(lang, 'wa.fieldPickupDate'),
+        fieldReturnDate: t(lang, 'wa.fieldReturnDate'),
+        fieldDuration: t(lang, 'wa.fieldDuration'),
+        fieldMethod: t(lang, 'wa.fieldMethod'),
+        defaultNotesLabel: t(lang, 'wa.defaultNotesLabel'),
+        sectionItems: t(lang, 'wa.sectionItems'),
+        itemLine: t(lang, 'wa.itemLine'),
+        sectionSummary: t(lang, 'wa.sectionSummary'),
+        fieldDailyRate: t(lang, 'wa.fieldDailyRate'),
+        fieldTotal: t(lang, 'wa.fieldTotal'),
+        daysWord: t(lang, 'wa.daysWord'),
+        perDayUnit: t(lang, 'wa.perDayUnit'),
+      },
     });
 
     this.lastGeneratedMessage = message;

@@ -19,8 +19,24 @@ import {
   normalizeGoogleMapsUrl,
 } from './logic.js';
 import { DEFAULT_ASSETS, getCategoryFallbackAsset } from './assets.js';
+import {
+  getStoredLanguage,
+  normalizeLanguage,
+  setStoredLanguage,
+  t,
+  translateCategory,
+  translateDefaultText,
+  translateStatus,
+} from './i18n.js';
 
 const FAVICON_CACHE_KEY = 'dexx_digital_favicon_v1';
+const ACTIVE_LANG_CLASSES = ['bg-emerald-900', 'text-white', 'shadow-xs', 'dark:bg-emerald-700'];
+const INACTIVE_LANG_CLASSES = [
+  'text-slate-600',
+  'hover:text-zinc-900',
+  'dark:text-zinc-400',
+  'dark:hover:text-zinc-100',
+];
 
 const SOCIAL_ICON_SVGS = {
   instagram: `<svg aria-hidden="true" class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>`,
@@ -41,6 +57,8 @@ export class UIController {
     this.dataManager = dataManager;
     this.activeCategory = 'Semua';
     this.searchQuery = '';
+    this.currentLang = getStoredLanguage();
+    this.onLanguageChange = null;
     this.lastSettingsKey = '';
     this.lastTermsKey = '';
     this.lastProductsKey = '';
@@ -121,14 +139,95 @@ export class UIController {
       toastContainer: document.getElementById('toast-container'),
     };
 
+    this.applyStaticTranslations();
+    this.syncLanguageButtons();
     this.bindEvents();
   }
 
+  getLanguage() {
+    return this.currentLang;
+  }
+
+  setOnLanguageChange(callback) {
+    this.onLanguageChange = typeof callback === 'function' ? callback : null;
+  }
+
+  setLanguage(rawLang) {
+    const next = setStoredLanguage(normalizeLanguage(rawLang));
+    if (next === this.currentLang) {
+      this.syncLanguageButtons();
+      return;
+    }
+    this.currentLang = next;
+    document.documentElement.lang = next;
+    this.syncLanguageButtons();
+    this.applyStaticTranslations();
+
+    // Force full dynamic re-render in the newly selected language
+    this.lastSettingsKey = '';
+    this.lastTermsKey = '';
+    this.lastProductsKey = '';
+    this.lastTestimonialsKey = '';
+    this.lastGalleryKey = '';
+    this.tabsInitialized = false;
+
+    const snapshot = this.dataManager.getSnapshot();
+    this.renderAll(snapshot);
+    this.onLanguageChange?.(next, snapshot);
+  }
+
+  syncLanguageButtons() {
+    document.querySelectorAll('button[data-lang-btn]').forEach((btn) => {
+      const code = btn.getAttribute('data-lang-btn');
+      const isActive = code === this.currentLang;
+      btn.setAttribute('aria-pressed', String(isActive));
+      if (isActive) {
+        btn.classList.remove(...INACTIVE_LANG_CLASSES);
+        btn.classList.add(...ACTIVE_LANG_CLASSES);
+      } else {
+        btn.classList.remove(...ACTIVE_LANG_CLASSES);
+        btn.classList.add(...INACTIVE_LANG_CLASSES);
+      }
+    });
+  }
+
+  applyStaticTranslations() {
+    const lang = this.currentLang;
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (key) el.textContent = t(lang, key);
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (key) el.setAttribute('placeholder', t(lang, key));
+    });
+    document.querySelectorAll('[data-i18n-aria-label]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-aria-label');
+      if (key) el.setAttribute('aria-label', t(lang, key));
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-title');
+      if (key) el.setAttribute('title', t(lang, key));
+    });
+  }
+
   bindEvents() {
+    // Delegasi tombol ganti bahasa (Header, Mobile Drawer, Footer)
+    document.addEventListener('click', (e) => {
+      const langBtn = e.target.closest('button[data-lang-btn]');
+      if (!langBtn) return;
+      const code = langBtn.getAttribute('data-lang-btn');
+      if (code) this.setLanguage(code);
+    });
+
     // Toggle Mode Terang / Gelap
     this.elements.themeToggleBtn?.addEventListener('click', () => {
       const next = this.dataManager.toggleTheme();
-      this.showToast(next === 'dark' ? 'Mode gelap diaktifkan.' : 'Mode terang diaktifkan.');
+      this.showToast(
+        next === 'dark' ? t(this.currentLang, 'theme.darkToast') : t(this.currentLang, 'theme.lightToast')
+      );
     });
 
     // Live Search
@@ -172,7 +271,8 @@ export class UIController {
       const added = this.dataManager.addToCart(productId);
       if (added) {
         const product = this.dataManager.getSnapshot().products.find((p) => p.id === productId);
-        this.showToast(`${product ? product.name : 'Unit'} ditambahkan ke keranjang.`);
+        const name = product ? product.name : t(this.currentLang, 'catalog.defaultUnit');
+        this.showToast(t(this.currentLang, 'catalog.addedToast', { name }));
       }
     });
   }
@@ -258,7 +358,7 @@ export class UIController {
       this.elements.themeToggleBtn.setAttribute('aria-pressed', String(isDark));
       this.elements.themeToggleBtn.setAttribute(
         'aria-label',
-        isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'
+        isDark ? t(this.currentLang, 'theme.toLightAria') : t(this.currentLang, 'theme.toDarkAria')
       );
     }
   }
@@ -308,7 +408,8 @@ export class UIController {
   }
 
   renderBrandingAndContent(settings, extras = DEFAULT_EXTRAS_CONFIG) {
-    document.title = `${settings.brandName} — Rental Motor Terawat & Terpercaya`;
+    const lang = this.currentLang;
+    document.title = `${settings.brandName} — ${t(lang, 'meta.titleSuffix')}`;
 
     if (this.elements.brandNameText) {
       this.elements.brandNameText.textContent = settings.brandName;
@@ -316,7 +417,7 @@ export class UIController {
     if (this.elements.footerBrandName) {
       this.elements.footerBrandName.textContent = settings.brandName;
     }
-    this.setOptionalText(this.elements.footerNoteText, settings.footerNote);
+    this.setOptionalText(this.elements.footerNoteText, translateDefaultText(lang, settings.footerNote));
 
     if (this.elements.brandLogoImg) {
       if (settings.logoDataUrl) {
@@ -356,11 +457,11 @@ export class UIController {
       }
     }
 
-    this.setOptionalText(this.elements.heroEyebrow, settings.heroEyebrow);
-    this.setOptionalText(this.elements.heroHeadline, settings.heroHeadline);
-    this.setOptionalText(this.elements.heroTagline, settings.heroTagline);
+    this.setOptionalText(this.elements.heroEyebrow, translateDefaultText(lang, settings.heroEyebrow));
+    this.setOptionalText(this.elements.heroHeadline, translateDefaultText(lang, settings.heroHeadline));
+    this.setOptionalText(this.elements.heroTagline, translateDefaultText(lang, settings.heroTagline));
 
-    const primaryText = String(settings.heroPrimaryCta ?? '').trim();
+    const primaryText = translateDefaultText(lang, String(settings.heroPrimaryCta ?? '').trim());
     if (this.elements.heroPrimaryCtaLink) {
       this.elements.heroPrimaryCtaLink.classList.toggle('hidden', !primaryText);
       if (this.elements.heroPrimaryCtaText) {
@@ -368,7 +469,7 @@ export class UIController {
       }
     }
 
-    const secondaryText = String(settings.heroSecondaryCta ?? '').trim();
+    const secondaryText = translateDefaultText(lang, String(settings.heroSecondaryCta ?? '').trim());
     if (this.elements.heroSecondaryCtaLink) {
       this.elements.heroSecondaryCtaLink.textContent = secondaryText;
       this.elements.heroSecondaryCtaLink.classList.toggle('hidden', !secondaryText);
@@ -379,16 +480,16 @@ export class UIController {
     }
 
     // Seksi Katalog
-    this.setOptionalText(this.elements.catalogTitle, settings.catalogTitle);
-    this.setOptionalText(this.elements.catalogSubtitle, settings.catalogSubtitle);
+    this.setOptionalText(this.elements.catalogTitle, translateDefaultText(lang, settings.catalogTitle));
+    this.setOptionalText(this.elements.catalogSubtitle, translateDefaultText(lang, settings.catalogSubtitle));
 
     // Seksi Syarat & Ketentuan Header
-    this.setOptionalText(this.elements.termsTitle, settings.termsTitle);
-    this.setOptionalText(this.elements.termsSubtitle, settings.termsSubtitle);
+    this.setOptionalText(this.elements.termsTitle, translateDefaultText(lang, settings.termsTitle));
+    this.setOptionalText(this.elements.termsSubtitle, translateDefaultText(lang, settings.termsSubtitle));
 
     // Seksi Kontak, Garasi & Google Maps
-    this.setOptionalText(this.elements.contactTitle, settings.contactTitle);
-    this.setOptionalText(this.elements.contactSubtitle, settings.contactSubtitle);
+    this.setOptionalText(this.elements.contactTitle, translateDefaultText(lang, settings.contactTitle));
+    this.setOptionalText(this.elements.contactSubtitle, translateDefaultText(lang, settings.contactSubtitle));
 
     const addressText = String(settings.contactAddress ?? '').trim();
     if (this.elements.contactAddressGroup) {
@@ -398,7 +499,7 @@ export class UIController {
       }
     }
 
-    const hoursText = String(settings.contactHours ?? '').trim();
+    const hoursText = translateDefaultText(lang, String(settings.contactHours ?? '').trim());
     if (this.elements.contactHoursGroup) {
       this.elements.contactHoursGroup.classList.toggle('hidden', !hoursText);
       if (this.elements.contactHours) {
@@ -410,15 +511,13 @@ export class UIController {
       this.elements.contactWaDisplay.textContent = formatPhoneDisplay(settings.adminWhatsApp);
     }
 
-    const waCtaText = String(settings.contactCtaLabel ?? '').trim();
+    const waCtaText = translateDefaultText(lang, String(settings.contactCtaLabel ?? '').trim());
     if (this.elements.contactWaLink) {
       this.elements.contactWaLink.classList.toggle('hidden', !waCtaText);
       if (this.elements.contactWaCtaLabel) {
         this.elements.contactWaCtaLabel.textContent = waCtaText;
       }
-      const greeting = encodeURIComponent(
-        `Halo Admin ${settings.brandName}, saya ingin bertanya ketersediaan unit motor untuk disewa.`
-      );
+      const greeting = encodeURIComponent(t(lang, 'contact.waGreeting', { brand: settings.brandName }));
       this.elements.contactWaLink.href = `https://wa.me/${settings.adminWhatsApp}?text=${greeting}`;
     }
 
@@ -429,8 +528,10 @@ export class UIController {
         this.elements.contactMapsLink.href = mapsUrl;
         this.elements.contactMapsLink.classList.remove('hidden');
         if (this.elements.contactMapsLabel) {
-          this.elements.contactMapsLabel.textContent =
-            String(extras?.googleMapsLabel || '').trim() || 'Kunjungi Google Maps';
+          const rawMapsLabel = String(extras?.googleMapsLabel || '').trim();
+          this.elements.contactMapsLabel.textContent = rawMapsLabel
+            ? translateDefaultText(lang, rawMapsLabel)
+            : t(lang, 'contact.mapsFallback');
         }
       } else {
         this.elements.contactMapsLink.href = '#';
@@ -445,6 +546,7 @@ export class UIController {
   renderAbout(extras) {
     const section = this.elements.aboutSection;
     if (!section) return;
+    const lang = this.currentLang;
 
     if (!hasAboutContent(extras)) {
       section.classList.add('hidden');
@@ -452,9 +554,15 @@ export class UIController {
     }
     section.classList.remove('hidden');
 
-    const hasTitle = this.setOptionalText(this.elements.aboutTitle, extras.aboutTitle);
-    const hasSubtitle = this.setOptionalText(this.elements.aboutSubtitle, extras.aboutSubtitle);
-    const hasDesc = this.setOptionalText(this.elements.aboutDescription, extras.aboutDescription);
+    const hasTitle = this.setOptionalText(this.elements.aboutTitle, translateDefaultText(lang, extras.aboutTitle));
+    const hasSubtitle = this.setOptionalText(
+      this.elements.aboutSubtitle,
+      translateDefaultText(lang, extras.aboutSubtitle)
+    );
+    const hasDesc = this.setOptionalText(
+      this.elements.aboutDescription,
+      translateDefaultText(lang, extras.aboutDescription)
+    );
     const hasCopy = hasTitle || hasSubtitle || hasDesc;
 
     const highlights = Array.isArray(extras.aboutHighlights) ? extras.aboutHighlights : [];
@@ -483,12 +591,12 @@ export class UIController {
             <div class="rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-zinc-800 dark:bg-zinc-900">
               ${
                 item.value
-                  ? `<p class="font-display text-lg font-bold text-emerald-900 dark:text-emerald-400">${escapeHtml(item.value)}</p>`
+                  ? `<p class="font-display text-lg font-bold text-emerald-900 dark:text-emerald-400">${escapeHtml(translateDefaultText(lang, item.value))}</p>`
                   : ''
               }
               ${
                 item.label
-                  ? `<p class="mt-1 text-xs leading-relaxed text-slate-600 dark:text-zinc-400">${escapeHtml(item.label)}</p>`
+                  ? `<p class="mt-1 text-xs leading-relaxed text-slate-600 dark:text-zinc-400">${escapeHtml(translateDefaultText(lang, item.label))}</p>`
                   : ''
               }
             </div>
@@ -510,14 +618,18 @@ export class UIController {
       return;
     }
 
+    const lang = this.currentLang;
     section.classList.remove('hidden');
-    this.setOptionalText(this.elements.galleryTitle, extras?.galleryTitle);
-    this.setOptionalText(this.elements.gallerySubtitle, extras?.gallerySubtitle);
+    this.setOptionalText(this.elements.galleryTitle, translateDefaultText(lang, extras?.galleryTitle));
+    this.setOptionalText(this.elements.gallerySubtitle, translateDefaultText(lang, extras?.gallerySubtitle));
 
     grid.innerHTML = list
       .map((item) => {
         const hasPhoto = Boolean(item.image);
         const hasMeta = Boolean(item.clientName || item.rentedUnit || item.caption);
+        const altText = item.clientName
+          ? t(lang, 'gallery.momentAlt', { name: item.clientName })
+          : item.rentedUnit || t(lang, 'gallery.altFallback');
 
         return `
           <article class="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
@@ -527,7 +639,7 @@ export class UIController {
                   <div class="relative aspect-[4/3] w-full overflow-hidden bg-slate-100 dark:bg-zinc-800">
                     <img
                       src="${escapeHtml(item.image)}"
-                      alt="${escapeHtml(item.clientName ? `Momen sewa ${item.clientName}` : item.rentedUnit || 'Galeri penyewa Dexx Digital')}"
+                      alt="${escapeHtml(altText)}"
                       referrerpolicy="no-referrer"
                       loading="lazy"
                       onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');"
@@ -539,7 +651,7 @@ export class UIController {
                         <circle cx="9" cy="9" r="2" />
                         <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
                       </svg>
-                      <span class="mt-2 text-xs font-medium text-slate-500 dark:text-zinc-400">${escapeHtml(item.clientName || item.rentedUnit || 'Dokumentasi Penyewa')}</span>
+                      <span class="mt-2 text-xs font-medium text-slate-500 dark:text-zinc-400">${escapeHtml(item.clientName || item.rentedUnit || t(lang, 'gallery.docFallback'))}</span>
                     </div>
                   </div>
                 `
@@ -586,6 +698,7 @@ export class UIController {
     const section = this.elements.testimonialsSection;
     const grid = this.elements.testimonialsGrid;
     if (!section || !grid) return;
+    const lang = this.currentLang;
 
     const list = Array.isArray(testimonials) ? testimonials : [];
     if (list.length === 0) {
@@ -595,8 +708,14 @@ export class UIController {
     }
 
     section.classList.remove('hidden');
-    this.setOptionalText(this.elements.testimonialsTitle, extras?.testimonialsTitle);
-    this.setOptionalText(this.elements.testimonialsSubtitle, extras?.testimonialsSubtitle);
+    this.setOptionalText(
+      this.elements.testimonialsTitle,
+      translateDefaultText(lang, extras?.testimonialsTitle)
+    );
+    this.setOptionalText(
+      this.elements.testimonialsSubtitle,
+      translateDefaultText(lang, extras?.testimonialsSubtitle)
+    );
 
     grid.innerHTML = list
       .map((item) => {
@@ -605,7 +724,7 @@ export class UIController {
 
         return `
           <article class="flex flex-col rounded-xl border border-slate-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
-            <div class="flex items-center gap-1" aria-label="Rating ${rating} dari 5 bintang">
+            <div class="flex items-center gap-1" aria-label="${escapeHtml(t(lang, 'testimonials.ratingAria', { rating }))}">
               ${stars}
             </div>
             <blockquote class="mt-4 flex-1 text-sm leading-relaxed text-slate-700 dark:text-zinc-300">
@@ -708,13 +827,14 @@ export class UIController {
       return;
     }
 
+    const lang = this.currentLang;
     list.innerHTML = terms
       .map(
         (term) => `
           <div class="py-5 sm:grid sm:grid-cols-3 sm:gap-4">
-            <dt class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">${escapeHtml(term.title)}</dt>
+            <dt class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">${escapeHtml(translateDefaultText(lang, term.title))}</dt>
             <dd class="mt-1 text-sm leading-relaxed text-slate-600 dark:text-zinc-400 sm:col-span-2 sm:mt-0">
-              ${escapeHtml(term.description)}
+              ${escapeHtml(translateDefaultText(lang, term.description))}
             </dd>
           </div>
         `
@@ -732,6 +852,7 @@ export class UIController {
   renderCategoryTabs() {
     const bar = this.elements.categoryFilterBar;
     if (!bar) return;
+    const lang = this.currentLang;
 
     bar.innerHTML = CATEGORIES.map((cat) => {
       const isActive = this.activeCategory === cat;
@@ -745,7 +866,7 @@ export class UIController {
           aria-pressed="${isActive}"
           class="whitespace-nowrap shrink-0 rounded-md px-3.5 py-2 text-xs font-semibold transition-colors ${classes}"
         >
-          ${escapeHtml(cat)}
+          ${escapeHtml(translateCategory(lang, cat))}
         </button>
       `;
     }).join('');
@@ -764,11 +885,12 @@ export class UIController {
     const emptyState = this.elements.catalogEmptyState;
     const countLabel = this.elements.catalogCountLabel;
     if (!grid) return;
+    const lang = this.currentLang;
 
     const filtered = filterProducts(products, this.activeCategory, this.searchQuery);
 
     if (countLabel) {
-      countLabel.textContent = `Menampilkan ${filtered.length} unit`;
+      countLabel.textContent = t(lang, 'catalog.countLabel', { count: filtered.length });
     }
 
     if (filtered.length === 0) {
@@ -816,9 +938,9 @@ export class UIController {
 
             <div class="flex flex-1 flex-col p-5">
               <div class="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-zinc-400">
-                <span>${escapeHtml(product.category)}</span>
+                <span>${escapeHtml(translateCategory(lang, product.category))}</span>
                 <span aria-hidden="true">&middot;</span>
-                <span class="${statusColor}">${escapeHtml(product.status)}</span>
+                <span class="${statusColor}">${escapeHtml(translateStatus(lang, product.status))}</span>
               </div>
 
               <h3 class="mt-2 font-display text-base font-semibold leading-snug text-zinc-900 dark:text-zinc-100">
@@ -830,17 +952,17 @@ export class UIController {
                   <span class="font-mono text-base font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums">
                     ${escapeHtml(formatRupiah(product.pricePerDay))}
                   </span>
-                  <span class="text-xs text-slate-500 dark:text-zinc-400">/ hari</span>
+                  <span class="text-xs text-slate-500 dark:text-zinc-400">${escapeHtml(t(lang, 'catalog.perDay'))}</span>
                 </div>
 
                 <button
                   type="button"
                   data-add-to-cart="${escapeHtml(product.id)}"
                   ${isAvailable ? '' : 'disabled'}
-                  aria-label="Tambah ${escapeHtml(product.name)} ke keranjang"
+                  aria-label="${escapeHtml(t(lang, 'catalog.addAria', { name: product.name }))}"
                   class="mt-4 inline-flex h-10 w-full items-center justify-center whitespace-nowrap rounded-lg px-4 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-900 ${buttonClasses}"
                 >
-                  ${isAvailable ? '+ Tambah ke Keranjang' : 'Unit Sedang Disewa'}
+                  ${escapeHtml(isAvailable ? t(lang, 'catalog.addToCart') : t(lang, 'catalog.rentedOut'))}
                 </button>
               </div>
             </div>

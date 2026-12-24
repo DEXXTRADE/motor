@@ -253,10 +253,10 @@ export function calculateCartTotals(cartItems, rentalDays = 1, maxRentalDays = 6
  * @param {Array<Object>} cartItems
  * @returns {{ valid: boolean, errors: string[] }}
  */
-export function validateCheckoutForm(form, cartItems, checkoutConfig = {}) {
+export function validateCheckoutForm(form, cartItems, checkoutConfig = {}, messages = {}) {
   const errors = [];
   if (!Array.isArray(cartItems) || cartItems.length === 0) {
-    errors.push('Keranjang sewa masih kosong.');
+    errors.push(messages.emptyCart || 'Keranjang sewa masih kosong.');
   }
 
   const name = String(form?.customerName || '').trim();
@@ -268,29 +268,32 @@ export function validateCheckoutForm(form, cartItems, checkoutConfig = {}) {
   const rentalDays = Number(form?.rentalDays || 0);
 
   if (name.length < 2) {
-    errors.push('Nama pemesan wajib diisi minimal 2 karakter.');
+    errors.push(messages.nameShort || 'Nama pemesan wajib diisi minimal 2 karakter.');
   }
   if (wa.length < 10) {
-    errors.push('Nomor WhatsApp pemesan tidak valid (minimal 10 digit).');
+    errors.push(messages.waInvalid || 'Nomor WhatsApp pemesan tidak valid (minimal 10 digit).');
   }
   if (!pickupDate) {
-    errors.push('Tanggal ambil wajib ditentukan.');
+    errors.push(messages.pickupDateRequired || 'Tanggal ambil wajib ditentukan.');
   }
   if (!returnDate) {
-    errors.push('Tanggal kembali wajib ditentukan.');
+    errors.push(messages.returnDateRequired || 'Tanggal kembali wajib ditentukan.');
   }
   if (pickupDate && returnDate && returnDate < pickupDate) {
-    errors.push('Tanggal kembali tidak boleh lebih awal dari tanggal ambil.');
+    errors.push(messages.dateOrder || 'Tanggal kembali tidak boleh lebih awal dari tanggal ambil.');
   }
   if (!pickupMethod) {
-    errors.push('Metode pengambilan wajib dipilih.');
+    errors.push(messages.pickupMethodRequired || 'Metode pengambilan wajib dipilih.');
   }
   if (checkoutConfig?.notesEnabled && checkoutConfig?.notesRequired && !notes) {
     const label = String(checkoutConfig.notesLabel || 'Catatan').trim();
-    errors.push(`${label} wajib diisi.`);
+    const msg = messages.notesRequired
+      ? String(messages.notesRequired).replaceAll('{label}', label)
+      : `${label} wajib diisi.`;
+    errors.push(msg);
   }
   if (!Number.isFinite(rentalDays) || rentalDays < 1) {
-    errors.push('Jumlah hari sewa minimal 1 hari.');
+    errors.push(messages.minDays || 'Jumlah hari sewa minimal 1 hari.');
   }
 
   return {
@@ -319,6 +322,7 @@ export function buildWhatsAppOrder({
   notesLabel = 'Catatan',
   waMessageIntro = DEFAULT_CHECKOUT_CONFIG.waMessageIntro,
   waMessageClosing = DEFAULT_CHECKOUT_CONFIG.waMessageClosing,
+  labels = {},
 }) {
   const totals = calculateCartTotals(cartItems, rentalDays, maxRentalDays);
   const normalizedAdmin = normalizeWhatsAppNumber(adminPhone) || '6281234567890';
@@ -326,39 +330,56 @@ export function buildWhatsAppOrder({
   const introText = String(waMessageIntro || '').trim() || DEFAULT_CHECKOUT_CONFIG.waMessageIntro;
   const closingText = String(waMessageClosing || '').trim() || DEFAULT_CHECKOUT_CONFIG.waMessageClosing;
   const trimmedNotes = String(notes || '').trim();
+  const brandUpper = String(brandName || 'DEXX DIGITAL').toUpperCase();
+  const daysWord = labels.daysWord || 'hari';
+  const perDayUnit = labels.perDayUnit || '/ hari';
+
+  const greetingLine = labels.greetingHeader
+    ? String(labels.greetingHeader).replaceAll('{brand}', brandUpper)
+    : `HALO ADMIN ${brandUpper}`;
 
   const lines = [
-    `HALO ADMIN ${String(brandName || 'DEXX DIGITAL').toUpperCase()}`,
+    greetingLine,
     introText,
     ``,
-    `DATA PEMESAN`,
-    `- Nama Pemesan: ${customerName.trim()}`,
-    `- No. WhatsApp: ${normalizedCustomer}`,
-    `- Tanggal Ambil: ${pickupDate}`,
-    `- Tanggal Kembali: ${returnDate}`,
-    `- Durasi Sewa: ${totals.rentalDays} hari`,
-    `- Metode Pengambilan: ${pickupMethod}`,
+    labels.sectionCustomer || `DATA PEMESAN`,
+    `- ${labels.fieldName || 'Nama Pemesan'}: ${customerName.trim()}`,
+    `- ${labels.fieldWa || 'No. WhatsApp'}: ${normalizedCustomer}`,
+    `- ${labels.fieldPickupDate || 'Tanggal Ambil'}: ${pickupDate}`,
+    `- ${labels.fieldReturnDate || 'Tanggal Kembali'}: ${returnDate}`,
+    `- ${labels.fieldDuration || 'Durasi Sewa'}: ${totals.rentalDays} ${daysWord}`,
+    `- ${labels.fieldMethod || 'Metode Pengambilan'}: ${pickupMethod}`,
   ];
 
   if (trimmedNotes) {
-    lines.push(`- ${String(notesLabel || 'Catatan').trim()}: ${trimmedNotes}`);
+    lines.push(`- ${String(notesLabel || labels.defaultNotesLabel || 'Catatan').trim()}: ${trimmedNotes}`);
   }
 
-  lines.push(``, `RINCIAN UNIT & PERLENGKAPAN`);
+  lines.push(``, labels.sectionItems || `RINCIAN UNIT & PERLENGKAPAN`);
 
   cartItems.forEach((item, index) => {
     const itemDaily = item.pricePerDay * item.qty;
     const itemTotal = itemDaily * totals.rentalDays;
-    lines.push(
-      `${index + 1}. ${item.name} (${item.qty} unit x ${formatRupiah(item.pricePerDay)}/hari) = ${formatRupiah(itemTotal)}`
-    );
+    const line = labels.itemLine
+      ? String(labels.itemLine)
+          .replaceAll('{index}', String(index + 1))
+          .replaceAll('{name}', item.name)
+          .replaceAll('{qty}', String(item.qty))
+          .replaceAll('{price}', formatRupiah(item.pricePerDay))
+          .replaceAll('{total}', formatRupiah(itemTotal))
+      : `${index + 1}. ${item.name} (${item.qty} unit x ${formatRupiah(item.pricePerDay)}/hari) = ${formatRupiah(itemTotal)}`;
+    lines.push(line);
   });
+
+  const totalLabel = labels.fieldTotal
+    ? String(labels.fieldTotal).replaceAll('{days}', String(totals.rentalDays))
+    : `Total Estimasi (${totals.rentalDays} hari)`;
 
   lines.push(
     ``,
-    `RINGKASAN BIAYA`,
-    `- Tarif Harian: ${formatRupiah(totals.dailySubtotal)} / hari`,
-    `- Total Estimasi (${totals.rentalDays} hari): ${formatRupiah(totals.grandTotal)}`,
+    labels.sectionSummary || `RINGKASAN BIAYA`,
+    `- ${labels.fieldDailyRate || 'Tarif Harian'}: ${formatRupiah(totals.dailySubtotal)} ${perDayUnit}`,
+    `- ${totalLabel}: ${formatRupiah(totals.grandTotal)}`,
     ``,
     closingText
   );
